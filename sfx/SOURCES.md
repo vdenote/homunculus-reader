@@ -66,3 +66,6 @@ credited below (attribution is included here as required).
 | womb.mp3 | Built in-house: heartbeat.mp3 (CC0, above) low-passed + brown-noise womb wash, slow tremolo | Muse (mix) | local mix | CC0 (source) |
 | snore.mp3 | SNORING — wanaki — https://freesound.org/people/wanaki/sounds/768329/ | wanaki | Freesound #768329 | CC0 |
 | `crumple.mp3` | 2.8 s | "Paper Crumble Throw Away 1" by FunWithSound, Freesound #367681 (preview MP3) — crumple segment + throw landing spliced, loudnorm −15 LUFS — https://freesound.org/people/FunWithSound/sounds/367681/ | CC0 |
+| `song.mp3` | 30 s | "122-sad-piano-chords" by GENERALMiDiGUy, Freesound #431200 (preview MP3) — low-passed 1.05 kHz + echo for a distant feel, looped — https://freesound.org/people/GENERALMiDiGUy/sounds/431200/ | CC0 |
+| `rainsong.mp3` | 30 s | rain bed + the same distant piano mixed low | CC0 |
+| `footsteps_fast.mp3` / `panting_fast.mp3` / `panting_heavy.mp3` | — | in-house tempo variants of the library's footsteps/panting | CC0 |
