@@ -30,15 +30,19 @@
   @keyframes pan { from { transform: translateX(0);} to { transform: translateX(-2.5%);} }
   @keyframes shk { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(5px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(3px)} }
   @keyframes gpulse { 0%,100%{ transform: scale(1); opacity:.85;} 50%{ transform: scale(1.12); opacity:.5;} }
-  #setPanel { display: none; background: #141417; border-top: 1px solid #232329; padding: 10px 12px; gap: 10px; align-items: center; flex-wrap: wrap; }
-  #setPanel .lbl { font-size: 13px; color: #aaa; width: 100%; }
-  #bar { min-height: 56px; display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #101013; border-top: 1px solid #232329; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  #bar::-webkit-scrollbar { display: none; }
-  #bar button { flex: 0 0 auto; white-space: nowrap; }
-  #pgLabel { flex: 0 0 auto; white-space: nowrap; }
-  #bar button { border: 1px solid #2c2c33; background: #17171b; color: #eee; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
-  #bar .main { flex: 1; background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 600; }
-  #pgLabel { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+  #dash { display: none; background: #141417; border-top: 1px solid #232329; padding: 12px; }
+  #dash .dhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  #dash .dhead .lbl { font-size: 13px; color: #aaa; }
+  #dashClose { background: none; border: none; color: #aaa; font-size: 17px; padding: 4px 8px; }
+  #dash .dgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #dash .dgrid button { background: #1b1b20; border: 1px solid #2c2c33; color: #eee; border-radius: 12px; padding: 15px 4px; font-size: 15px; }
+  #bar { min-height: 64px; display: flex; align-items: stretch; gap: 8px; padding: 8px; background: #101013; border-top: 1px solid #232329; }
+  #bar button { border: 1px solid #2c2c33; background: #17171b; color: #eee; border-radius: 12px; padding: 14px 10px; font-size: 16px; white-space: nowrap; }
+  #bar #prev, #bar #next { flex: 1; }
+  #bar .main { flex: 1.5; background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 700; font-size: 17px; }
+  #bar #dashBtn { flex: 0 0 54px; font-size: 19px; }
+  #reader { position: relative; }
+  #pgChip { position: absolute; top: 8px; inset-inline-start: 10px; background: rgba(12,12,14,.72); color: #ccc; font-size: 12px; padding: 4px 10px; border-radius: 99px; pointer-events: none; z-index: 6; }
   #mark { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; border: 2px solid rgba(255,205,90,.75); box-shadow: 0 0 18px rgba(255,205,90,.25) inset; pointer-events: none; z-index: 5; opacity: 0; transition: opacity .3s, left .4s, top .4s; }
   #mark.ito { border-color: rgba(255,95,110,.8); box-shadow: 0 0 18px rgba(255,95,110,.25) inset; }
   #mark.waiter { border-color: rgba(160,200,255,.85); box-shadow: 0 0 18px rgba(160,200,255,.25) inset; }
@@ -62,16 +66,13 @@
 
 <div id="reader">
   <div id="stage"><div id="pageWrap"><img id="pageImg" alt="صفحة مانغا"><div id="mark"></div></div></div>
-  <div id="setPanel"><span class="lbl" id="setLbl">Settings</span><button id="autoBtn">Auto: On</button><button id="zoomBtn">Zoom: On</button><button id="langBtn">Language: EN</button></div>
+  <span id="pgChip"></span>
+  <div id="dash"><div class="dhead"><span class="lbl" id="setLbl">Settings</span><button id="dashClose">✕</button></div><div class="dgrid"><button id="repLine">↺ Line</button><button id="repPage">↺ Page</button><button id="back">Library</button><button id="autoBtn">Auto: On</button><button id="zoomBtn">Zoom: On</button><button id="langBtn">Language: EN</button></div></div>
   <div id="bar">
-    <button id="back">Library</button>
     <button id="prev">Previous</button>
     <button class="main" id="playBtn">▶ Listen</button>
-    <button id="repLine">↺ Line</button>
-    <button id="repPage">↺ Page</button>
     <button id="next">Next</button>
-    <button id="setBtn">⚙</button>
-    <span id="pgLabel"></span>
+    <button id="dashBtn">⚙</button>
   </div>
 </div>
 <div id="toast"></div>
@@ -90,7 +91,7 @@ function showPage(){
   stopPlay();
   const p = DATA.pages[pageIdx];
   $("#pageImg").src = "pages/page-" + String(p.page).padStart(3,"0") + ".webp";
-  $("#pgLabel").textContent = L().page + " " + p.page + " / " + DATA.pageCount;
+  $("#pgChip").textContent = L().page + " " + p.page + " / " + DATA.pageCount;
   camReset();
   const ambFile = p.ambience === "cafe" ? "ambience/cafe.mp3" : p.ambience === "interior" ? "ambience/interior.mp3" : "ambience/silence.mp3";
   amb.volume = p.ambience === "cafe" ? 0.045 : 0.13;
@@ -118,7 +119,7 @@ function applyLang(){
   else if (S.paused) $("#playBtn").textContent = t.resume;
   else $("#playBtn").textContent = t.pause;
   buildLib();
-  if ($("#reader").style.display === "flex") { const p = DATA.pages[pageIdx]; $("#pgLabel").textContent = t.page + " " + p.page + " / " + DATA.pageCount; }
+  if ($("#reader").style.display === "flex") { const p = DATA.pages[pageIdx]; $("#pgChip").textContent = t.page + " " + p.page + " / " + DATA.pageCount; }
 }
 function gapAfter(prev, next){
   if (!next) return 0;
@@ -200,11 +201,7 @@ function setGlow(ln){
   const W = img.clientWidth, H = img.clientHeight, SW = st.clientWidth, SH = st.clientHeight;
   if (W && H && SW && SH) {
     let framed = false;
-    if (ln.focus && ln.rect) {
-      framed = frameRect(ln.focus.x, ln.focus.y, ln.rect.w * 0.62, ln.rect.h * 0.62, 1);
-      if (framed && key !== camTarget) { whoosh.currentTime = 0; whoosh.play().catch(()=>{}); }
-      if (framed) camTarget = key;
-    } else if (ln.rect) {
+    if (ln.rect) {
       const rk = "R" + ln.rect.x + "," + ln.rect.y;
       framed = frameRect(ln.rect.x + ln.rect.w/2, ln.rect.y + ln.rect.h/2, ln.rect.w, ln.rect.h, 1);
       if (framed && rk !== camTarget) { whoosh.currentTime = 0; whoosh.play().catch(()=>{}); }
@@ -306,15 +303,16 @@ function togglePlay(){
   }
 }
 $("#playBtn").onclick = togglePlay;
-$("#repLine").onclick = () => { if (!DATA.pages[pageIdx].lines.length) return; const target = Math.max(0, S.flat - (S.back || 0)); S.back = (S.back || 0) + 1; startPlay(target, true); };
-$("#repPage").onclick = () => startPlay(0);
+$("#repLine").onclick = () => { $("#dash").style.display = "none"; if (!DATA.pages[pageIdx].lines.length) return; const target = Math.max(0, S.flat - (S.back || 0)); S.back = (S.back || 0) + 1; startPlay(target, true); };
+$("#repPage").onclick = () => { $("#dash").style.display = "none"; startPlay(0); };
 $("#autoBtn").onclick = () => { S.auto = !S.auto; $("#autoBtn").textContent = L().auto + ": " + (S.auto ? L().on : L().off); };
 $("#langBtn").onclick = () => { S.lang = S.lang === "en" ? "ar" : "en"; sessionStorage.setItem("hm_lang", S.lang); applyLang(); };
-$("#setBtn").onclick = () => { const p = $("#setPanel"); p.style.display = p.style.display === "flex" ? "none" : "flex"; };
+$("#dashBtn").onclick = () => { const p = $("#dash"); p.style.display = p.style.display === "block" ? "none" : "block"; };
+$("#dashClose").onclick = () => { $("#dash").style.display = "none"; };
 $("#zoomBtn").onclick = () => { S.zoom = !S.zoom; $("#zoomBtn").textContent = L().zoom + ": " + (S.zoom ? L().on : L().off); if (!S.zoom) { camReset(); } else { $("#mark").style.opacity = 0; } };
 $("#prev").onclick = () => { if (pageIdx > 0) { pageIdx--; showPage(); } };
 $("#next").onclick = () => { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); } else toast(L().end); };
-$("#back").onclick = () => { stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
+$("#back").onclick = () => { $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
 
 const chWrap = $("#chapters");
 function buildLib(){
