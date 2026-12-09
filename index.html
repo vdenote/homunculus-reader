@@ -43,7 +43,6 @@
   #pageImg { display: block; width: min(100vw, 520px); height: auto; -webkit-user-drag: none; user-select: none; }
   #pageWrap { position: relative; flex: 0 0 auto; margin: auto; transition: transform 1s cubic-bezier(.22,.61,.21,1); will-change: transform; }
   @media (min-width: 700px) { #pageImg { width: auto; height: calc(100dvh - 88px); max-width: 94vw; } #bar { justify-content: center; } #bar #prev, #bar #next { flex: 0 1 210px; } #bar .main { flex: 0 1 400px; } }
-  #pageImg { display: block; width: min(100vw, 520px); height: auto; }
   #pageWrap.zoom { animation: zin 1.6s ease both; } #pageWrap.pan { animation: pan 2.2s ease both; } #pageWrap.shake { animation: shk .5s ease both; }
   @keyframes zin { from { transform: scale(1);} to { transform: scale(1.06);} }
   @keyframes pan { from { transform: translateX(0);} to { transform: translateX(-2.5%);} }
@@ -60,6 +59,7 @@
   #bar #prev, #bar #next { flex: 1; }
   #bar .main { flex: 1.5; background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 700; font-size: 17px; }
   #bar #dashBtn { flex: 0 0 54px; font-size: 19px; }
+  #bar #homeBtn { flex: 0 0 54px; font-size: 19px; }
   #reader { position: relative; }
   #pgChip { position: absolute; top: 8px; inset-inline-start: 10px; background: rgba(12,12,14,.72); color: #ccc; font-size: 12px; padding: 4px 10px; border-radius: 99px; pointer-events: none; z-index: 6; }
   #mark { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; border: 2px solid rgba(255,205,90,.75); box-shadow: 0 0 18px rgba(255,205,90,.25) inset; pointer-events: none; z-index: 5; opacity: 0; transition: opacity .3s, left .4s, top .4s; }
@@ -101,6 +101,7 @@
   <span id="pgChip"></span>
   <div id="dash"><div class="dhead"><span class="lbl" id="setLbl">Settings</span><button id="dashClose">✕</button></div><div class="dgrid"><button id="repLine">↺ Line</button><button id="repPage">↺ Page</button><button id="back">Library</button><button id="autoBtn">Auto: On</button><button id="zoomBtn">Zoom: On</button><button id="langBtn">Language: EN</button></div></div>
   <div id="bar">
+    <button id="homeBtn" title="Chapters">⌂</button>
     <button id="prev">Previous</button>
     <button class="main" id="playBtn">▶ Listen</button>
     <button id="next">Next</button>
@@ -384,6 +385,7 @@ $("#dashClose").onclick = () => { $("#dash").style.display = "none"; };
 $("#zoomBtn").onclick = () => { S.zoom = !S.zoom; $("#zoomBtn").textContent = L().zoom + ": " + (S.zoom ? L().on : L().off); if (!S.zoom) { camReset(); } else { $("#mark").style.opacity = 0; } };
 $("#prev").onclick = () => { if (pageIdx > 0) { pageIdx--; showPage(); } };
 $("#next").onclick = () => { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); } else toast(L().end); };
+$("#homeBtn").onclick = () => { $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
 $("#back").onclick = () => { $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
 (() => {
   const st = $("#stage"), w = $("#pageWrap");
