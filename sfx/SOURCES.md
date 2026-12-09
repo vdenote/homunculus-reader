@@ -14,6 +14,10 @@ credited below (attribution is included here as required).
 | `car.mp3` | 36.0 s | "Car Sound Effects Pack" by GGBotNet, file `Car_Engine_Loop.ogg`, repeated with crossfades — https://opengameart.org/content/car-sound-effects-pack-low-quality | CC0 |
 | `night.mp3` | 49.0 s | "Nature sounds ambience in a Dordogne pond" by Glaneur de sons (via Freesound #34379) — https://upload.wikimedia.org/wikipedia/commons/f/fe/Nature_sounds_ambience_in_a_Dordogne_pond.ogg (Wikimedia Commons) | CC BY 3.0 |
 | `clinic.mp3` | 45.0 s | "AMBLM tv studio room tone ambience noise lights off xy" by LudwigMueller, Freesound #329550 (preview MP3) — https://freesound.org/people/LudwigMueller/sounds/329550/ | CC0 |
+| `crows.mp3` | 10.0 s | "A Murder of Crows" by mikeegriffith, Freesound #414320 (preview MP3), 10 s segment self-crossfaded to loop — https://freesound.org/people/mikeegriffith/sounds/414320/ | CC0 |
+| `pigeons.mp3` | 12.0 s | "pidgeons cooing city park.wav" by pawsound, Freesound #154865 (preview MP3), 12 s segment self-crossfaded to loop — https://freesound.org/people/pawsound/sounds/154865/ | CC0 |
+| `murmur.mp3` | 12.0 s | "geroezemoes.wav" (distant crowd murmur) by gecop, Freesound #640254 (preview MP3), 12 s segment self-crossfaded to loop, low-passed at 1.4 kHz for a muffled far-away feel — https://freesound.org/people/gecop/sounds/640254/ | CC0 |
+| `boil.mp3` | 6.0 s | "olla de arroz hirviendo/ boiling rice pot" by jusebago, Freesound #514791 (preview MP3), 6 s segment self-crossfaded to loop — https://freesound.org/people/jusebago/sounds/514791/ | CC0 |
 
 ## Spots (one-shots)
 
@@ -38,6 +42,9 @@ credited below (attribution is included here as required).
 | `snore.mp3` | 8.0 s | "SNORING" by wanaki, Freesound #768329 (preview MP3), trimmed to two full snore cycles (0.5–8.5 s of the source) — https://freesound.org/people/wanaki/sounds/768329/ | CC0 |
 | `brush.mp3` | 3.8 s | "brushing-teeth-1.wav" by trivialdrivel, Freesound #340275 (preview MP3), trimmed to a continuous scrubbing segment (11.5–15.25 s of the source) — https://freesound.org/people/trivialdrivel/sounds/340275/ | CC0 |
 | `heartbeat.mp3` | 7.8 s | "Heartbeat" by JonasTisell, Freesound #670465 (preview MP3), trimmed — real resting heartbeat at ~61 BPM, recorded by Andy Jack — https://freesound.org/people/JonasTisell/sounds/670465/ | CC0 |
+| `caw.mp3` | 0.95 s | "Crow Caw" by Jofae, Freesound #361470 (preview MP3), single caw with a short tail — https://freesound.org/people/Jofae/sounds/361470/ | CC0 |
+| `book.mp3` | 0.92 s | "Closing a Book" by Kodack, Freesound #256472 (preview MP3), trimmed to the single firmest close (2.4–3.3 s of the source) — https://freesound.org/people/Kodack/sounds/256472/ | CC0 |
+| `hood.mp3` | 1.0 s | "Car_hood-Slam-hollow-metallic.aif" by nmscher, Freesound #86236 (preview MP3), trimmed to the slam at ~1.1 s of the source — https://freesound.org/people/nmscher/sounds/86236/ | CC0 |
 
 ## Notes
 
