@@ -31,6 +31,7 @@ credited below (attribution is included here as required).
 | `chair.mp3` | 2.1 s | "Metal Chair Scraping Concrete Basement Floor" by RutgerMuller, Freesound #104351 (preview MP3), trimmed to one scrape — https://freesound.org/people/RutgerMuller/sounds/104351/ | CC0 |
 | `gasp.mp3` | 0.7 s | "Man gasp of breath" by ckvoiceover, Freesound #401333 (preview MP3), trimmed to the single gasp — https://freesound.org/people/ckvoiceover/sounds/401333/ | CC0 |
 | `knock.mp3` | 1.1 s | "Knocking on Window.wav" by jimbo555, Freesound #630495 (preview MP3), trimmed to three knocks — https://freesound.org/people/jimbo555/sounds/630495/ | CC0 |
+| `moto.mp3` | 5.1 s | "motorcycle real throaty various pull up stop and start pull away and start idle stop end" by kyles, Freesound #404983 (preview MP3), edited to the start + ride-away event (ignition burst, idle, rev, doppler departure fade) — https://freesound.org/people/kyles/sounds/404983/ | CC0 |
 
 ## Notes
 
