@@ -81,6 +81,16 @@ function toast(t){ const el=$("#toast"); el.textContent=t; el.style.opacity=1; s
 function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 function stopPlay(){ playing = false; clearTimers(); audio.pause(); $("#glow").className = ""; $("#glow").style.opacity = 0; $("#playBtn").textContent = "▶ سمع الحوار"; }
 
+function showPage(){
+  stopPlay();
+  const p = DATA.pages[pageIdx];
+  $("#pageImg").src = "pages/page-" + String(p.page).padStart(3,"0") + ".webp";
+  $("#pgLabel").textContent = "صفحة " + p.page + " / " + DATA.pageCount;
+  $("#glow").style.opacity = 0;
+  const ambFile = p.ambience === "cafe" ? "ambience/cafe.mp3" : p.ambience === "interior" ? "ambience/interior.mp3" : "ambience/silence.mp3";
+  if (!amb.src.endsWith(ambFile)) amb.src = ambFile;
+  amb.play().catch(()=>{});
+}
 function openReader(){ $("#library").style.display="none"; $("#reader").style.display="flex"; pageIdx=0; showPage(); }
 
 let S = { active:false, paused:false, idx:0, phase:"idle", auto:false };
