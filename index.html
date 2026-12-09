@@ -29,7 +29,7 @@
   @keyframes zin { from { transform: scale(1);} to { transform: scale(1.06);} }
   @keyframes pan { from { transform: translateX(0);} to { transform: translateX(-2.5%);} }
   @keyframes shk { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(5px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(3px)} }
-             50%{ transform: scale(1.12); opacity:.5;} }
+  @keyframes gpulse { 0%,100%{ transform: scale(1); opacity:.85;} 50%{ transform: scale(1.12); opacity:.5;} }
   #bar { height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: #101013; border-top: 1px solid #232329; }
   #bar button { border: 1px solid #2c2c33; background: #17171b; color: #eee; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
   #bar .main { flex: 1; background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 600; }
@@ -75,7 +75,18 @@ amb.loop = true; amb.volume = 0.15;
 
 function toast(t){ const el=$("#toast"); el.textContent=t; el.style.opacity=1; setTimeout(()=>el.style.opacity=0, 2200); }
 function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
-function stopPlay(){ playing = false; clearTimers(); audio.pause(); $(");
+function stopPlay(){ playing = false; clearTimers(); audio.pause(); $("#playBtn").textContent = "▶ سمع الحوار"; }
+
+function showPage(){
+  stopPlay();
+  const p = DATA.pages[pageIdx];
+  $("#pageImg").src = "pages/page-" + String(p.page).padStart(3,"0") + ".webp";
+  $("#pgLabel").textContent = "صفحة " + p.page + " / " + DATA.pageCount;
+  camReset();
+  const ambFile = p.ambience === "cafe" ? "ambience/cafe.mp3" : p.ambience === "interior" ? "ambience/interior.mp3" : "ambience/silence.mp3";
+  amb.volume = p.ambience === "cafe" ? 0.045 : 0.13;
+  if (!amb.src.endsWith(ambFile)) amb.src = ambFile;
+  amb.play().catch(()=>{});
 }
 function openReader(){ $("#library").style.display="none"; $("#reader").style.display="flex"; pageIdx=0; showPage(); }
 
@@ -86,15 +97,17 @@ function gapAfter(prev, next){
   return 650;
 }
 const whoosh = new Audio("ambience/whoosh.mp3"); whoosh.volume = 0.14;
+const sfxLib = { paper: "ambience/paper.mp3", metal: "ambience/metal.mp3", drill: "ambience/drill.mp3", thud: "ambience/thud.mp3", pour: "ambience/pour.mp3" };
 let camTarget = "";
 function setGlow(ln){
-  const key = ln.bubble.x + "," + ln.bubble.y;
+  const pt = ln.focus || ln.bubble;
+  const key = pt.x + "," + pt.y;
   const w = $("#pageWrap"), img = $("#pageImg");
   const W = img.clientWidth, H = img.clientHeight;
   if (W && H) {
-    const s = 1.6;
-    let tx = W/2 - (ln.bubble.x/100)*W*s;
-    let ty = H/2 - (ln.bubble.y/100)*H*s;
+    const s = ln.focus ? (ln.focus.zoom || 1.8) : 1.6;
+    let tx = W/2 - (pt.x/100)*W*s;
+    let ty = H/2 - (pt.y/100)*H*s;
     tx = Math.max(W*(1-s), Math.min(0, tx));
     ty = Math.max(H*(1-s), Math.min(0, ty));
     w.style.transformOrigin = "0 0";
@@ -102,21 +115,16 @@ function setGlow(ln){
     if (key !== camTarget) { whoosh.currentTime = 0; whoosh.play().catch(()=>{}); }
   }
   camTarget = key;
+  if (ln.sfx && sfxLib[ln.sfx]) { const fx = new Audio(sfxLib[ln.sfx]); fx.volume = 0.25; fx.play().catch(()=>{}); }
   if (ln.animation === "shake") { w.classList.remove("shake"); void w.offsetWidth; w.classList.add("shake"); }
 }
-function camReset(){ const w = $("#pageWrap"); w.style.transform = "translate(0px,0px) scale(1)"; camTarget = ""; }
-function stopPlay(){ playing = false; clearTimers(); audio.pause(); $(");
+function camReset(){ const w = $("#pageWrap"); if (w) w.style.transform = "translate(0px,0px) scale(1)"; camTarget = ""; }
+function stopPlay(){
+  camReset();
+  S.active = false; S.paused = false; S.phase = "idle"; clearTimers(); audio.pause();
+  $("#playBtn").textContent = "▶ سمع الحوار";
 }
-function openReader(){ $("#library").style.display="none"; $("#reader").style.display="flex"; pageIdx=0; showPage(); }
-
-let S = { active:false, paused:false, idx:0, phase:"idle", auto:true };
-function gapAfter(prev, next){
-  if (!next) return 0;
-  if (prev.speaker !== next.speaker) return 1200;
-  return 650;
-}
-function setGlow(ln){
-  const glow = $("function step(){
+function step(){
   if (!S.active || S.paused) return;
   const lines = DATA.pages[pageIdx].lines;
   if (S.idx >= lines.length) {
@@ -129,7 +137,12 @@ function setGlow(ln){
   audio.src = ln.audio;
   audio.onended = () => {
     if (!S.active) return;
-    $(";
+    S.phase = "gap";
+    const g = gapAfter(ln, lines[S.idx + 1]);
+    S.idx++;
+    timers.push(setTimeout(step, g));
+  };
+  audio.onerror = () => { S.idx++; timers.push(setTimeout(step, 250)); };
   audio.play().catch(()=>{ S.idx++; timers.push(setTimeout(step, 250)); });
 }
 function startPlay(from){
