@@ -134,7 +134,7 @@ function setGlow(ln){
   mk.style.opacity = 0;
   const W = img.clientWidth, H = img.clientHeight;
   if (W && H) {
-    const s = ln.focus ? (ln.focus.zoom || 1.8) : 1.6;
+    const s = ln.focus ? (ln.focus.zoom || 1.8) : 1.45;
     let tx = W/2 - (pt.x/100)*W*s;
     let ty = H/2 - (pt.y/100)*H*s;
     tx = Math.max(W*(1-s), Math.min(0, tx));
