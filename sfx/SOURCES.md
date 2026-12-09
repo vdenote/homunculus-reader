@@ -65,3 +65,4 @@ credited below (attribution is included here as required).
   `night.mp3` (CC BY 3.0, Glaneur de sons), `bills.mp3` (CC BY 3.0, 190042).
 | womb.mp3 | Built in-house: heartbeat.mp3 (CC0, above) low-passed + brown-noise womb wash, slow tremolo | Muse (mix) | local mix | CC0 (source) |
 | snore.mp3 | SNORING — wanaki — https://freesound.org/people/wanaki/sounds/768329/ | wanaki | Freesound #768329 | CC0 |
+| `crumple.mp3` | 2.8 s | "Paper Crumble Throw Away 1" by FunWithSound, Freesound #367681 (preview MP3) — crumple segment + throw landing spliced, loudnorm −15 LUFS — https://freesound.org/people/FunWithSound/sounds/367681/ | CC0 |
