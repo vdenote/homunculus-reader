@@ -257,6 +257,12 @@ function step(){
   if (!S.active || S.paused) return;
   const shots = S.shots;
   if (S.shot >= shots.length) {
+    if (S.auto && S.touching && pageIdx < DATA.pages.length - 1) {
+      S.phase = "holdEnd";
+      camReset();
+      if (window.__dragReset) window.__dragReset();
+      return;
+    }
     stopPlay();
     if (S.auto && pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); startPlay(0); }
     return;
@@ -299,6 +305,13 @@ function startPlay(from, keepBack){
   }
   if (!placed) { S.shot = 0; S.sidx = 0; }
   $("#playBtn").textContent = L().pause;
+  if (from === 0 && !keepBack) {
+    // Establishing beat: whole page first, then the tour in reading order
+    camReset();
+    S.phase = "intro";
+    timers.push(setTimeout(step, 1300));
+    return;
+  }
   step();
 }
 function togglePlay(){
@@ -330,12 +343,22 @@ $("#back").onclick = () => { $("#dash").style.display = "none"; stopPlay(); amb.
 (() => {
   const st = $("#stage"), w = $("#pageWrap");
   let drag = null;
-  st.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, tx: camState.tx, ty: camState.ty }; w.style.transition = "none"; try { st.setPointerCapture(e.pointerId); } catch(_){} });
+  window.__dragReset = () => { drag = null; w.style.transition = ""; };
+  st.addEventListener("pointerdown", e => { S.touching = true; drag = { x: e.clientX, y: e.clientY, tx: camState.tx, ty: camState.ty }; w.style.transition = "none"; try { st.setPointerCapture(e.pointerId); } catch(_){} });
   st.addEventListener("pointermove", e => { if (!drag) return; camState.tx = drag.tx + (e.clientX - drag.x); camState.ty = drag.ty + (e.clientY - drag.y); applyCam(); });
-  const end = () => { drag = null; w.style.transition = ""; };
+  const end = () => { const was = S.touching; drag = null; w.style.transition = ""; S.touching = false; if (was) onFingerUp(); };
   st.addEventListener("pointerup", end);
   st.addEventListener("pointercancel", end);
+  window.addEventListener("pointerup", () => { if (S.touching) { S.touching = false; onFingerUp(); } });
 })();
+function onFingerUp(){
+  if (S.phase !== "holdEnd" || !S.active) return;
+  timers.push(setTimeout(() => {
+    if (S.phase !== "holdEnd" || !S.active || S.paused || !S.auto) return;
+    stopPlay();
+    if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); startPlay(0); }
+  }, 1000));
+}
 
 const chWrap = $("#chapters");
 function buildLib(){
