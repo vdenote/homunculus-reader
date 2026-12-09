@@ -24,7 +24,8 @@
   #reader { display: none; flex-direction: column; height: 100dvh; }
   #stage { position: relative; flex: 1; overflow: hidden; background: #000; display: flex; align-items: flex-start; justify-content: center; touch-action: none; }
   #pageImg { display: block; width: min(100vw, 520px); height: auto; -webkit-user-drag: none; user-select: none; }
-  #pageWrap { position: relative; flex: 0 0 auto; transition: transform 1s cubic-bezier(.22,.61,.21,1); will-change: transform; }
+  #pageWrap { position: relative; flex: 0 0 auto; margin: auto; transition: transform 1s cubic-bezier(.22,.61,.21,1); will-change: transform; }
+  @media (min-width: 700px) { #pageImg { width: auto; height: calc(100dvh - 88px); max-width: 94vw; } #bar { justify-content: center; } #bar #prev, #bar #next { flex: 0 1 210px; } #bar .main { flex: 0 1 400px; } }
   #pageImg { display: block; width: min(100vw, 520px); height: auto; }
   #pageWrap.zoom { animation: zin 1.6s ease both; } #pageWrap.pan { animation: pan 2.2s ease both; } #pageWrap.shake { animation: shk .5s ease both; }
   @keyframes zin { from { transform: scale(1);} to { transform: scale(1.06);} }
@@ -157,12 +158,12 @@ function frameRect(cx, cy, rw, rh, boost, altX, altY){
   let s = Math.min(SW / (rw/100*W), SH / (rh/100*H)) * 0.97 * (boost || 1);
   if (s > cover * 1.5) { s = cover * 1.5; if (altX !== undefined) { cx = altX; cy = altY; } }
   s = Math.max(fit * 0.9, Math.min(cover * 1.5, s));
-  const x0 = (SW - W) / 2;
+  const x0 = (SW - W) / 2, y0 = (SH - H) / 2;
   const px = (cx/100)*W, py = (cy/100)*H;
   let tx = SW/2 - x0 - px*s;
-  let ty = SH/2 - py*s;
+  let ty = SH/2 - y0 - py*s;
   if (W*s >= SW) tx = Math.max(SW - x0 - W*s, Math.min(-x0, tx)); else tx = (SW - W*s)/2 - x0;
-  if (H*s >= SH) ty = Math.max(SH - H*s, Math.min(0, ty)); else ty = (SH - H*s)/2;
+  if (H*s >= SH) ty = Math.max(SH - y0 - H*s, Math.min(-y0, ty)); else ty = (SH - H*s)/2 - y0;
   camState = { tx: tx, ty: ty, s: s };
   applyCam();
   return true;
@@ -182,12 +183,12 @@ function camToPanel(pn){
   }
   const cover = Math.max(SW / W, SH / H);
   const s = pn.size === "small" ? cover * 1.3 : pn.size === "normal" ? cover * 1.12 : cover;
-  const x0 = (SW - W) / 2;
+  const x0 = (SW - W) / 2, y0 = (SH - H) / 2;
   const px = (pn.x/100)*W, py = (pn.y/100)*H;
   let tx = SW/2 - x0 - px*s;
-  let ty = SH/2 - py*s;
+  let ty = SH/2 - y0 - py*s;
   if (W*s >= SW) tx = Math.max(SW - x0 - W*s, Math.min(-x0, tx)); else tx = (SW - W*s)/2 - x0;
-  if (H*s >= SH) ty = Math.max(SH - H*s, Math.min(0, ty)); else ty = (SH - H*s)/2;
+  if (H*s >= SH) ty = Math.max(SH - y0 - H*s, Math.min(-y0, ty)); else ty = (SH - H*s)/2 - y0;
   camState = { tx: tx, ty: ty, s: s };
   applyCam();
   if (key !== camTarget) { whoosh.currentTime = 0; whoosh.play().catch(()=>{}); }
@@ -231,12 +232,12 @@ function setGlow(ln){
     if (!framed) {
     const cover = Math.max(SW / W, SH / H);
     const s = ln.focus ? Math.max(cover * 1.25, (ln.focus.zoom || 1.8) * 0.9) : (ln.panelSize === "small" ? cover * 1.3 : ln.panelSize === "normal" ? cover * 1.12 : cover);
-    const x0 = (SW - W) / 2;
+    const x0 = (SW - W) / 2, y0 = (SH - H) / 2;
     const px = (pt.x/100)*W, py = (pt.y/100)*H;
     let tx = SW/2 - x0 - px*s;
-    let ty = SH/2 - py*s;
+    let ty = SH/2 - y0 - py*s;
     if (W*s >= SW) tx = Math.max(SW - x0 - W*s, Math.min(-x0, tx)); else tx = (SW - W*s)/2 - x0;
-    if (H*s >= SH) ty = Math.max(SH - H*s, Math.min(0, ty)); else ty = (SH - H*s)/2;
+    if (H*s >= SH) ty = Math.max(SH - y0 - H*s, Math.min(-y0, ty)); else ty = (SH - H*s)/2 - y0;
     camState = { tx: tx, ty: ty, s: s };
     applyCam();
     if (key !== camTarget) { whoosh.currentTime = 0; whoosh.play().catch(()=>{}); }
