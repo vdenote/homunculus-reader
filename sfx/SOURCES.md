@@ -29,6 +29,8 @@ credited below (attribution is included here as required).
 | `bills.mp3` | 3.2 s | "Counting Money" by 190042, Freesound #487569 (preview MP3), trimmed — https://freesound.org/people/190042/sounds/487569/ | CC BY 3.0 |
 | `lighter.mp3` | 2.1 s | "Cheap cigarette lighter" by stephan / pdsounds.org (flick + gas hiss) — https://upload.wikimedia.org/wikipedia/commons/6/65/Cheap_cigarette_lighter.ogg (Wikimedia Commons) | Public domain |
 | `chair.mp3` | 2.1 s | "Metal Chair Scraping Concrete Basement Floor" by RutgerMuller, Freesound #104351 (preview MP3), trimmed to one scrape — https://freesound.org/people/RutgerMuller/sounds/104351/ | CC0 |
+| `gasp.mp3` | 0.7 s | "Man gasp of breath" by ckvoiceover, Freesound #401333 (preview MP3), trimmed to the single gasp — https://freesound.org/people/ckvoiceover/sounds/401333/ | CC0 |
+| `knock.mp3` | 1.1 s | "Knocking on Window.wav" by jimbo555, Freesound #630495 (preview MP3), trimmed to three knocks — https://freesound.org/people/jimbo555/sounds/630495/ | CC0 |
 
 ## Notes
 
