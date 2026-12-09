@@ -99,7 +99,7 @@ function showPage(){
 }
 function openReader(){ $("#library").style.display="none"; $("#reader").style.display="flex"; pageIdx=0; showPage(); }
 
-let S = { active:false, paused:false, idx:0, phase:"idle", auto:true, zoom:true };
+let S = { active:false, paused:false, idx:0, phase:"idle", auto:true, zoom:true, back:0 };
 function gapAfter(prev, next){
   if (!next) return 0;
   if (prev.speaker !== next.speaker) return 1200;
@@ -167,6 +167,7 @@ function step(){
   audio.src = ln.audio;
   audio.onended = () => {
     if (!S.active) return;
+    S.back = 0;
     S.phase = "gap";
     const g = gapAfter(ln, lines[S.idx + 1]);
     S.idx++;
@@ -175,10 +176,11 @@ function step(){
   audio.onerror = () => { S.idx++; timers.push(setTimeout(step, 250)); };
   audio.play().catch(()=>{ S.idx++; timers.push(setTimeout(step, 250)); });
 }
-function startPlay(from){
+function startPlay(from, keepBack){
   const lines = DATA.pages[pageIdx].lines;
   if (!lines.length) { toast("صفحة صامتة"); return; }
   clearTimers(); audio.pause();
+  if (!keepBack) S.back = 0;
   S.active = true; S.paused = false; S.idx = from;
   $("#playBtn").textContent = "⏸ وقف";
   step();
@@ -199,7 +201,7 @@ function togglePlay(){
   }
 }
 $("#playBtn").onclick = togglePlay;
-$("#repLine").onclick = () => { if (DATA.pages[pageIdx].lines.length) startPlay(Math.min(S.idx, DATA.pages[pageIdx].lines.length - 1)); };
+$("#repLine").onclick = () => { const lines = DATA.pages[pageIdx].lines; if (!lines.length) return; const cur = S.phase === "line" ? S.idx : Math.max(0, S.idx - 1); const target = Math.max(0, cur - (S.back || 0)); S.back = (S.back || 0) + 1; startPlay(target, true); };
 $("#repPage").onclick = () => startPlay(0);
 $("#autoBtn").onclick = () => { S.auto = !S.auto; $("#autoBtn").textContent = "Auto: " + (S.auto ? "نعم" : "لا"); toast(S.auto ? "التنقل التلقائي مفعّل" : "التنقل التلقائي موقف"); };
 $("#setBtn").onclick = () => { const p = $("#setPanel"); p.style.display = p.style.display === "flex" ? "none" : "flex"; };
