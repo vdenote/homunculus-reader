@@ -1,0 +1,40 @@
+# SFX Library — Sources & Licenses
+
+All files are MP3, loudness-normalized with ffmpeg `loudnorm` (beds ≈ −24 LUFS,
+spots ≈ −15 LUFS). Beds are self-crossfaded so they loop seamlessly.
+Only free licenses are used: CC0 / public domain, plus CC BY and CC BY-SA files
+credited below (attribution is included here as required).
+
+## Beds (ambience loops)
+
+| File | Duration | Source | License |
+|---|---|---|---|
+| `street.mp3` | 45.0 s | "Ambient sound street traffic Berlin 2026-05-17" by SchlurcherBot — https://upload.wikimedia.org/wikipedia/commons/6/6a/Ambient_sound_street_traffic_Berlin_2026-05-17.oga (Wikimedia Commons) | CC BY-SA 4.0 |
+| `park.mp3` | 40.0 s | "Gentle breeze and birds singing" by ezwa / pdsounds.org — https://upload.wikimedia.org/wikipedia/commons/0/0e/Gentle_breeze_and_birds_singing.ogg (Wikimedia Commons) | Public domain |
+| `car.mp3` | 36.0 s | "Car Sound Effects Pack" by GGBotNet, file `Car_Engine_Loop.ogg`, repeated with crossfades — https://opengameart.org/content/car-sound-effects-pack-low-quality | CC0 |
+| `night.mp3` | 49.0 s | "Nature sounds ambience in a Dordogne pond" by Glaneur de sons (via Freesound #34379) — https://upload.wikimedia.org/wikipedia/commons/f/fe/Nature_sounds_ambience_in_a_Dordogne_pond.ogg (Wikimedia Commons) | CC BY 3.0 |
+| `clinic.mp3` | 45.0 s | "AMBLM tv studio room tone ambience noise lights off xy" by LudwigMueller, Freesound #329550 (preview MP3) — https://freesound.org/people/LudwigMueller/sounds/329550/ | CC0 |
+
+## Spots (one-shots)
+
+| File | Duration | Source | License |
+|---|---|---|---|
+| `footsteps.mp3` | 2.6 s | "Fantozzi's Footsteps (Grass/Sand & Stone)" by Fantozzi — stone steps L1/R1/L2/R2 sequenced — https://opengameart.org/content/fantozzis-footsteps-grasssand-stone | CC0 |
+| `door_open.mp3` | 1.0 s | "Door Open, Door Close Set" by qubodup, file `qubodup-DoorOpen01.flac` — https://opengameart.org/content/door-open-door-close-set | CC0 |
+| `door_close.mp3` | 1.0 s | "Door Open, Door Close Set" by qubodup, file `qubodup-DoorClose01.flac` — https://opengameart.org/content/door-open-door-close-set | CC0 |
+| `lock.mp3` | 0.4 s | "100 CC0 SFX" by rubberduck, file `key_open_01.ogg` (key turning) — https://opengameart.org/content/100-cc0-sfx | CC0 |
+| `car_door.mp3` | 0.6 s | "Car Sound Effects Pack" by GGBotNet, file `Car_Door_Close.ogg` — https://opengameart.org/content/car-sound-effects-pack-low-quality | CC0 |
+| `engine_start.mp3` | 3.7 s | "Car engine start 01" by looneybits (crank + catch) crossfaded into GGBotNet `Car_Engine_Loop.ogg` idle — https://opengameart.org/content/car-engine-start-01 + car pack above | CC0 |
+| `glass.mp3` | 0.8 s | "100 CC0 SFX" by rubberduck, file `dishes_01.ogg` (plate/glass clink set down) — https://opengameart.org/content/100-cc0-sfx | CC0 |
+| `bills.mp3` | 3.2 s | "Counting Money" by 190042, Freesound #487569 (preview MP3), trimmed — https://freesound.org/people/190042/sounds/487569/ | CC BY 3.0 |
+| `lighter.mp3` | 2.1 s | "Cheap cigarette lighter" by stephan / pdsounds.org (flick + gas hiss) — https://upload.wikimedia.org/wikipedia/commons/6/65/Cheap_cigarette_lighter.ogg (Wikimedia Commons) | Public domain |
+| `chair.mp3` | 2.1 s | "Metal Chair Scraping Concrete Basement Floor" by RutgerMuller, Freesound #104351 (preview MP3), trimmed to one scrape — https://freesound.org/people/RutgerMuller/sounds/104351/ | CC0 |
+
+## Notes
+
+- Pixabay was unreachable (domain blocked), so all material comes from
+  Wikimedia Commons, OpenGameArt and Freesound — all verified as real audio
+  with ffprobe before processing.
+- No whoosh/zoom sound is included anywhere in this library (forbidden by the user).
+- Attribution-required files: `street.mp3` (CC BY-SA 4.0, SchlurcherBot),
+  `night.mp3` (CC BY 3.0, Glaneur de sons), `bills.mp3` (CC BY 3.0, 190042).
