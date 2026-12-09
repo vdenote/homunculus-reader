@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,10 +15,10 @@
   #gate .go { padding: 12px 34px; border: none; border-radius: 12px; background: linear-gradient(135deg, #b3001b, #5c0013); color: #fff; font-size: 16px; }
   #gate .err { color: #ff5566; font-size: 13px; min-height: 18px; }
   #library { padding: 0 0 48px; max-width: 1060px; margin: 0 auto; }
-  #brand { font-size: 26px; font-weight: 900; letter-spacing: 2px; padding: 18px 18px 4px; }
+  #brand { font-size: 26px; font-weight: 900; letter-spacing: 2px; padding: 18px 18px 4px; display: flex; align-items: center; }
   #brand span { color: #ff3355; }
   #library .sub { color: #999; font-size: 13px; padding: 0 18px; margin-bottom: 14px; }
-  #hero { position: relative; margin: 6px 14px 8px; border-radius: 20px; overflow: hidden; background: #0c0d12 url("hero.webp") center 22% / cover no-repeat; border: 1px solid #26262e; }
+  #hero { position: relative; margin: 6px 14px 8px; border-radius: 20px; overflow: hidden; background: #0c0d12 url("bg.webp") center 26% / cover no-repeat; border: 1px solid #26262e; }
   #hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,5,8,.88) 30%, rgba(5,5,8,.45) 65%, rgba(5,5,8,.25)); }
   .heroIn { position: relative; z-index: 1; display: flex; gap: 20px; padding: 26px 22px; align-items: center; }
   .heroIn .cover { width: 168px; aspect-ratio: 3/4; object-fit: cover; border-radius: 14px; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 18px 44px rgba(0,0,0,.65); flex: 0 0 auto; }
@@ -31,13 +31,19 @@
   .hb.main { background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 700; }
   #chTitle { font-size: 19px; margin: 20px 18px 12px; }
   #chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 10px; padding: 0 14px; }
-  .tile { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border-radius: 14px; border: 1px solid #26262b; background: #121215; color: #eee; }
+  .tile { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border-radius: 14px; border: 1px solid #2c2c33; background: rgba(13,13,17,.88); backdrop-filter: blur(3px); color: #eee; }
   .tile .num { font-size: 23px; font-weight: 800; }
   .tile .bdg { font-size: 11px; color: #9a9aa5; }
   .tile.audio { border-color: #b3001b; box-shadow: 0 0 14px rgba(179,0,27,.35); background: linear-gradient(160deg, #1a0d12, #121215); }
   .tile.audio .bdg { color: #ff8296; }
   .tile.lock { opacity: .4; }
   @media (max-width: 560px) { .heroIn { flex-direction: column; text-align: center; padding: 22px 16px; } .heroTxt .desc { margin-inline: auto; } .heroBtns { justify-content: center; } .heroIn .cover { width: 138px; } .heroTxt h1 { font-size: 32px; } }
+  #bgFixed { position: fixed; inset: 0; background: #0a0a0c url("bg.webp") center 18% / cover no-repeat; z-index: 0; }
+  #gate, #library, #reader { position: relative; z-index: 1; }
+  #brand #setBtn { margin-inline-start: auto; background: rgba(18,18,22,.85); border: 1px solid #3a3a44; color: #fff; border-radius: 10px; width: 42px; height: 42px; font-size: 18px; }
+  #setPanel { margin: 0 14px 6px; border: 1px solid #26262e; border-radius: 16px; background: rgba(10,10,13,.92); padding: 12px; }
+  #setPanel .dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  #setPanel .dgrid button { background: #1b1b20; border: 1px solid #2c2c33; color: #eee; border-radius: 12px; padding: 13px 4px; font-size: 14px; }
   #reader { display: none; flex-direction: column; height: 100dvh; }
   #stage { position: relative; flex: 1; overflow: hidden; background: #000; display: flex; align-items: flex-start; justify-content: center; touch-action: none; }
   #pageImg { display: block; width: min(100vw, 520px); height: auto; -webkit-user-drag: none; user-select: none; }
@@ -69,6 +75,7 @@
 </style>
 </head>
 <body>
+<div id="bgFixed"></div>
 <div id="gate">
   <h1>JUST SHUT <span style="color:#ff3355">UP</span></h1>
   <p id="gateSub">Interactive reader — enter the access code</p>
@@ -78,8 +85,9 @@
 </div>
 
 <div id="library" style="display:none">
-  <header id="brand">JUST SHUT <span>UP</span></header>
+  <header id="brand">JUST SHUT <span>UP</span><button id="setBtn" title="Settings">⚙</button></header>
   <div class="sub" id="libSub">The interactive reader — hear the whole dialogue in one go</div>
+  <div id="setPanel" style="display:none"><div class="dgrid"><button id="audioBtn2"></button><button id="ambBtn2"></button><button id="autoBtn2"></button><button id="zoomBtn2"></button><button id="langBtn2"></button></div></div>
   <section id="hero">
     <div class="heroIn">
       <img class="cover" src="cover.webp" alt="Homunculus">
@@ -99,7 +107,7 @@
 <div id="reader">
   <div id="stage"><div id="pageWrap"><img id="pageImg" alt="صفحة مانغا"><div id="mark"></div></div></div>
   <span id="pgChip"></span>
-  <div id="dash"><div class="dhead"><span class="lbl" id="setLbl">Settings</span><button id="dashClose">✕</button></div><div class="dgrid"><button id="repLine">↺ Line</button><button id="repPage">↺ Page</button><button id="back">Library</button><button id="autoBtn">Auto: On</button><button id="zoomBtn">Zoom: On</button><button id="langBtn">Language: EN</button></div></div>
+  <div id="dash"><div class="dhead"><span class="lbl" id="setLbl">Settings</span><button id="dashClose">✕</button></div><div class="dgrid"><button id="repLine">↺ Line</button><button id="repPage">↺ Page</button><button id="back">Library</button><button id="audioBtn">Audio: On</button><button id="ambBtn">Ambience: On</button><button id="autoBtn">Auto: On</button><button id="zoomBtn">Zoom: On</button><button id="langBtn">Language: EN</button></div></div>
   <div id="bar">
     <button id="homeBtn" title="Chapters">⌂</button>
     <button id="prev">Previous</button>
@@ -134,34 +142,36 @@ function showPage(){
   const ambFile = p.ambience === "cafe" ? "ambience/cafe.mp3" : p.ambience === "interior" ? "ambience/interior.mp3" : "ambience/silence.mp3";
   amb.volume = p.ambience === "cafe" ? 0.045 : 0.13;
   if (!amb.src.endsWith(ambFile)) amb.src = ambFile;
-  amb.play().catch(()=>{});
+  if (S.audio && S.amb) amb.play().catch(()=>{}); else amb.pause();
 }
 function openReader(c){
   curCh = c || 3;
-  plainMode = !AUDIO_CH[curCh];
+  plainMode = !AUDIO_CH[curCh] || !S.audio;
   DATA = plainMode ? plainData(curCh) : AUDIO_CH[curCh];
   $("#playBtn").style.display = plainMode ? "none" : "";
-  $("#dashBtn").style.display = plainMode ? "none" : "";
+  $("#repLine").style.display = plainMode ? "none" : "";
+  $("#repPage").style.display = plainMode ? "none" : "";
   $("#dash").style.display = "none";
   $("#library").style.display="none"; $("#reader").style.display="flex"; pageIdx=0; showPage();
 }
 
-let S = { active:false, paused:false, idx:0, phase:"idle", auto:true, zoom:true, back:0, shot:0, sidx:0, flat:0, shots:[], lang: sessionStorage.getItem("hm_lang") || "en" };
+let S = { active:false, paused:false, idx:0, phase:"idle", auto:true, zoom:true, audio:true, amb:true, back:0, shot:0, sidx:0, flat:0, shots:[], lang: localStorage.getItem("hm_lang") || sessionStorage.getItem("hm_lang") || "en" };
+try { const p = JSON.parse(localStorage.getItem("hm_set") || "{}"); ["auto","zoom","audio","amb"].forEach(k => { if (typeof p[k] === "boolean") S[k] = p[k]; }); } catch(e) {}
+function saveSet(){ try { localStorage.setItem("hm_set", JSON.stringify({auto:S.auto, zoom:S.zoom, audio:S.audio, amb:S.amb})); } catch(e) {} }
 const T = {
-  en: { gateSub:"Interactive reader — enter the access code", enter:"Enter", wrong:"Wrong code", libSub:"The interactive reader — hear the whole dialogue in one go", settings:"Settings", auto:"Auto", zoom:"Zoom", on:"On", off:"Off", back:"Library", prev:"Previous", next:"Next", play:"▶ Listen", pause:"⏸ Pause", resume:"▶ Resume", repLine:"↺ Line", repPage:"↺ Page", page:"Page", silent:"Silent page", end:"End of chapter", ch:"Chapter", ready:"Ready", soon:"Soon", read:"Read", noAudio:"Audio coming soon — happy reading", kick:"The one story available now", desc:"Nakoshi, a man who lost everything and lives in his car, accepts a strange offer from a medical student: a hole drilled in his skull, for money... and after that, he starts seeing what no one else can see.", metaLine:"64 chapters • Arabic translation • Interactive voiced reading", start:"Start reading — Chapter 1", listen:"🎧 Chapter 3 with audio", chaptersH:"Chapters", langName:"EN" },
-  ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", auto:"Auto", zoom:"زوم", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"القصة المتاحة الآن", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • قراءة تفاعلية بالصوت", start:"ابدأ القراءة — الفصل 1", listen:"🎧 الفصل 3 بالصوت", chaptersH:"الفصول", langName:"عربي" }
+  en: { gateSub:"Interactive reader — enter the access code", enter:"Enter", wrong:"Wrong code", libSub:"The interactive reader — hear the whole dialogue in one go", settings:"Settings", audioL:"Audio", ambL:"Ambience", auto:"Auto", zoom:"Zoom", on:"On", off:"Off", back:"Library", prev:"Previous", next:"Next", play:"▶ Listen", pause:"⏸ Pause", resume:"▶ Resume", repLine:"↺ Line", repPage:"↺ Page", page:"Page", silent:"Silent page", end:"End of chapter", ch:"Chapter", ready:"Ready", soon:"Soon", read:"Read", noAudio:"Audio coming soon — happy reading", kick:"The one story available now", desc:"Nakoshi, a man who lost everything and lives in his car, accepts a strange offer from a medical student: a hole drilled in his skull, for money... and after that, he starts seeing what no one else can see.", metaLine:"64 chapters • Arabic translation • Interactive voiced reading", start:"Start reading — Chapter 1", listen:"🎧 Chapter 3 with audio", chaptersH:"Chapters", langName:"EN" },
+  ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", audioL:"الصوت", ambL:"الأجواء", auto:"Auto", zoom:"زوم", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"القصة المتاحة الآن", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • قراءة تفاعلية بالصوت", start:"ابدأ القراءة — الفصل 1", listen:"🎧 الفصل 3 بالصوت", chaptersH:"الفصول", langName:"عربي" }
 };
 const L = () => T[S.lang];
 function applyLang(){
   const t = L();
+  document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr"; document.documentElement.lang = S.lang;
   $("#gateSub").textContent = t.gateSub; $("#enter").textContent = t.enter;
   $("#libSub").textContent = t.libSub; $("#setLbl").textContent = t.settings;
   $("#back").textContent = t.back; $("#prev").textContent = t.prev; $("#next").textContent = t.next;
   $("#kick").textContent = t.kick; $("#desc").textContent = t.desc; $("#metaLine").textContent = t.metaLine; $("#startBtn").textContent = t.start; $("#listenBtn").textContent = t.listen; $("#chTitle").textContent = t.chaptersH;
   $("#repLine").textContent = t.repLine; $("#repPage").textContent = t.repPage;
-  $("#autoBtn").textContent = t.auto + ": " + (S.auto ? t.on : t.off);
-  $("#zoomBtn").textContent = t.zoom + ": " + (S.zoom ? t.on : t.off);
-  $("#langBtn").textContent = "Language: " + t.langName;
+  syncSetUI();
   if (!S.active) $("#playBtn").textContent = t.play;
   else if (S.paused) $("#playBtn").textContent = t.resume;
   else $("#playBtn").textContent = t.pause;
@@ -378,11 +388,30 @@ function togglePlay(){
 $("#playBtn").onclick = togglePlay;
 $("#repLine").onclick = () => { $("#dash").style.display = "none"; if (!DATA.pages[pageIdx].lines.length) return; const target = Math.max(0, S.flat - (S.back || 0)); S.back = (S.back || 0) + 1; startPlay(target, true); };
 $("#repPage").onclick = () => { $("#dash").style.display = "none"; startPlay(0); };
-$("#autoBtn").onclick = () => { S.auto = !S.auto; $("#autoBtn").textContent = L().auto + ": " + (S.auto ? L().on : L().off); };
-$("#langBtn").onclick = () => { S.lang = S.lang === "en" ? "ar" : "en"; sessionStorage.setItem("hm_lang", S.lang); applyLang(); };
+function syncSetUI(){ const t = L(); const set = (id, txt) => { const e = $(id); if (e) e.textContent = txt; };
+  set("#audioBtn", t.audioL + ": " + (S.audio ? t.on : t.off)); set("#audioBtn2", t.audioL + ": " + (S.audio ? t.on : t.off));
+  set("#ambBtn", t.ambL + ": " + (S.amb ? t.on : t.off)); set("#ambBtn2", t.ambL + ": " + (S.amb ? t.on : t.off));
+  set("#autoBtn", t.auto + ": " + (S.auto ? t.on : t.off)); set("#autoBtn2", t.auto + ": " + (S.auto ? t.on : t.off));
+  set("#zoomBtn", t.zoom + ": " + (S.zoom ? t.on : t.off)); set("#zoomBtn2", t.zoom + ": " + (S.zoom ? t.on : t.off));
+  set("#langBtn", "Language: " + t.langName); set("#langBtn2", "Language: " + t.langName); }
+function applyAudioMode(){ const was = plainMode; plainMode = !AUDIO_CH[curCh] || !S.audio; if (plainMode && !was) stopPlay();
+  $("#playBtn").style.display = plainMode ? "none" : ""; $("#repLine").style.display = plainMode ? "none" : ""; $("#repPage").style.display = plainMode ? "none" : "";
+  if (!S.audio || !S.amb) amb.pause(); else if (!plainMode) { const p = DATA.pages[pageIdx]; const f = p.ambience === "cafe" ? "ambience/cafe.mp3" : p.ambience === "interior" ? "ambience/interior.mp3" : "ambience/silence.mp3"; amb.volume = p.ambience === "cafe" ? 0.045 : 0.13; if (!amb.src.endsWith(f)) amb.src = f; amb.play().catch(()=>{}); } }
+function tog(key, after){ S[key] = !S[key]; saveSet(); syncSetUI(); if (after) after(); }
+$("#audioBtn").onclick = () => tog("audio", applyAudioMode);
+$("#audioBtn2").onclick = () => tog("audio", applyAudioMode);
+$("#ambBtn").onclick = () => tog("amb", applyAudioMode);
+$("#ambBtn2").onclick = () => tog("amb", applyAudioMode);
+$("#autoBtn").onclick = () => tog("auto");
+$("#autoBtn2").onclick = () => tog("auto");
+$("#setBtn").onclick = () => { const p = $("#setPanel"); p.style.display = p.style.display === "none" ? "" : "none"; };
+function flipLang(){ S.lang = S.lang === "en" ? "ar" : "en"; try { localStorage.setItem("hm_lang", S.lang); } catch(e) {} applyLang(); }
+$("#langBtn").onclick = flipLang;
+$("#langBtn2").onclick = flipLang;
 $("#dashBtn").onclick = () => { const p = $("#dash"); p.style.display = p.style.display === "block" ? "none" : "block"; };
 $("#dashClose").onclick = () => { $("#dash").style.display = "none"; };
-$("#zoomBtn").onclick = () => { S.zoom = !S.zoom; $("#zoomBtn").textContent = L().zoom + ": " + (S.zoom ? L().on : L().off); if (!S.zoom) { camReset(); } else { $("#mark").style.opacity = 0; } };
+$("#zoomBtn").onclick = () => tog("zoom", () => { if (!S.zoom) camReset(); else $("#mark").style.opacity = 0; });
+$("#zoomBtn2").onclick = () => tog("zoom");
 $("#prev").onclick = () => { if (pageIdx > 0) { pageIdx--; showPage(); } };
 $("#next").onclick = () => { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); } else toast(L().end); };
 $("#homeBtn").onclick = () => { $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
