@@ -189,8 +189,13 @@ function applyLang(){
 }
 function gapAfter(prev, next){
   if (!next) return 0;
-  if (prev.speaker !== next.speaker) return 1200;
-  return 650;
+  if (prev.speaker !== next.speaker) return 700;
+  return 350;
+}
+function dwellFor(panel){
+  const r = panel.rect || { w: 100, h: 100 };
+  const area = (r.w * r.h) / 100;
+  return Math.round(Math.max(800, Math.min(1900, 700 + area * 11)));
 }
 const AMB = { cafe: ["ambience/cafe.mp3", 0.045], interior: ["ambience/interior.mp3", 0.13], silence: ["ambience/silence.mp3", 0.13], street: ["sfx/street.mp3", 0.10], park: ["sfx/park.mp3", 0.10], car: ["sfx/car.mp3", 0.10], night: ["sfx/night.mp3", 0.09], clinic: ["sfx/clinic.mp3", 0.10] };
 function ambFor(p){ return AMB[p.ambience] || AMB.silence; }
@@ -344,7 +349,7 @@ function step(){
       camToPanel(sh.panel);
       if (sh.panel.sfx) playPanelSfx(sh.panel.sfx);
       S.phase = "dwell";
-      timers.push(setTimeout(() => { S.shot++; S.sidx = 0; step(); }, 1900));
+      timers.push(setTimeout(() => { S.shot++; S.sidx = 0; step(); }, dwellFor(sh.panel)));
       return;
     }
     S.shot++; S.sidx = 0; step(); return;
@@ -358,19 +363,20 @@ function step(){
   setGlow(ln);
   const camMoved = camTarget !== camBefore;
   audio.src = ln.audio;
-  const adv = () => { if (!S.active) return; S.back = 0; S.phase = "gap"; const nxt = sh.lines[S.sidx + 1]; const g = nxt ? gapAfter(ln, nxt) : 600; S.sidx++; timers.push(setTimeout(step, g)); };
+  const adv = () => { if (!S.active) return; S.back = 0; S.phase = "gap"; const nxt = sh.lines[S.sidx + 1]; const g = nxt ? gapAfter(ln, nxt) : 400; S.sidx++; timers.push(setTimeout(step, g)); };
   audio.onended = adv;
   audio.onerror = () => { S.sidx++; timers.push(setTimeout(step, 250)); };
   const seq = (S.playSeq = (S.playSeq || 0) + 1);
   const playNow = () => { if (!S.active || S.paused || S.playSeq !== seq) return; audio.play().catch(() => { S.sidx++; timers.push(setTimeout(step, 250)); }); };
-  if (camMoved && S.zoom) timers.push(setTimeout(playNow, 650)); else playNow();
+  if (camMoved && S.zoom) timers.push(setTimeout(playNow, 450)); else playNow();
 }
 function startPlay(from, keepBack){
   clearTimers(); audio.pause();
   if (!keepBack) S.back = 0;
   S.shots = buildShots();
   S.active = true; S.paused = false;
-  let acc = 0, placed = false;
+  if (from === 0 && !keepBack) { S.shot = 0; S.sidx = 0; }
+  let acc = 0, placed = from === 0 && !keepBack;
   for (let i = 0; i < S.shots.length && !placed; i++) {
     if (from < acc + S.shots[i].lines.length) { S.shot = i; S.sidx = from - acc; placed = true; }
     acc += S.shots[i].lines.length;
