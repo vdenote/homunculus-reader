@@ -30,7 +30,12 @@
   @keyframes pan { from { transform: translateX(0);} to { transform: translateX(-2.5%);} }
   @keyframes shk { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(5px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(3px)} }
   @keyframes gpulse { 0%,100%{ transform: scale(1); opacity:.85;} 50%{ transform: scale(1.12); opacity:.5;} }
-  #bar { height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: #101013; border-top: 1px solid #232329; }
+  #setPanel { display: none; background: #141417; border-top: 1px solid #232329; padding: 10px 12px; gap: 10px; align-items: center; flex-wrap: wrap; }
+  #setPanel .lbl { font-size: 13px; color: #aaa; width: 100%; }
+  #bar { min-height: 56px; display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #101013; border-top: 1px solid #232329; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #bar::-webkit-scrollbar { display: none; }
+  #bar button { flex: 0 0 auto; white-space: nowrap; }
+  #pgLabel { flex: 0 0 auto; white-space: nowrap; }
   #bar button { border: 1px solid #2c2c33; background: #17171b; color: #eee; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
   #bar .main { flex: 1; background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 600; }
   #pgLabel { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
@@ -57,15 +62,15 @@
 
 <div id="reader">
   <div id="stage"><div id="pageWrap"><img id="pageImg" alt="صفحة مانغا"><div id="mark"></div></div></div>
+  <div id="setPanel"><span class="lbl">الإعدادات</span><button id="autoBtn">Auto: نعم</button><button id="zoomBtn">زوم: نعم</button></div>
   <div id="bar">
     <button id="back">المكتبة</button>
     <button id="prev">السابق</button>
     <button class="main" id="playBtn">▶ سمع الحوار</button>
     <button id="repLine">↺ السطر</button>
     <button id="repPage">↺ الصفحة</button>
-    <button id="autoBtn">Auto: نعم</button>
-    <button id="zoomBtn">زوم: نعم</button>
     <button id="next">التالي</button>
+    <button id="setBtn">⚙</button>
     <span id="pgLabel"></span>
   </div>
 </div>
@@ -197,6 +202,7 @@ $("#playBtn").onclick = togglePlay;
 $("#repLine").onclick = () => { if (DATA.pages[pageIdx].lines.length) startPlay(Math.min(S.idx, DATA.pages[pageIdx].lines.length - 1)); };
 $("#repPage").onclick = () => startPlay(0);
 $("#autoBtn").onclick = () => { S.auto = !S.auto; $("#autoBtn").textContent = "Auto: " + (S.auto ? "نعم" : "لا"); toast(S.auto ? "التنقل التلقائي مفعّل" : "التنقل التلقائي موقف"); };
+$("#setBtn").onclick = () => { const p = $("#setPanel"); p.style.display = p.style.display === "flex" ? "none" : "flex"; };
 $("#zoomBtn").onclick = () => { S.zoom = !S.zoom; $("#zoomBtn").textContent = "زوم: " + (S.zoom ? "نعم" : "لا"); if (!S.zoom) { camReset(); } else { $("#mark").style.opacity = 0; } toast(S.zoom ? "زوم الكاميرا مفعّل" : "شاشة ثابتة — غير علامة على الهضرة"); };
 $("#prev").onclick = () => { if (pageIdx > 0) { pageIdx--; showPage(); } };
 $("#next").onclick = () => { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); } else toast("نهاية المشهد التجريبي"); };
