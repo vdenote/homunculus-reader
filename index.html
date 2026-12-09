@@ -178,10 +178,11 @@ function togglePlay(){
   if (!S.paused) {
     S.paused = true; clearTimers();
     if (S.phase === "line") audio.pause();
+    camReset();
     $("#playBtn").textContent = "▶ كمل";
   } else {
     S.paused = false; $("#playBtn").textContent = "⏸ وقف";
-    if (S.phase === "line") audio.play().catch(()=>{});
+    if (S.phase === "line") { if (S.zoom) { const ln = DATA.pages[pageIdx].lines[S.idx]; if (ln) setGlow(ln); } audio.play().catch(()=>{}); }
     else timers.push(setTimeout(step, 350));
   }
 }
