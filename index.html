@@ -409,8 +409,9 @@ function showEndModal(){ const t = L(); const last = curCh >= 64;
 function hideEndModal(){ $("#endModal").style.display = "none"; }
 $("#emYes").onclick = () => { hideEndModal(); openReader(curCh + 1); };
 $("#emNo").onclick = () => { hideEndModal(); stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
-$("#prev").onclick = () => { if (pageIdx > 0) { pageIdx--; showPage(); } };
-$("#next").onclick = () => { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); } else showEndModal(); };
+function navStart(){ const p = DATA.pages[pageIdx]; if (!plainMode && p && ((p.lines || []).length || (p.panels || []).length)) startPlay(0); else if (S.active) stopPlay(); }
+$("#prev").onclick = () => { if (pageIdx > 0) { pageIdx--; showPage(); navStart(); } };
+$("#next").onclick = () => { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); navStart(); } else showEndModal(); };
 $("#homeBtn").onclick = () => { $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
 $("#back").onclick = () => { $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
 (() => {
