@@ -190,7 +190,6 @@ function gapAfter(prev, next){
   if (prev.speaker !== next.speaker) return 1200;
   return 650;
 }
-const whoosh = new Audio("ambience/whoosh.mp3"); whoosh.volume = 0.14;
 const sfxLib = { paper: "ambience/paper.mp3", metal: "ambience/metal.mp3", drill: "ambience/drill.mp3", thud: "ambience/thud.mp3", pour: "ambience/pour.mp3" };
 let camTarget = "";
 let camState = { tx: 0, ty: 0, s: 1 };
@@ -226,7 +225,7 @@ function camToPanel(pn){
   const key = "P" + pn.x + "," + pn.y;
   if (pn.rect) {
     if (frameRect(pn.rect.x + pn.rect.w/2, pn.rect.y + pn.rect.h/2, pn.rect.w, pn.rect.h, 1)) {
-      if (key !== camTarget) { whoosh.currentTime = 0; whoosh.play().catch(()=>{}); }
+      if (key !== camTarget) {  }
       camTarget = key;
       return;
     }
@@ -241,7 +240,7 @@ function camToPanel(pn){
   if (H*s >= SH) ty = Math.max(SH - y0 - H*s, Math.min(-y0, ty)); else ty = (SH - H*s)/2 - y0;
   camState = { tx: tx, ty: ty, s: s };
   applyCam();
-  if (key !== camTarget) { whoosh.currentTime = 0; whoosh.play().catch(()=>{}); }
+  if (key !== camTarget) {  }
   camTarget = key;
 }
 function setGlow(ln){
@@ -276,7 +275,7 @@ function setGlow(ln){
       const fr = ln.frame || ln.rect;
       const rk = "R" + fr.x + "," + fr.y + "," + fr.w;
       framed = frameRect(fr.x + fr.w/2, fr.y + fr.h/2, fr.w, fr.h, 1, ln.bubble.x, ln.bubble.y);
-      if (framed && rk !== camTarget) { whoosh.currentTime = 0; whoosh.play().catch(()=>{}); }
+      if (framed && rk !== camTarget) {  }
       if (framed) camTarget = rk;
     }
     if (!framed) {
@@ -290,7 +289,7 @@ function setGlow(ln){
     if (H*s >= SH) ty = Math.max(SH - y0 - H*s, Math.min(-y0, ty)); else ty = (SH - H*s)/2 - y0;
     camState = { tx: tx, ty: ty, s: s };
     applyCam();
-    if (key !== camTarget) { whoosh.currentTime = 0; whoosh.play().catch(()=>{}); }
+    if (key !== camTarget) {  }
     camTarget = key;
     }
   }
