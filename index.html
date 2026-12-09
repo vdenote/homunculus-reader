@@ -133,7 +133,8 @@ function camToPanel(pn){
   $("#mark").style.opacity = 0;
   if (!S.zoom || !img.clientWidth) { camReset(); return; }
   const W = img.clientWidth, H = img.clientHeight, SW = st.clientWidth, SH = st.clientHeight;
-  const s = pn.size === "small" ? 1.35 : 1;
+  const cover = Math.max(SW / W, SH / H);
+  const s = pn.size === "small" ? cover * 1.3 : pn.size === "normal" ? cover * 1.12 : cover;
   const x0 = (SW - W) / 2;
   const px = (pn.x/100)*W, py = (pn.y/100)*H;
   let tx = SW/2 - x0 - px*s;
@@ -173,7 +174,8 @@ function setGlow(ln){
   const st = $("#stage");
   const W = img.clientWidth, H = img.clientHeight, SW = st.clientWidth, SH = st.clientHeight;
   if (W && H && SW && SH) {
-    const s = ln.focus ? (ln.focus.zoom || 1.8) : (ln.panelSize === "small" ? 1.35 : 1);
+    const cover = Math.max(SW / W, SH / H);
+    const s = ln.focus ? Math.max(cover * 1.25, (ln.focus.zoom || 1.8) * 0.9) : (ln.panelSize === "small" ? cover * 1.3 : ln.panelSize === "normal" ? cover * 1.12 : cover);
     const x0 = (SW - W) / 2;
     const px = (pt.x/100)*W, py = (pt.y/100)*H;
     let tx = SW/2 - x0 - px*s;
