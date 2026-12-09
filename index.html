@@ -71,6 +71,12 @@
   #mark { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; border: 2px solid rgba(255,205,90,.75); box-shadow: 0 0 18px rgba(255,205,90,.25) inset; pointer-events: none; z-index: 5; opacity: 0; transition: opacity .3s, left .4s, top .4s; }
   #mark.ito { border-color: rgba(255,95,110,.8); box-shadow: 0 0 18px rgba(255,95,110,.25) inset; }
   #mark.waiter { border-color: rgba(160,200,255,.85); box-shadow: 0 0 18px rgba(160,200,255,.25) inset; }
+  #endModal { position: fixed; inset: 0; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; z-index: 60; padding: 20px; }
+  #endModal .emCard { background: #121216; border: 1px solid #2c2c33; border-radius: 18px; padding: 24px 20px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+  #endModal .emTitle { font-size: 18px; line-height: 1.7; margin-bottom: 18px; }
+  #endModal .emBtns { display: flex; gap: 10px; }
+  #endModal .emBtns button { flex: 1; padding: 13px; border-radius: 12px; border: 1px solid #3a3a44; background: #1b1b20; color: #fff; font-size: 16px; }
+  #endModal #emYes { background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 700; }
   #toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); background: rgba(20,20,24,.92); border: 1px solid #333; color: #eee; padding: 8px 14px; border-radius: 99px; font-size: 13px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 40; max-width: 92vw; text-align: center; }
 </style>
 </head>
@@ -116,6 +122,7 @@
     <button id="dashBtn">⚙</button>
   </div>
 </div>
+<div id="endModal"><div class="emCard"><div class="emTitle" id="emTitle"></div><div class="emBtns"><button id="emYes">Yes</button><button id="emNo">No</button></div></div></div>
 <div id="toast"></div>
 
 <script src="chapters.js"></script>
@@ -159,8 +166,8 @@ let S = { active:false, paused:false, idx:0, phase:"idle", auto:true, zoom:true,
 try { const p = JSON.parse(localStorage.getItem("hm_set") || "{}"); ["auto","zoom","audio","amb"].forEach(k => { if (typeof p[k] === "boolean") S[k] = p[k]; }); } catch(e) {}
 function saveSet(){ try { localStorage.setItem("hm_set", JSON.stringify({auto:S.auto, zoom:S.zoom, audio:S.audio, amb:S.amb})); } catch(e) {} }
 const T = {
-  en: { gateSub:"Interactive reader — enter the access code", enter:"Enter", wrong:"Wrong code", libSub:"The interactive reader — hear the whole dialogue in one go", settings:"Settings", audioL:"Audio", ambL:"Ambience", auto:"Auto", zoom:"Zoom", on:"On", off:"Off", back:"Library", prev:"Previous", next:"Next", play:"▶ Listen", pause:"⏸ Pause", resume:"▶ Resume", repLine:"↺ Line", repPage:"↺ Page", page:"Page", silent:"Silent page", end:"End of chapter", ch:"Chapter", ready:"Ready", soon:"Soon", read:"Read", noAudio:"Audio coming soon — happy reading", kick:"The one story available now", desc:"Nakoshi, a man who lost everything and lives in his car, accepts a strange offer from a medical student: a hole drilled in his skull, for money... and after that, he starts seeing what no one else can see.", metaLine:"64 chapters • Arabic translation • Interactive voiced reading", start:"Start reading — Chapter 1", listen:"🎧 Chapter 3 with audio", chaptersH:"Chapters", langName:"EN" },
-  ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", audioL:"الصوت", ambL:"الأجواء", auto:"Auto", zoom:"زوم", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"القصة المتاحة الآن", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • قراءة تفاعلية بالصوت", start:"ابدأ القراءة — الفصل 1", listen:"🎧 الفصل 3 بالصوت", chaptersH:"الفصول", langName:"عربي" }
+  en: { gateSub:"Interactive reader — enter the access code", enter:"Enter", wrong:"Wrong code", libSub:"The interactive reader — hear the whole dialogue in one go", settings:"Settings", audioL:"Audio", ambL:"Ambience", auto:"Auto", zoom:"Zoom", on:"On", off:"Off", back:"Library", prev:"Previous", next:"Next", play:"▶ Listen", pause:"⏸ Pause", resume:"▶ Resume", repLine:"↺ Line", repPage:"↺ Page", page:"Page", silent:"Silent page", end:"End of chapter", yes:"Yes", no:"No", lastOne:"This was the last chapter 🏁", endQ:"Chapter %n% finished — go to chapter %m%?", ch:"Chapter", ready:"Ready", soon:"Soon", read:"Read", noAudio:"Audio coming soon — happy reading", kick:"The one story available now", desc:"Nakoshi, a man who lost everything and lives in his car, accepts a strange offer from a medical student: a hole drilled in his skull, for money... and after that, he starts seeing what no one else can see.", metaLine:"64 chapters • Arabic translation • Interactive voiced reading", start:"Start reading — Chapter 1", listen:"🎧 Chapter 3 with audio", chaptersH:"Chapters", langName:"EN" },
+  ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", audioL:"الصوت", ambL:"الأجواء", auto:"Auto", zoom:"زوم", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", yes:"نعم", no:"لا", lastOne:"هذا كان آخر فصل 🏁", endQ:"سالا الفصل %n% — تدوز للفصل %m%؟", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"القصة المتاحة الآن", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • قراءة تفاعلية بالصوت", start:"ابدأ القراءة — الفصل 1", listen:"🎧 الفصل 3 بالصوت", chaptersH:"الفصول", langName:"عربي" }
 };
 const L = () => T[S.lang];
 function applyLang(){
@@ -321,6 +328,7 @@ function step(){
     }
     stopPlay();
     if (S.auto && pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); startPlay(0); }
+    else if (pageIdx >= DATA.pages.length - 1) showEndModal();
     return;
   }
   const sh = shots[S.shot];
@@ -412,8 +420,15 @@ $("#dashBtn").onclick = () => { const p = $("#dash"); p.style.display = p.style.
 $("#dashClose").onclick = () => { $("#dash").style.display = "none"; };
 $("#zoomBtn").onclick = () => tog("zoom", () => { if (!S.zoom) camReset(); else $("#mark").style.opacity = 0; });
 $("#zoomBtn2").onclick = () => tog("zoom");
+function showEndModal(){ const t = L(); const last = curCh >= 64;
+  $("#emTitle").textContent = last ? t.lastOne : t.endQ.replace("%n%", curCh).replace("%m%", curCh + 1);
+  $("#emYes").style.display = last ? "none" : ""; $("#emYes").textContent = t.yes; $("#emNo").textContent = last ? t.back : t.no;
+  $("#endModal").style.display = "flex"; }
+function hideEndModal(){ $("#endModal").style.display = "none"; }
+$("#emYes").onclick = () => { hideEndModal(); openReader(curCh + 1); };
+$("#emNo").onclick = () => { hideEndModal(); stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
 $("#prev").onclick = () => { if (pageIdx > 0) { pageIdx--; showPage(); } };
-$("#next").onclick = () => { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); } else toast(L().end); };
+$("#next").onclick = () => { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); } else showEndModal(); };
 $("#homeBtn").onclick = () => { $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
 $("#back").onclick = () => { $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
 (() => {
@@ -433,6 +448,7 @@ function onFingerUp(){
     if (S.phase !== "holdEnd" || !S.active || S.paused || !S.auto) return;
     stopPlay();
     if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); startPlay(0); }
+    else showEndModal();
   }, 1000));
 }
 
