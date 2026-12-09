@@ -64,7 +64,7 @@
     <button class="main" id="playBtn">▶ سمع الحوار</button>
     <button id="repLine">↺ السطر</button>
     <button id="repPage">↺ الصفحة</button>
-    <button id="autoBtn">Auto: لا</button>
+    <button id="autoBtn">Auto: نعم</button>
     <button id="next">التالي</button>
     <span id="pgLabel"></span>
   </div>
@@ -88,12 +88,13 @@ function showPage(){
   $("#pgLabel").textContent = "صفحة " + p.page + " / " + DATA.pageCount;
   $("#glow").style.opacity = 0;
   const ambFile = p.ambience === "cafe" ? "ambience/cafe.mp3" : p.ambience === "interior" ? "ambience/interior.mp3" : "ambience/silence.mp3";
+  amb.volume = p.ambience === "cafe" ? 0.045 : 0.13;
   if (!amb.src.endsWith(ambFile)) amb.src = ambFile;
   amb.play().catch(()=>{});
 }
 function openReader(){ $("#library").style.display="none"; $("#reader").style.display="flex"; pageIdx=0; showPage(); }
 
-let S = { active:false, paused:false, idx:0, phase:"idle", auto:false };
+let S = { active:false, paused:false, idx:0, phase:"idle", auto:true };
 function gapAfter(prev, next){
   if (!next) return 0;
   if (prev.speaker !== next.speaker) return 1200;
