@@ -35,6 +35,9 @@ credited below (attribution is included here as required).
 | `groan1.mp3` | 2.9 s | "GROANING.wav" by vmgraw, Freesound #257706 (preview MP3), trimmed to the single pain groan — https://freesound.org/people/vmgraw/sounds/257706/ | CC0 |
 | `groan2.mp3` | 2.8 s | "Pain part 1: groan, torture, suffering, despair, man, male" by kentspublicdomain, Freesound #344682 (preview MP3), trimmed to the sustained groan segment (4.5–7.3 s of the source) — https://freesound.org/people/kentspublicdomain/sounds/344682/ | CC0 |
 | `groan3.mp3` | 3.3 s | "Groan_male.wav" by deleted_user_2104797, Freesound #166124 (preview MP3), trimmed — https://freesound.org/people/deleted_user_2104797/sounds/166124/ | CC0 |
+| `snore.mp3` | 8.0 s | "SNORING" by wanaki, Freesound #768329 (preview MP3), trimmed to two full snore cycles (0.5–8.5 s of the source) — https://freesound.org/people/wanaki/sounds/768329/ | CC0 |
+| `brush.mp3` | 3.8 s | "brushing-teeth-1.wav" by trivialdrivel, Freesound #340275 (preview MP3), trimmed to a continuous scrubbing segment (11.5–15.25 s of the source) — https://freesound.org/people/trivialdrivel/sounds/340275/ | CC0 |
+| `heartbeat.mp3` | 7.8 s | "Heartbeat" by JonasTisell, Freesound #670465 (preview MP3), trimmed — real resting heartbeat at ~61 BPM, recorded by Andy Jack — https://freesound.org/people/JonasTisell/sounds/670465/ | CC0 |
 
 ## Notes
 
@@ -44,3 +47,5 @@ credited below (attribution is included here as required).
 - No whoosh/zoom sound is included anywhere in this library (forbidden by the user).
 - Attribution-required files: `street.mp3` (CC BY-SA 4.0, SchlurcherBot),
   `night.mp3` (CC BY 3.0, Glaneur de sons), `bills.mp3` (CC BY 3.0, 190042).
+| womb.mp3 | Built in-house: heartbeat.mp3 (CC0, above) low-passed + brown-noise womb wash, slow tremolo | Muse (mix) | local mix | CC0 (source) |
+| snore.mp3 | SNORING — wanaki — https://freesound.org/people/wanaki/sounds/768329/ | wanaki | Freesound #768329 | CC0 |
