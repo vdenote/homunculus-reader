@@ -32,6 +32,9 @@ credited below (attribution is included here as required).
 | `gasp.mp3` | 0.7 s | "Man gasp of breath" by ckvoiceover, Freesound #401333 (preview MP3), trimmed to the single gasp — https://freesound.org/people/ckvoiceover/sounds/401333/ | CC0 |
 | `knock.mp3` | 1.1 s | "Knocking on Window.wav" by jimbo555, Freesound #630495 (preview MP3), trimmed to three knocks — https://freesound.org/people/jimbo555/sounds/630495/ | CC0 |
 | `moto.mp3` | 5.1 s | "motorcycle real throaty various pull up stop and start pull away and start idle stop end" by kyles, Freesound #404983 (preview MP3), edited to the start + ride-away event (ignition burst, idle, rev, doppler departure fade) — https://freesound.org/people/kyles/sounds/404983/ | CC0 |
+| `groan1.mp3` | 2.9 s | "GROANING.wav" by vmgraw, Freesound #257706 (preview MP3), trimmed to the single pain groan — https://freesound.org/people/vmgraw/sounds/257706/ | CC0 |
+| `groan2.mp3` | 2.8 s | "Pain part 1: groan, torture, suffering, despair, man, male" by kentspublicdomain, Freesound #344682 (preview MP3), trimmed to the sustained groan segment (4.5–7.3 s of the source) — https://freesound.org/people/kentspublicdomain/sounds/344682/ | CC0 |
+| `groan3.mp3` | 3.3 s | "Groan_male.wav" by deleted_user_2104797, Freesound #166124 (preview MP3), trimmed — https://freesound.org/people/deleted_user_2104797/sounds/166124/ | CC0 |
 
 ## Notes
 
