@@ -20,6 +20,7 @@ credited below (attribution is included here as required).
 | `boil.mp3` | 6.0 s | "olla de arroz hirviendo/ boiling rice pot" by jusebago, Freesound #514791 (preview MP3), 6 s segment self-crossfaded to loop — https://freesound.org/people/jusebago/sounds/514791/ | CC0 |
 | `waves.mp3` | 14.0 s | "Ocean" by wolfdoctor, Freesound #555121 (preview MP3) — night surf recorded in Rayong, Thailand; 18 s segment (64–82 s of the source) self-crossfaded to a 14 s loop, low-passed at 3.8 kHz so no insect/cricket band remains — https://freesound.org/people/wolfdoctor/sounds/555121/ | CC0 |
 | `camera.mp3` | 8.0 s | Steady Video8 tape-run whir (100–108 s segment, self-crossfaded to loop) from "Sony CCD-TR55E Video8 Camcorder.wav" by StefanoPTesta, Freesound #447887 (preview MP3) — https://freesound.org/people/StefanoPTesta/sounds/447887/ — plus two soft power-on beeps layered from "Starting up my video camera (unprocessed)" by Pixel_Stick, Freesound #875978 (preview MP3) — https://freesound.org/people/Pixel_Stick/sounds/875978/ | CC0 |
+| `rain.mp3` | 14.0 s | "Rain outside / Downpour" by Breviceps, Freesound #445959 (preview MP3) — monsoon downpour on blacktop, 15.2 s segment self-crossfaded to a 14 s loop, verified thunder-free (flat envelope, no low-band spikes) — https://freesound.org/people/Breviceps/sounds/445959/ | CC0 |
 
 ## Spots (one-shots)
 
@@ -49,6 +50,10 @@ credited below (attribution is included here as required).
 | `hood.mp3` | 1.0 s | "Car_hood-Slam-hollow-metallic.aif" by nmscher, Freesound #86236 (preview MP3), trimmed to the slam at ~1.1 s of the source — https://freesound.org/people/nmscher/sounds/86236/ | CC0 |
 | `stomach.mp3` | 2.0 s | "Growling stomach / Stomach rumbles" by Breviceps, Freesound #447911 (preview MP3), full clip with edge fades — https://freesound.org/people/Breviceps/sounds/447911/ | CC0 |
 | `vomit.mp3` | 3.4 s | Two soft retches from "Retching" by mefrancis13, Freesound #117605 (preview MP3) — https://freesound.org/people/mefrancis13/sounds/117605/ — with a brief muted splash tail from "(Fake) Vomit into Toilet" by mefrancis13, Freesound #117607 (preview MP3) — https://freesound.org/people/mefrancis13/sounds/117607/ — kept deliberately gentle (−24 LUFS) | CC0 |
+| `panting.mp3` | 3.9 s | "Respiración agitada (heavy breathing)" by Amekiano, Freesound #516696 (preview MP3), trimmed — man's heavy exhausted panting, breaths only, no voice — https://freesound.org/people/Amekiano/sounds/516696/ | CC0 |
+| `chalk.mp3` | 2.5 s | "Writing by chalk on the blackboard.wav" by deleted_user_7020630, Freesound #378400 (preview MP3), trimmed to a continuous writing segment (11.6–14.1 s of the source) — https://freesound.org/people/deleted_user_7020630/sounds/378400/ | CC0 |
+| `shiver.mp3` | 3.0 s | "chattering of teeth" by 13F_Panska_Petruzelova_Anna, Freesound #379206 (preview MP3), trimmed to the densest chattering segment — real teeth chattering from cold — https://freesound.org/people/13F_Panska_Petruzelova_Anna/sounds/379206/ | CC0 |
+| `fabric.mp3` | 2.5 s | "Nylon Jacket or Raincoat" by IENBA, Freesound #658410 (preview MP3), trimmed to a continuous rustle segment (8.1–10.6 s of the source) — thin nylon fabric handling, tent-like — https://freesound.org/people/IENBA/sounds/658410/ | CC0 |
 
 ## Notes
 
