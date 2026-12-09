@@ -18,6 +18,8 @@ credited below (attribution is included here as required).
 | `pigeons.mp3` | 12.0 s | "pidgeons cooing city park.wav" by pawsound, Freesound #154865 (preview MP3), 12 s segment self-crossfaded to loop — https://freesound.org/people/pawsound/sounds/154865/ | CC0 |
 | `murmur.mp3` | 12.0 s | "geroezemoes.wav" (distant crowd murmur) by gecop, Freesound #640254 (preview MP3), 12 s segment self-crossfaded to loop, low-passed at 1.4 kHz for a muffled far-away feel — https://freesound.org/people/gecop/sounds/640254/ | CC0 |
 | `boil.mp3` | 6.0 s | "olla de arroz hirviendo/ boiling rice pot" by jusebago, Freesound #514791 (preview MP3), 6 s segment self-crossfaded to loop — https://freesound.org/people/jusebago/sounds/514791/ | CC0 |
+| `waves.mp3` | 14.0 s | "Ocean" by wolfdoctor, Freesound #555121 (preview MP3) — night surf recorded in Rayong, Thailand; 18 s segment (64–82 s of the source) self-crossfaded to a 14 s loop, low-passed at 3.8 kHz so no insect/cricket band remains — https://freesound.org/people/wolfdoctor/sounds/555121/ | CC0 |
+| `camera.mp3` | 8.0 s | Steady Video8 tape-run whir (100–108 s segment, self-crossfaded to loop) from "Sony CCD-TR55E Video8 Camcorder.wav" by StefanoPTesta, Freesound #447887 (preview MP3) — https://freesound.org/people/StefanoPTesta/sounds/447887/ — plus two soft power-on beeps layered from "Starting up my video camera (unprocessed)" by Pixel_Stick, Freesound #875978 (preview MP3) — https://freesound.org/people/Pixel_Stick/sounds/875978/ | CC0 |
 
 ## Spots (one-shots)
 
@@ -45,6 +47,8 @@ credited below (attribution is included here as required).
 | `caw.mp3` | 0.95 s | "Crow Caw" by Jofae, Freesound #361470 (preview MP3), single caw with a short tail — https://freesound.org/people/Jofae/sounds/361470/ | CC0 |
 | `book.mp3` | 0.92 s | "Closing a Book" by Kodack, Freesound #256472 (preview MP3), trimmed to the single firmest close (2.4–3.3 s of the source) — https://freesound.org/people/Kodack/sounds/256472/ | CC0 |
 | `hood.mp3` | 1.0 s | "Car_hood-Slam-hollow-metallic.aif" by nmscher, Freesound #86236 (preview MP3), trimmed to the slam at ~1.1 s of the source — https://freesound.org/people/nmscher/sounds/86236/ | CC0 |
+| `stomach.mp3` | 2.0 s | "Growling stomach / Stomach rumbles" by Breviceps, Freesound #447911 (preview MP3), full clip with edge fades — https://freesound.org/people/Breviceps/sounds/447911/ | CC0 |
+| `vomit.mp3` | 3.4 s | Two soft retches from "Retching" by mefrancis13, Freesound #117605 (preview MP3) — https://freesound.org/people/mefrancis13/sounds/117605/ — with a brief muted splash tail from "(Fake) Vomit into Toilet" by mefrancis13, Freesound #117607 (preview MP3) — https://freesound.org/people/mefrancis13/sounds/117607/ — kept deliberately gentle (−24 LUFS) | CC0 |
 
 ## Notes
 
