@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homunculus — قارئ تفاعلي</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { background: #0a0a0c; color: #eee; font-family: system-ui, "Segoe UI", Tahoma, sans-serif; min-height: 100dvh; }
+  button { font-family: inherit; cursor: pointer; }
+  #gate { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: radial-gradient(120% 100% at 50% 0%, #1a0505 0%, #0a0a0c 60%); z-index: 50; padding: 24px; text-align: center; }
+  #gate h1 { font-size: 28px; letter-spacing: 1px; }
+  #gate p { color: #999; font-size: 14px; }
+  #gate input { width: 180px; padding: 12px; font-size: 20px; text-align: center; border-radius: 12px; border: 1px solid #333; background: #141416; color: #fff; }
+  #gate .go { padding: 12px 34px; border: none; border-radius: 12px; background: linear-gradient(135deg, #b3001b, #5c0013); color: #fff; font-size: 16px; }
+  #gate .err { color: #ff5566; font-size: 13px; min-height: 18px; }
+  #library { padding: 20px 16px 40px; max-width: 640px; margin: 0 auto; }
+  #library h1 { font-size: 24px; margin-bottom: 4px; }
+  #library .sub { color: #999; font-size: 13px; margin-bottom: 18px; }
+  .ch { display: flex; align-items: center; gap: 12px; width: 100%; text-align: right; padding: 14px; margin-bottom: 10px; border-radius: 14px; border: 1px solid #26262b; background: #121215; color: #eee; font-size: 16px; }
+  .ch .st { margin-inline-start: auto; font-size: 12px; padding: 4px 10px; border-radius: 99px; }
+  .ch.open .st { background: #123d1e; color: #7be495; }
+  .ch.lock { opacity: .45; } .ch.lock .st { background: #26262b; color: #999; }
+  #reader { display: none; flex-direction: column; height: 100dvh; }
+  #stage { position: relative; flex: 1; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; }
+  #pageWrap { position: relative; max-width: 100%; max-height: 100%; }
+  #pageImg { display: block; max-width: 100vw; max-height: calc(100dvh - 64px); object-fit: contain; }
+  #pageWrap.zoom { animation: zin 1.6s ease both; } #pageWrap.pan { animation: pan 2.2s ease both; } #pageWrap.shake { animation: shk .5s ease both; }
+  @keyframes zin { from { transform: scale(1);} to { transform: scale(1.06);} }
+  @keyframes pan { from { transform: translateX(0);} to { transform: translateX(-2.5%);} }
+  @keyframes shk { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(5px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(3px)} }
+  #glow { position: absolute; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; border: 2px solid rgba(255,210,90,.0); pointer-events: none; z-index: 5; transition: border-color .3s; }
+  #glow.on { border-color: rgba(255,210,90,.55); animation: gpulse 1.2s ease-in-out infinite; }
+  #glow.ito { border-color: rgba(255,80,95,.0); } #glow.ito.on { border-color: rgba(255,80,95,.55); }
+  #glow.waiter { border-color: rgba(160,200,255,.0); } #glow.waiter.on { border-color: rgba(160,200,255,.6); }
+  @keyframes gpulse { 0%,100%{ transform: scale(1); opacity:.85;} 50%{ transform: scale(1.12); opacity:.5;} }
+  #bar { height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: #101013; border-top: 1px solid #232329; }
+  #bar button { border: 1px solid #2c2c33; background: #17171b; color: #eee; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  #bar .main { flex: 1; background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 600; }
+  #pgLabel { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+  #toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); background: rgba(20,20,24,.92); border: 1px solid #333; color: #eee; padding: 8px 14px; border-radius: 99px; font-size: 13px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 40; max-width: 92vw; text-align: center; }
+</style>
+</head>
+<body>
+<div id="gate">
+  <h1>HOMUNCULUS</h1>
+  <p>قارئ تفاعلي — دخل كود الدخول</p>
+  <input id="code" inputmode="numeric" placeholder="••••">
+  <button class="go" id="enter">دخول</button>
+  <div class="err" id="gerr"></div>
+</div>
+
+<div id="library" style="display:none">
+  <h1>Homunculus</h1>
+  <div class="sub">القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك</div>
+  <div id="chapters"></div>
+</div>
+
+<div id="reader">
+  <div id="stage"><div id="pageWrap"><img id="pageImg" alt="صفحة مانغا"><div id="glow"></div></div></div>
+  <div id="bar">
+    <button id="back">المكتبة</button>
+    <button id="prev">السابق</button>
+    <button class="main" id="playBtn">▶ سمع الحوار</button>
+    <button id="repLine">↺ السطر</button>
+    <button id="repPage">↺ الصفحة</button>
+    <button id="autoBtn">Auto: لا</button>
+    <button id="next">التالي</button>
+    <span id="pgLabel"></span>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const DATA = {"pages": [{"page": 2, "ambience": "street", "lines": [{"n": 1, "page": 2, "speaker": "ناكوشي", "text": "يالها من إشارة آسفة أيا كانت الطريقة التي نظرت بها", "emotion": "تأمل حزين (صوت داخلي)", "ambience": "street", "effect": "none", "animation": "zoom-in", "bubble": {"x": 70, "y": 24}, "uncertain": true, "note": "فقاعة فوق مشهد المدينة بلا متكلم ظاهر؛ تُقرأ كمونولوج داخلي لناكوشي — النسبة غير مؤكدة", "audio": "audio/line-001.mp3", "duration": 7.03}]}, {"page": 3, "ambience": "interior", "lines": [{"n": 2, "page": 3, "speaker": "ناكوشي", "text": "ما الفرق بحق الخالق ما بين هنا و هناك؟", "emotion": "تساؤل ساخر", "ambience": "interior", "effect": "none", "animation": "pan", "bubble": {"x": 72, "y": 22}, "audio": "audio/line-002.mp3", "duration": 5.07}, {"n": 3, "page": 3, "speaker": "النادل", "text": "هنا يوجد الطعام", "emotion": "رد جاف هادئ", "ambience": "interior", "effect": "none", "animation": "none", "bubble": {"x": 80, "y": 44}, "uncertain": true, "note": "الفقاعة داخل لوحة تقديم الطعام؛ قد تكون رد إيتو الجاف أو جواب ناكوشي على نفسه", "audio": "audio/line-003.mp3", "duration": 1.88}, {"n": 4, "page": 3, "speaker": "ناكوشي", "text": "بالطبع الطعام هنا يبدو شهياً", "emotion": "إعجاب مهذب", "ambience": "interior", "effect": "none", "animation": "zoom-in", "bubble": {"x": 80, "y": 88}, "audio": "audio/line-004.mp3", "duration": 3.63}, {"n": 5, "page": 3, "speaker": "إيتو مانبو", "text": "خذ راحتك في تناول الطعام", "emotion": "هدوء واثق", "ambience": "interior", "effect": "none", "animation": "none", "bubble": {"x": 33, "y": 89}, "audio": "audio/line-005.mp3", "duration": 2.66}]}, {"page": 4, "ambience": "interior", "lines": [{"n": 6, "page": 4, "speaker": "ناكوشي", "text": "إذن", "emotion": "تمهيد", "ambience": "interior", "effect": "none", "animation": "none", "bubble": {"x": 88, "y": 80}, "audio": "audio/line-006.mp3", "duration": 0.99}, {"n": 7, "page": 4, "speaker": "ناكوشي", "text": "هل وجدت ما تبحث عنه؟", "emotion": "فضول حاد", "ambience": "interior", "effect": "none", "animation": "pan", "bubble": {"x": 50, "y": 83}, "audio": "audio/line-007.mp3", "duration": 2.14}]}, {"page": 5, "ambience": "interior", "lines": [{"n": 8, "page": 5, "speaker": "إيتو مانبو", "text": "هل تعني هذا؟", "emotion": "استفهام هادئ", "ambience": "interior", "effect": "none", "animation": "none", "bubble": {"x": 82, "y": 14}, "audio": "audio/line-008.mp3", "duration": 1.65}, {"n": 9, "page": 5, "speaker": "ناكوشي", "text": "أجل", "emotion": "تأكيد هادئ", "ambience": "interior", "effect": "none", "animation": "none", "bubble": {"x": 38, "y": 12}, "audio": "audio/line-009.mp3", "duration": 0.76}, {"n": 10, "page": 5, "speaker": "ناكوشي", "text": "هذا", "emotion": "تأكيد", "ambience": "interior", "effect": "none", "animation": "zoom-in", "bubble": {"x": 12, "y": 30}, "audio": "audio/line-010.mp3", "duration": 1.1}, {"n": 11, "page": 5, "speaker": "إيتو مانبو", "text": "ليس بعد", "emotion": "هدوء غامض", "ambience": "interior", "effect": "none", "animation": "none", "bubble": {"x": 82, "y": 44}, "audio": "audio/line-011.mp3", "duration": 1.46}, {"n": 12, "page": 5, "speaker": "إيتو مانبو", "text": "ممممم هذا كان لذيذاً جداً", "emotion": "استمتاع", "ambience": "interior", "effect": "none", "animation": "none", "bubble": {"x": 43, "y": 54}, "uncertain": true, "note": "المتكلم غير ظاهر (لقطة مقربة لشوكة وصحن)؛ نُسبت لإيتو تتبعاً للوحة أكله قبلها", "audio": "audio/line-012.mp3", "duration": 4.52}, {"n": 13, "page": 5, "speaker": "ناكوشي", "text": "سوف أفعلها", "emotion": "تصميم داخلي حاسم", "ambience": "interior", "effect": "none", "animation": "zoom-in", "bubble": {"x": 18, "y": 76}, "audio": "audio/line-013.mp3", "duration": 2.12}]}, {"page": 6, "ambience": "interior", "lines": [{"n": 14, "page": 6, "speaker": "ناكوشي", "text": "لماذا تغيرت؟", "emotion": "دهشة", "ambience": "interior", "effect": "none", "animation": "zoom-in", "bubble": {"x": 60, "y": 27}, "uncertain": true, "note": "الفقاعة داخل لوحة ردة فعل إيتو لكنها تُقرأ سؤالاً من ناكوشي له عن تغير مظهره", "audio": "audio/line-014.mp3", "duration": 1.83}, {"n": 15, "page": 6, "speaker": "ناكوشي", "text": "أليس أنت؟", "emotion": "تعرّف واتهام", "ambience": "interior", "effect": "none", "animation": "pan", "bubble": {"x": 26, "y": 14}, "audio": "audio/line-015.mp3", "duration": 1.36}, {"n": 16, "page": 6, "speaker": "ناكوشي", "text": "من قام بسحب سيارتي", "emotion": "اتهام", "ambience": "interior", "effect": "none", "animation": "none", "bubble": {"x": 82, "y": 45}, "audio": "audio/line-016.mp3", "duration": 2.72}, {"n": 17, "page": 6, "speaker": "إيتو مانبو", "text": "هذا هو الاهتمام الذي كنت أبحث عنه", "emotion": "رضا ماكر", "ambience": "interior", "effect": "none", "animation": "zoom-in", "bubble": {"x": 78, "y": 88}, "audio": "audio/line-017.mp3", "duration": 3.55}]}, {"page": 7, "ambience": "interior", "lines": [{"n": 18, "page": 7, "speaker": "إيتو مانبو", "text": "الاستعداد سوف يأخذ 10 أيام من ضمنها يوم العملية", "emotion": "شرح عملي", "ambience": "interior", "effect": "none", "animation": "none", "bubble": {"x": 78, "y": 62}, "audio": "audio/line-018.mp3", "duration": 5.41}, {"n": 19, "page": 7, "speaker": "إيتو مانبو", "text": "سيدفع لك 700 ألف ين", "emotion": "عرض هادئ", "ambience": "interior", "effect": "none", "animation": "pan", "bubble": {"x": 40, "y": 40}, "audio": "audio/line-019.mp3", "duration": 3.37}, {"n": 20, "page": 7, "speaker": "إيتو مانبو", "text": "300 ألف قبل العملية", "emotion": "تفصيل هادئ", "ambience": "interior", "effect": "none", "animation": "none", "bubble": {"x": 24, "y": 44}, "audio": "audio/line-020.mp3", "duration": 2.56}, {"n": 21, "page": 7, "speaker": "إيتو مانبو", "text": "الباقي بعدها", "emotion": "تفصيل هادئ", "ambience": "interior", "effect": "none", "animation": "none", "bubble": {"x": 18, "y": 57}, "audio": "audio/line-021.mp3", "duration": 1.72}, {"n": 22, "page": 7, "speaker": "إيتو مانبو", "text": "سوف أتحمل مسؤولية الدفع و إعادة سيارتك حيث سأقوم بها بدفعها من جيبي", "emotion": "التزام واثق", "ambience": "interior", "effect": "none", "animation": "zoom-in", "bubble": {"x": 42, "y": 84}, "audio": "audio/line-022.mp3", "duration": 7.78}]}, {"page": 8, "ambience": "interior", "lines": [{"n": 23, "page": 8, "speaker": "ناكوشي", "text": "ليكن هناك شيء واحد واضح", "emotion": "جدية", "ambience": "interior", "effect": "none", "animation": "none", "bubble": {"x": 70, "y": 16}, "audio": "audio/line-023.mp3", "duration": 3.21}, {"n": 24, "page": 8, "speaker": "ناكوشي", "text": "من أنت؟", "emotion": "سؤال مباشر", "ambience": "interior", "effect": "none", "animation": "zoom-in", "bubble": {"x": 85, "y": 47}, "audio": "audio/line-024.mp3", "duration": 1.1}, {"n": 25, "page": 8, "speaker": "إيتو مانبو", "text": "مانبو إيتو 22 سنة", "emotion": "تعريف بالنفس", "ambience": "interior", "effect": "none", "animation": "zoom-in", "bubble": {"x": 62, "y": 68}, "audio": "audio/line-025.mp3", "duration": 3.4}, {"n": 26, "page": 8, "speaker": "إيتو مانبو", "text": "طالب طب", "emotion": "تعريف بالنفس", "ambience": "interior", "effect": "none", "animation": "none", "bubble": {"x": 17, "y": 90}, "audio": "audio/line-026.mp3", "duration": 1.36}]}], "pageCount": 8};
+const $ = s => document.querySelector(s);
+let pageIdx = 0, audio = new Audio(), amb = new Audio(), playing = false, timers = [];
+amb.loop = true; amb.volume = 0.15;
+
+function toast(t){ const el=$("#toast"); el.textContent=t; el.style.opacity=1; setTimeout(()=>el.style.opacity=0, 2200); }
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+function stopPlay(){ playing = false; clearTimers(); audio.pause(); $("#glow").className = ""; $("#glow").style.opacity = 0; $("#playBtn").textContent = "▶ سمع الحوار"; }
+
+function openReader(){ $("#library").style.display="none"; $("#reader").style.display="flex"; pageIdx=0; showPage(); }
+
+let S = { active:false, paused:false, idx:0, phase:"idle", auto:false };
+function gapAfter(prev, next){
+  if (!next) return 0;
+  if (prev.speaker !== next.speaker) return 1200;
+  return 650;
+}
+function setGlow(ln){
+  const glow = $("#glow");
+  glow.style.left = ln.bubble.x + "%"; glow.style.top = ln.bubble.y + "%";
+  glow.className = (ln.speaker === "ناكوشي" ? "" : ln.speaker === "إيتو مانبو" ? "ito" : "waiter") + " on"; glow.style.opacity = 1;
+  const w = $("#pageWrap"); w.classList.remove("zoom","pan","shake"); void w.offsetWidth;
+  if (ln.animation && ln.animation !== "none") w.classList.add(ln.animation === "zoom-in" ? "zoom" : ln.animation);
+}
+function stopPlay(){
+  S.active = false; S.paused = false; S.phase = "idle"; clearTimers(); audio.pause();
+  $("#glow").style.opacity = 0; $("#playBtn").textContent = "▶ سمع الحوار";
+}
+function step(){
+  if (!S.active || S.paused) return;
+  const lines = DATA.pages[pageIdx].lines;
+  if (S.idx >= lines.length) {
+    stopPlay();
+    if (S.auto && pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); startPlay(0); }
+    return;
+  }
+  const ln = lines[S.idx];
+  S.phase = "line"; setGlow(ln);
+  audio.src = ln.audio;
+  audio.onended = () => {
+    if (!S.active) return;
+    $("#glow").style.opacity = 0;
+    S.phase = "gap";
+    const g = gapAfter(ln, lines[S.idx + 1]);
+    S.idx++;
+    timers.push(setTimeout(step, g));
+  };
+  audio.onerror = () => { S.idx++; timers.push(setTimeout(step, 250)); };
+  audio.play().catch(()=>{ S.idx++; timers.push(setTimeout(step, 250)); });
+}
+function startPlay(from){
+  const lines = DATA.pages[pageIdx].lines;
+  if (!lines.length) { toast("صفحة صامتة"); return; }
+  clearTimers(); audio.pause();
+  S.active = true; S.paused = false; S.idx = from;
+  $("#playBtn").textContent = "⏸ وقف";
+  step();
+}
+function togglePlay(){
+  const lines = DATA.pages[pageIdx].lines;
+  if (!lines.length) { toast("صفحة صامتة"); return; }
+  if (!S.active) { startPlay(0); return; }
+  if (!S.paused) {
+    S.paused = true; clearTimers();
+    if (S.phase === "line") audio.pause();
+    $("#playBtn").textContent = "▶ كمل";
+  } else {
+    S.paused = false; $("#playBtn").textContent = "⏸ وقف";
+    if (S.phase === "line") audio.play().catch(()=>{});
+    else timers.push(setTimeout(step, 350));
+  }
+}
+$("#playBtn").onclick = togglePlay;
+$("#repLine").onclick = () => { if (DATA.pages[pageIdx].lines.length) startPlay(Math.min(S.idx, DATA.pages[pageIdx].lines.length - 1)); };
+$("#repPage").onclick = () => startPlay(0);
+$("#autoBtn").onclick = () => { S.auto = !S.auto; $("#autoBtn").textContent = "Auto: " + (S.auto ? "نعم" : "لا"); toast(S.auto ? "التنقل التلقائي مفعّل" : "التنقل التلقائي موقف"); };
+$("#prev").onclick = () => { if (pageIdx > 0) { pageIdx--; showPage(); } };
+$("#next").onclick = () => { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); } else toast("نهاية المشهد التجريبي"); };
+$("#back").onclick = () => { stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
+
+const chWrap = $("#chapters");
+for (let c = 1; c <= 64; c++) {
+  const b = document.createElement("button");
+  if (c === 3) { b.className = "ch open"; b.innerHTML = "الفصل 3 <span class='st'>المشهد الأول جاهز</span>"; b.onclick = openReader; }
+  else { b.className = "ch lock"; b.innerHTML = "الفصل " + c + " <span class='st'>قريباً</span>"; }
+  chWrap.appendChild(b);
+}
+function enter(){
+  if ($("#code").value.trim() === "3434") { sessionStorage.setItem("hm_ok","1"); $("#gate").style.display="none"; $("#library").style.display="block"; }
+  else $("#gerr").textContent = "الكود غير صحيح";
+}
+$("#enter").onclick = enter;
+$("#code").addEventListener("keydown", e => { if (e.key === "Enter") enter(); });
+if (sessionStorage.getItem("hm_ok") === "1") { $("#gate").style.display="none"; $("#library").style.display="block"; }
+</script>
+</body>
+</html>
