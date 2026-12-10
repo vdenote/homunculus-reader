@@ -133,7 +133,7 @@ function toast(t){ const el=$("#toast"); el.textContent=t; el.style.opacity=1; s
 function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 function stopPlay(){ playing = false; clearTimers(); audio.pause(); $("#playBtn").textContent = L().play; }
 
-const AV = "20261210m"; function U(u){ return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + AV; }
+const AV = "20261210n"; function U(u){ return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + AV; }
 function showPage(){
   stopPlay();
   const p = DATA.pages[pageIdx];
@@ -271,7 +271,7 @@ let bgfxEl = null;
 function playBgfx(){
   stopBgfx();
   const pg = DATA.pages[pageIdx];
-  if (pg && pg.bgfx && sfxLib[pg.bgfx] && S.audio) { bgfxEl = new Audio(U(sfxLib[pg.bgfx])); bgfxEl.loop = true; bgfxEl.volume = 0.5; bgfxEl.play().catch(()=>{}); }
+  if (pg && pg.bgfx && sfxLib[pg.bgfx] && S.audio) { bgfxEl = new Audio(U(sfxLib[pg.bgfx])); bgfxEl.loop = true; bgfxEl.volume = 0; bgfxEl.play().catch(()=>{}); const be = bgfxEl; let fv = 0; const fi = setInterval(()=>{ fv += 0.05; if (fv >= 0.5 || bgfxEl !== be) { if (bgfxEl === be) be.volume = 0.5; clearInterval(fi); } else be.volume = fv; }, 60); }
 }
 function stopBgfx(){ if (bgfxEl) { try { bgfxEl.pause(); } catch(e){} bgfxEl = null; } }
 function stopPlay(){
