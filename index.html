@@ -291,7 +291,7 @@ let bgfxEl = null;
 function playBgfx(){
   stopBgfx();
   const pg = DATA.pages[pageIdx];
-  if (pg && pg.bgfx && sfxLib[pg.bgfx] && S.audio) { bgfxEl = new Audio(U(sfxLib[pg.bgfx])); bgfxEl.loop = true; bgfxEl.volume = 0; bgfxEl.play().catch(()=>{}); const be = bgfxEl; let fv = 0; const fi = setInterval(()=>{ fv += 0.05; if (fv >= 0.5 || bgfxEl !== be) { if (bgfxEl === be) be.volume = 0.5; clearInterval(fi); } else be.volume = fv; }, 60); }
+  if (pg && pg.bgfx && sfxLib[pg.bgfx] && S.audio) { bgfxEl = new Audio(U(sfxLib[pg.bgfx])); bgfxEl.loop = true; bgfxEl.volume = 0; bgfxEl.play().catch(()=>{}); const be = bgfxEl; let fv = 0; const fi = setInterval(()=>{ fv += 0.05; const target = (DATA.pages[pageIdx] && DATA.pages[pageIdx].bgfxVol) || 0.5; if (fv >= target || bgfxEl !== be) { if (bgfxEl === be) be.volume = target; clearInterval(fi); } else be.volume = fv; }, 60); }
 }
 function stopBgfx(){ if (bgfxEl) { try { bgfxEl.pause(); } catch(e){} bgfxEl = null; } }
 function stopPlay(){
