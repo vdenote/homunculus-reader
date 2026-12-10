@@ -168,8 +168,9 @@ function openReader(c){
   $("#repPage").style.display = plainMode ? "none" : "";
   $("#dash").style.display = "none";
   $("#library").style.display="none"; $("#reader").style.display="flex"; pageIdx=0;
-  if (S.resume && PROG[curCh]) { const ix = DATA.pages.findIndex(p => p.page === PROG[curCh]); if (ix > 0) pageIdx = ix; }
+  if (S.resume && PROG[curCh]) { const ix = DATA.pages.findIndex(p => p.page === progPage(curCh)); if (ix > 0) pageIdx = ix; }
   showPage();
+  if (S.resume && PROG[curCh] && !plainMode && S.audio) { const ent = PROG[curCh]; const f = (ent && typeof ent === "object") ? (ent.f || 0) : 0; if (f > 0) { playBgfx(); startPlay(f, true); } }
 }
 
 let S = { active:false, paused:false, idx:0, phase:"idle", auto:true, zoom:true, audio:true, amb:true, swipe:true, tap:true, endHold:false, resume:true, back:0, shot:0, sidx:0, flat:0, shots:[], lang: localStorage.getItem("hm_lang") || sessionStorage.getItem("hm_lang") || "en" };
@@ -177,7 +178,9 @@ const SETKEYS = ["auto","zoom","audio","amb","swipe","tap","endHold","resume"];
 try { const p = JSON.parse(localStorage.getItem("hm_set") || "{}"); SETKEYS.forEach(k => { if (typeof p[k] === "boolean") S[k] = p[k]; }); } catch(e) {}
 function saveSet(){ try { const o = {}; SETKEYS.forEach(k => o[k] = S[k]); localStorage.setItem("hm_set", JSON.stringify(o)); } catch(e) {} }
 let PROG = {}; try { PROG = JSON.parse(localStorage.getItem("hm_prog") || "{}"); } catch(e) {}
-function saveProg(){ if (!S.resume) return; PROG[curCh] = DATA.pages[pageIdx].page; try { localStorage.setItem("hm_prog", JSON.stringify(PROG)); } catch(e) {} }
+function progPage(c){ const v = PROG[c]; if (!v) return 0; return typeof v === "number" ? v : (v.p || 0); }
+function saveProg(){ if (!S.resume) return; const prev = PROG[curCh]; PROG[curCh] = { p: DATA.pages[pageIdx].page, f: (prev && typeof prev === "object" && prev.p === DATA.pages[pageIdx].page) ? (prev.f || 0) : 0 }; try { localStorage.setItem("hm_prog", JSON.stringify(PROG)); } catch(e) {} }
+function saveLine(){ if (!S.resume || !PROG[curCh] || typeof PROG[curCh] !== "object") return; PROG[curCh].f = S.flat || 0; try { localStorage.setItem("hm_prog", JSON.stringify(PROG)); } catch(e) {} }
 const T = {
   en: { gateSub:"Interactive reader — enter the access code", enter:"Enter", wrong:"Wrong code", libSub:"The interactive reader — hear the whole dialogue in one go", settings:"Settings", audioL:"Audio", ambL:"Ambience", auto:"Auto", zoom:"Zoom", swipeL:"Swipe to turn pages", tapL:"Tap page sides", endHoldL:"Stay on full page at page end", resumeL:"Resume where I left off", on:"On", off:"Off", back:"Library", prev:"Previous", next:"Next", play:"▶ Listen", pause:"⏸ Pause", resume:"▶ Resume", repLine:"↺ Line", repPage:"↺ Page", page:"Page", silent:"Silent page", end:"End of chapter", yes:"Yes", no:"No", lastOne:"This was the last chapter 🏁", endQ:"Chapter %n% finished — go to chapter %m%?", ch:"Chapter", ready:"Ready", soon:"Soon", read:"Read", noAudio:"Audio coming soon — happy reading", kick:"The one story available now", desc:"Nakoshi, a man who lost everything and lives in his car, accepts a strange offer from a medical student: a hole drilled in his skull, for money... and after that, he starts seeing what no one else can see.", metaLine:"64 chapters • Arabic translation • Interactive voiced reading", start:"Start reading — Chapter 1", listen:"🎧 Chapter 1 with audio", chaptersH:"Chapters", langName:"EN" },
   ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", audioL:"الصوت", ambL:"الأجواء", auto:"Auto", zoom:"زوم", swipeL:"قلّب بالسحب", tapL:"قلّب بلمس جوانب الصفحة", endHoldL:"بقى في الصفحة كاملة في آخرها", resumeL:"كمّل منين وقفت", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", yes:"نعم", no:"لا", lastOne:"هذا كان آخر فصل 🏁", endQ:"سالا الفصل %n% — تدوز للفصل %m%؟", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"القصة المتاحة الآن", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • قراءة تفاعلية بالصوت", start:"ابدأ القراءة — الفصل 1", listen:"🎧 الفصل 1 بالصوت", chaptersH:"الفصول", langName:"عربي" }
@@ -296,7 +299,7 @@ function stopBgfx(){ if (bgfxEl) { try { bgfxEl.pause(); } catch(e){} bgfxEl = n
 function stopPlay(){
   camReset(); stopBgfx(); stopPanelFx(); $("#pageImg").classList.remove("sway");
   const mk = $("#mark"); if (mk) mk.style.opacity = 0;
-  S.active = false; S.paused = false; S.phase = "idle"; clearTimers(); audio.pause();
+  S.active = false; S.paused = false; S.dashPause = false; S.phase = "idle"; clearTimers(); audio.pause();
   $("#playBtn").textContent = L().play;
 }
 function buildShots(){
@@ -346,7 +349,7 @@ function step(){
   const ln = sh.lines[S.sidx];
   S.flat = 0;
   for (let i = 0; i < S.shot; i++) S.flat += shots[i].lines.length;
-  S.flat += S.sidx;
+  S.flat += S.sidx; saveLine();
   S.phase = "line";
   const camBefore = camTarget;
   setGlow(ln);
@@ -356,11 +359,11 @@ function step(){
   audio.onended = adv;
   audio.onerror = () => { S.sidx++; timers.push(setTimeout(step, 250)); };
   const seq = (S.playSeq = (S.playSeq || 0) + 1);
-  const playNow = () => { if (!S.active || S.paused || S.playSeq !== seq) return; audio.play().catch(() => { S.sidx++; timers.push(setTimeout(step, 250)); }); };
+  const playNow = () => { if (!S.active || S.paused || S.playSeq !== seq) return; audio.play().catch((e) => { if (e && e.name === "NotAllowedError") { S.paused = true; $("#playBtn").textContent = L().resume; syncSway(); return; } S.sidx++; timers.push(setTimeout(step, 250)); }); };
   if (camMoved && S.zoom) timers.push(setTimeout(playNow, 380)); else playNow();
 }
 function startPlay(from, keepBack){
-  clearTimers(); audio.pause();
+  S.dashPause = false; clearTimers(); audio.pause();
   if (from === 0 && !keepBack) playBgfx();
   if (!keepBack) S.back = 0;
   S.shots = buildShots();
@@ -389,7 +392,7 @@ function togglePlay(){
   if (!lines.length && !(DATA.pages[pageIdx].panels || []).length) { toast(L().silent); return; }
   if (!S.active) { startPlay(0); return; }
   if (!S.paused) {
-    S.paused = true; clearTimers();
+    S.paused = true; saveLine(); clearTimers();
     if (S.phase === "line") audio.pause();
     if (bgfxEl) bgfxEl.pause();
     camReset(); syncSway();
@@ -434,8 +437,8 @@ $("#setBtn").onclick = () => { $("#setPanel").classList.add("open"); };
 $("#setClose").onclick = () => { $("#setPanel").classList.remove("open"); };
 $("#setPanel").addEventListener("click", e => { if (e.target.id === "setPanel") $("#setPanel").classList.remove("open"); });
 function flipLang(){ S.lang = S.lang === "en" ? "ar" : "en"; try { localStorage.setItem("hm_lang", S.lang); } catch(e) {} applyLang(); }
-$("#dashBtn").onclick = () => { const p = $("#dash"); p.style.display = p.style.display === "block" ? "none" : "block"; };
-$("#dashClose").onclick = () => { $("#dash").style.display = "none"; };
+$("#dashBtn").onclick = () => { const p = $("#dash"); const opening = p.style.display !== "block"; p.style.display = opening ? "block" : "none"; if (opening) { if (S.active && !S.paused) { S.dashPause = true; togglePlay(); } } else if (S.dashPause) { S.dashPause = false; togglePlay(); } };
+$("#dashClose").onclick = () => { $("#dash").style.display = "none"; if (S.dashPause) { S.dashPause = false; togglePlay(); } };
 function showEndModal(){ const t = L(); const last = curCh >= 64;
   $("#emTitle").textContent = last ? t.lastOne : t.endQ.replace("%n%", curCh).replace("%m%", curCh + 1);
   $("#emYes").style.display = last ? "none" : ""; $("#emYes").textContent = t.yes; $("#emNo").textContent = last ? t.back : t.no;
@@ -446,8 +449,8 @@ $("#emNo").onclick = () => { hideEndModal(); stopPlay(); amb.pause(); $("#reader
 function navStart(){ const p = DATA.pages[pageIdx]; if (!plainMode && p && ((p.lines || []).length || (p.panels || []).length)) startPlay(0); else if (S.active) stopPlay(); }
 $("#prev").onclick = () => { if (pageIdx > 0) { pageIdx--; showPage(); navStart(); } };
 $("#next").onclick = () => { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); navStart(); } else showEndModal(); };
-$("#homeBtn").onclick = () => { $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
-$("#back").onclick = () => { $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
+$("#homeBtn").onclick = () => { saveLine(); $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
+$("#back").onclick = () => { saveLine(); $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
 (() => {
   const st = $("#stage"), w = $("#pageWrap");
   let drag = null;
@@ -487,7 +490,7 @@ function buildLib(){
   chWrap.innerHTML = "";
   for (let c = 1; c <= 64; c++) {
     const b = document.createElement("button");
-    const pg = PROG[c] && PROG[c] > 1 ? " • p." + PROG[c] : "";
+    const pg = progPage(c) > 1 ? " • p." + progPage(c) : "";
     if (AUDIO_CH[c] || AUDIO_FETCH[c]) { b.className = "tile audio"; b.innerHTML = "<span class='num'>" + c + "</span><span class='bdg'>🎧 " + L().ready + pg + "</span>"; b.onclick = () => openReader(c); }
     else if (typeof CHAPTER_PAGES !== "undefined" && CHAPTER_PAGES[c]) { b.className = "tile"; b.innerHTML = "<span class='num'>" + c + "</span><span class='bdg'>📖 " + L().read + pg + "</span>"; b.onclick = () => openReader(c); }
     else { b.className = "tile lock"; b.innerHTML = "<span class='num'>" + c + "</span><span class='bdg'>" + L().soon + "</span>"; }
