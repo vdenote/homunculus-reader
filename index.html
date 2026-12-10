@@ -145,7 +145,7 @@ function toast(t){ const el=$("#toast"); el.textContent=t; el.style.opacity=1; s
 function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 function stopPlay(){ playing = false; clearTimers(); audio.pause(); $("#playBtn").textContent = L().play; }
 
-const AV = "20261210v"; function U(u){ return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + AV; }
+const AV = "20261210w"; function U(u){ return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + AV; }
 function showPage(){
   stopPlay();
   const p = DATA.pages[pageIdx];
