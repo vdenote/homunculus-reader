@@ -41,9 +41,19 @@
   #bgFixed { position: fixed; inset: 0; background: #0a0a0c url("bg.webp") center 18% / cover no-repeat; z-index: 0; }
   #gate, #library, #reader { position: relative; z-index: 1; }
   #brand #setBtn { margin-inline-start: auto; background: rgba(18,18,22,.85); border: 1px solid #3a3a44; color: #fff; border-radius: 10px; width: 42px; height: 42px; font-size: 18px; }
-  #setPanel { margin: 0 14px 6px; border: 1px solid #26262e; border-radius: 16px; background: rgba(10,10,13,.92); padding: 12px; }
-  #setPanel .dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-  #setPanel .dgrid button { background: #1b1b20; border: 1px solid #2c2c33; color: #eee; border-radius: 12px; padding: 13px 4px; font-size: 14px; }
+  #setPanel { position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 70; display: none; align-items: flex-start; justify-content: center; padding: 26px 14px; overflow-y: auto; }
+  #setPanel.open { display: flex; }
+  .setCard { background: #121216; border: 1px solid #2c2c33; border-radius: 18px; padding: 18px; width: 100%; max-width: 560px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+  .setCard .dhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .setCard .dhead .lbl { font-size: 16px; font-weight: 700; }
+  #setClose { background: none; border: none; color: #aaa; font-size: 18px; padding: 4px 8px; }
+  .setRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; background: none; border: none; border-bottom: 1px solid #232329; color: #eee; padding: 14px 2px; font-size: 15px; text-align: start; }
+  .setRow:last-child { border-bottom: none; }
+  .setRow .pill { flex: 0 0 auto; min-width: 58px; text-align: center; padding: 6px 12px; border-radius: 99px; border: 1px solid #3a3a44; background: #1b1b20; color: #9a9aa5; font-size: 13px; }
+  .setRow .pill.on { background: linear-gradient(135deg, #b3001b, #5c0013); border: none; color: #fff; font-weight: 700; }
+  #topArt { display: block; width: calc(100% - 28px); margin: 4px 14px 10px; height: 150px; object-fit: cover; object-position: center 30%; border-radius: 18px; border: 1px solid #26262e; }
+  #topBtn { position: fixed; bottom: 22px; inset-inline-end: 18px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #3a3a44; background: rgba(18,18,22,.92); color: #fff; font-size: 20px; z-index: 30; display: none; box-shadow: 0 10px 26px rgba(0,0,0,.5); }
+  @media (min-width: 900px) { #library { max-width: 1240px; } #topArt { height: 230px; } #chapters { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } #brand { font-size: 32px; padding-top: 24px; } .heroTxt h1 { font-size: 48px; } }
   #reader { display: none; flex-direction: column; height: 100dvh; }
   #stage { position: relative; flex: 1; overflow: hidden; background: #000; display: flex; align-items: flex-start; justify-content: center; touch-action: none; }
   #pageImg { display: block; width: min(100vw, 520px); height: auto; -webkit-user-drag: none; user-select: none; }
@@ -85,7 +95,7 @@
 <div id="library">
   <header id="brand">SHUT<span>UP</span><button id="setBtn" title="Settings">⚙</button></header>
   <div class="sub" id="libSub">The interactive reader — hear the whole dialogue in one go</div>
-  <div id="setPanel" style="display:none"><div class="dgrid"><button id="audioBtn2"></button><button id="ambBtn2"></button><button id="autoBtn2"></button><button id="zoomBtn2"></button><button id="langBtn2"></button></div></div>
+  <img id="topArt" src="bg.webp" alt="">
   <section id="hero">
     <div class="heroIn">
       <img class="cover" src="cover.webp" alt="Homunculus">
@@ -106,7 +116,7 @@
 <div id="reader">
   <div id="stage"><div id="pageWrap"><img id="pageImg" alt="صفحة مانغا"><div id="mark"></div></div></div>
   <span id="pgChip"></span>
-  <div id="dash"><div class="dhead"><span class="lbl" id="setLbl">Settings</span><button id="dashClose">✕</button></div><div class="dgrid"><button id="repLine">↺ Line</button><button id="repPage">↺ Page</button><button id="back">Library</button><button id="audioBtn">Audio: On</button><button id="ambBtn">Ambience: On</button><button id="autoBtn">Auto: On</button><button id="zoomBtn">Zoom: On</button><button id="langBtn">Language: EN</button></div></div>
+  <div id="dash"><div class="dhead"><span class="lbl" id="setLbl">Settings</span><button id="dashClose">✕</button></div><div class="dgrid"><button id="repLine">↺ Line</button><button id="repPage">↺ Page</button><button id="back">Library</button></div><div id="dashRows"></div></div>
   <div id="bar">
     <button id="homeBtn" title="Chapters">⌂</button>
     <button id="prev">Previous</button>
@@ -115,6 +125,8 @@
     <button id="dashBtn">⚙</button>
   </div>
 </div>
+<div id="setPanel"><div class="setCard"><div class="dhead"><span class="lbl" id="setLbl2">Settings</span><button id="setClose">✕</button></div><div id="setRows"></div></div></div>
+<button id="topBtn" title="Top">↑</button>
 <div id="endModal"><div class="emCard"><div class="emTitle" id="emTitle"></div><div class="emBtns"><button id="emYes">Yes</button><button id="emNo">No</button></div></div></div>
 <div id="toast"></div>
 
@@ -140,6 +152,7 @@ function showPage(){
   $("#pageImg").src = p.img || p.url || ("pages/page-" + String(p.page).padStart(3,"0") + ".webp");
   const nx = DATA.pages[pageIdx + 1]; if (nx) { const im = new Image(); im.src = nx.img || nx.url || ("pages/page-" + String(nx.page).padStart(3,"0") + ".webp"); }
   $("#pgChip").textContent = L().page + " " + p.page + " / " + DATA.pageCount;
+  saveProg();
   camReset();
   const [ambFile, ambVol] = ambFor(p);
   amb.volume = ambVol;
@@ -155,21 +168,26 @@ function openReader(c){
   $("#repLine").style.display = plainMode ? "none" : "";
   $("#repPage").style.display = plainMode ? "none" : "";
   $("#dash").style.display = "none";
-  $("#library").style.display="none"; $("#reader").style.display="flex"; pageIdx=0; showPage();
+  $("#library").style.display="none"; $("#reader").style.display="flex"; pageIdx=0;
+  if (S.resume && PROG[curCh]) { const ix = DATA.pages.findIndex(p => p.page === PROG[curCh]); if (ix > 0) pageIdx = ix; }
+  showPage();
 }
 
-let S = { active:false, paused:false, idx:0, phase:"idle", auto:true, zoom:true, audio:true, amb:true, back:0, shot:0, sidx:0, flat:0, shots:[], lang: localStorage.getItem("hm_lang") || sessionStorage.getItem("hm_lang") || "en" };
-try { const p = JSON.parse(localStorage.getItem("hm_set") || "{}"); ["auto","zoom","audio","amb"].forEach(k => { if (typeof p[k] === "boolean") S[k] = p[k]; }); } catch(e) {}
-function saveSet(){ try { localStorage.setItem("hm_set", JSON.stringify({auto:S.auto, zoom:S.zoom, audio:S.audio, amb:S.amb})); } catch(e) {} }
+let S = { active:false, paused:false, idx:0, phase:"idle", auto:true, zoom:true, audio:true, amb:true, swipe:true, tap:true, endHold:false, resume:true, back:0, shot:0, sidx:0, flat:0, shots:[], lang: localStorage.getItem("hm_lang") || sessionStorage.getItem("hm_lang") || "en" };
+const SETKEYS = ["auto","zoom","audio","amb","swipe","tap","endHold","resume"];
+try { const p = JSON.parse(localStorage.getItem("hm_set") || "{}"); SETKEYS.forEach(k => { if (typeof p[k] === "boolean") S[k] = p[k]; }); } catch(e) {}
+function saveSet(){ try { const o = {}; SETKEYS.forEach(k => o[k] = S[k]); localStorage.setItem("hm_set", JSON.stringify(o)); } catch(e) {} }
+let PROG = {}; try { PROG = JSON.parse(localStorage.getItem("hm_prog") || "{}"); } catch(e) {}
+function saveProg(){ if (!S.resume) return; PROG[curCh] = DATA.pages[pageIdx].page; try { localStorage.setItem("hm_prog", JSON.stringify(PROG)); } catch(e) {} }
 const T = {
-  en: { gateSub:"Interactive reader — enter the access code", enter:"Enter", wrong:"Wrong code", libSub:"The interactive reader — hear the whole dialogue in one go", settings:"Settings", audioL:"Audio", ambL:"Ambience", auto:"Auto", zoom:"Zoom", on:"On", off:"Off", back:"Library", prev:"Previous", next:"Next", play:"▶ Listen", pause:"⏸ Pause", resume:"▶ Resume", repLine:"↺ Line", repPage:"↺ Page", page:"Page", silent:"Silent page", end:"End of chapter", yes:"Yes", no:"No", lastOne:"This was the last chapter 🏁", endQ:"Chapter %n% finished — go to chapter %m%?", ch:"Chapter", ready:"Ready", soon:"Soon", read:"Read", noAudio:"Audio coming soon — happy reading", kick:"The one story available now", desc:"Nakoshi, a man who lost everything and lives in his car, accepts a strange offer from a medical student: a hole drilled in his skull, for money... and after that, he starts seeing what no one else can see.", metaLine:"64 chapters • Arabic translation • Interactive voiced reading", start:"Start reading — Chapter 1", listen:"🎧 Chapter 3 with audio", chaptersH:"Chapters", langName:"EN" },
-  ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", audioL:"الصوت", ambL:"الأجواء", auto:"Auto", zoom:"زوم", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", yes:"نعم", no:"لا", lastOne:"هذا كان آخر فصل 🏁", endQ:"سالا الفصل %n% — تدوز للفصل %m%؟", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"القصة المتاحة الآن", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • قراءة تفاعلية بالصوت", start:"ابدأ القراءة — الفصل 1", listen:"🎧 الفصل 3 بالصوت", chaptersH:"الفصول", langName:"عربي" }
+  en: { gateSub:"Interactive reader — enter the access code", enter:"Enter", wrong:"Wrong code", libSub:"The interactive reader — hear the whole dialogue in one go", settings:"Settings", audioL:"Audio", ambL:"Ambience", auto:"Auto", zoom:"Zoom", swipeL:"Swipe to turn pages", tapL:"Tap page sides", endHoldL:"Stay on full page at page end", resumeL:"Resume where I left off", on:"On", off:"Off", back:"Library", prev:"Previous", next:"Next", play:"▶ Listen", pause:"⏸ Pause", resume:"▶ Resume", repLine:"↺ Line", repPage:"↺ Page", page:"Page", silent:"Silent page", end:"End of chapter", yes:"Yes", no:"No", lastOne:"This was the last chapter 🏁", endQ:"Chapter %n% finished — go to chapter %m%?", ch:"Chapter", ready:"Ready", soon:"Soon", read:"Read", noAudio:"Audio coming soon — happy reading", kick:"The one story available now", desc:"Nakoshi, a man who lost everything and lives in his car, accepts a strange offer from a medical student: a hole drilled in his skull, for money... and after that, he starts seeing what no one else can see.", metaLine:"64 chapters • Arabic translation • Interactive voiced reading", start:"Start reading — Chapter 1", listen:"🎧 Chapter 1 with audio", chaptersH:"Chapters", langName:"EN" },
+  ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", audioL:"الصوت", ambL:"الأجواء", auto:"Auto", zoom:"زوم", swipeL:"قلّب بالسحب", tapL:"قلّب بلمس جوانب الصفحة", endHoldL:"بقى في الصفحة كاملة في آخرها", resumeL:"كمّل منين وقفت", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", yes:"نعم", no:"لا", lastOne:"هذا كان آخر فصل 🏁", endQ:"سالا الفصل %n% — تدوز للفصل %m%؟", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"القصة المتاحة الآن", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • قراءة تفاعلية بالصوت", start:"ابدأ القراءة — الفصل 1", listen:"🎧 الفصل 1 بالصوت", chaptersH:"الفصول", langName:"عربي" }
 };
 const L = () => T[S.lang];
 function applyLang(){
   const t = L();
   document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr"; document.documentElement.lang = S.lang;
-  $("#libSub").textContent = t.libSub; $("#setLbl").textContent = t.settings;
+  $("#libSub").textContent = t.libSub; $("#setLbl").textContent = t.settings; const sl2 = $("#setLbl2"); if (sl2) sl2.textContent = t.settings;
   $("#back").textContent = t.back; $("#prev").textContent = t.prev; $("#next").textContent = t.next;
   $("#kick").textContent = t.kick; $("#desc").textContent = t.desc; $("#metaLine").textContent = t.metaLine; $("#startBtn").textContent = t.start; $("#listenBtn").textContent = t.listen; $("#chTitle").textContent = t.chaptersH;
   $("#repLine").textContent = t.repLine; $("#repPage").textContent = t.repPage;
@@ -299,9 +317,15 @@ function step(){
   const shots = S.shots;
   if (S.shot >= shots.length) {
     if (S.auto && S.touching && pageIdx < DATA.pages.length - 1) {
-      S.phase = "holdEnd";
+      S.phase = "holdEnd"; S.holdWhy = "finger";
       camReset();
       if (window.__dragReset) window.__dragReset();
+      return;
+    }
+    if (S.auto && S.endHold && pageIdx < DATA.pages.length - 1) {
+      S.phase = "holdEnd"; S.holdWhy = "setting";
+      camReset();
+      toast(L().page + " " + DATA.pages[pageIdx].page + " ✓");
       return;
     }
     stopPlay();
@@ -381,30 +405,38 @@ function togglePlay(){
 $("#playBtn").onclick = togglePlay;
 $("#repLine").onclick = () => { $("#dash").style.display = "none"; if (!DATA.pages[pageIdx].lines.length) return; const target = Math.max(0, S.flat - (S.back || 0)); S.back = (S.back || 0) + 1; startPlay(target, true); };
 $("#repPage").onclick = () => { $("#dash").style.display = "none"; startPlay(0); };
-function syncSetUI(){ const t = L(); const set = (id, txt) => { const e = $(id); if (e) e.textContent = txt; };
-  set("#audioBtn", t.audioL + ": " + (S.audio ? t.on : t.off)); set("#audioBtn2", t.audioL + ": " + (S.audio ? t.on : t.off));
-  set("#ambBtn", t.ambL + ": " + (S.amb ? t.on : t.off)); set("#ambBtn2", t.ambL + ": " + (S.amb ? t.on : t.off));
-  set("#autoBtn", t.auto + ": " + (S.auto ? t.on : t.off)); set("#autoBtn2", t.auto + ": " + (S.auto ? t.on : t.off));
-  set("#zoomBtn", t.zoom + ": " + (S.zoom ? t.on : t.off)); set("#zoomBtn2", t.zoom + ": " + (S.zoom ? t.on : t.off));
-  set("#langBtn", "Language: " + t.langName); set("#langBtn2", "Language: " + t.langName); }
+const SETROWS = [["audio","audioL"],["amb","ambL"],["auto","auto"],["zoom","zoom"],["swipe","swipeL"],["tap","tapL"],["endHold","endHoldL"],["resume","resumeL"]];
+function buildSetRows(box){
+  if (!box) return; box.innerHTML = "";
+  SETROWS.forEach(([key, lk]) => {
+    const b = document.createElement("button"); b.className = "setRow"; b.dataset.key = key;
+    b.innerHTML = "<span class='rl'></span><span class='pill'></span>";
+    b.onclick = () => tog(key, key === "audio" || key === "amb" ? applyAudioMode : key === "zoom" ? () => { if (!S.zoom) camReset(); } : null);
+    box.appendChild(b);
+  });
+  const lb = document.createElement("button"); lb.className = "setRow"; lb.dataset.key = "lang";
+  lb.innerHTML = "<span class='rl'>Language</span><span class='pill on'></span>";
+  lb.onclick = flipLang; box.appendChild(lb);
+}
+buildSetRows($("#setRows")); buildSetRows($("#dashRows"));
+function syncSetUI(){ const t = L();
+  document.querySelectorAll(".setRow").forEach(b => {
+    const k = b.dataset.key; const rl = b.querySelector(".rl"); const pill = b.querySelector(".pill");
+    if (k === "lang") { pill.textContent = t.langName; return; }
+    const lk = (SETROWS.find(r => r[0] === k) || [])[1];
+    if (rl && lk) rl.textContent = t[lk];
+    if (pill) { pill.textContent = S[k] ? t.on : t.off; pill.classList.toggle("on", !!S[k]); }
+  }); }
 function applyAudioMode(){ const was = plainMode; plainMode = !AUDIO_CH[curCh] || !S.audio; if (plainMode && !was) stopPlay();
   $("#playBtn").style.display = plainMode ? "none" : ""; $("#repLine").style.display = plainMode ? "none" : ""; $("#repPage").style.display = plainMode ? "none" : "";
   if (!S.audio || !S.amb) amb.pause(); else if (!plainMode) { const p = DATA.pages[pageIdx]; const [f, av] = ambFor(p); amb.volume = av; if (!amb.src.includes(f)) amb.src = U(f); amb.play().catch(()=>{}); } }
 function tog(key, after){ S[key] = !S[key]; saveSet(); syncSetUI(); if (after) after(); }
-$("#audioBtn").onclick = () => tog("audio", applyAudioMode);
-$("#audioBtn2").onclick = () => tog("audio", applyAudioMode);
-$("#ambBtn").onclick = () => tog("amb", applyAudioMode);
-$("#ambBtn2").onclick = () => tog("amb", applyAudioMode);
-$("#autoBtn").onclick = () => tog("auto");
-$("#autoBtn2").onclick = () => tog("auto");
-$("#setBtn").onclick = () => { const p = $("#setPanel"); p.style.display = p.style.display === "none" ? "" : "none"; };
+$("#setBtn").onclick = () => { $("#setPanel").classList.add("open"); };
+$("#setClose").onclick = () => { $("#setPanel").classList.remove("open"); };
+$("#setPanel").addEventListener("click", e => { if (e.target.id === "setPanel") $("#setPanel").classList.remove("open"); });
 function flipLang(){ S.lang = S.lang === "en" ? "ar" : "en"; try { localStorage.setItem("hm_lang", S.lang); } catch(e) {} applyLang(); }
-$("#langBtn").onclick = flipLang;
-$("#langBtn2").onclick = flipLang;
 $("#dashBtn").onclick = () => { const p = $("#dash"); p.style.display = p.style.display === "block" ? "none" : "block"; };
 $("#dashClose").onclick = () => { $("#dash").style.display = "none"; };
-$("#zoomBtn").onclick = () => tog("zoom", () => { if (!S.zoom) camReset(); });
-$("#zoomBtn2").onclick = () => tog("zoom");
 function showEndModal(){ const t = L(); const last = curCh >= 64;
   $("#emTitle").textContent = last ? t.lastOne : t.endQ.replace("%n%", curCh).replace("%m%", curCh + 1);
   $("#emYes").style.display = last ? "none" : ""; $("#emYes").textContent = t.yes; $("#emNo").textContent = last ? t.back : t.no;
@@ -421,15 +453,28 @@ $("#back").onclick = () => { $("#dash").style.display = "none"; stopPlay(); amb.
   const st = $("#stage"), w = $("#pageWrap");
   let drag = null;
   window.__dragReset = () => { drag = null; w.style.transition = ""; };
-  st.addEventListener("pointerdown", e => { S.touching = true; drag = { x: e.clientX, y: e.clientY, tx: camState.tx, ty: camState.ty }; w.style.transition = "none"; try { st.setPointerCapture(e.pointerId); } catch(_){} });
+  st.addEventListener("pointerdown", e => { S.touching = true; drag = { x: e.clientX, y: e.clientY, tx: camState.tx, ty: camState.ty, t: Date.now() }; w.style.transition = "none"; try { st.setPointerCapture(e.pointerId); } catch(_){} });
   st.addEventListener("pointermove", e => { if (!drag) return; camState.tx = drag.tx + (e.clientX - drag.x); camState.ty = drag.ty + (e.clientY - drag.y); applyCam(); });
-  const end = () => { const was = S.touching; drag = null; w.style.transition = ""; S.touching = false; if (was) onFingerUp(); };
+  const end = e => {
+    const was = S.touching; const d = drag; drag = null; w.style.transition = ""; S.touching = false;
+    if (d && e && e.clientX !== undefined) {
+      const dx = e.clientX - d.x, dy = e.clientY - d.y, adx = Math.abs(dx), ady = Math.abs(dy), dt = Date.now() - d.t;
+      const goNext = () => { if (S.phase === "holdEnd") { S.phase = "idle"; stopPlay(); if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); startPlay(0); } else showEndModal(); } else if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); navStart(); } else showEndModal(); };
+      const goPrev = () => { if (pageIdx > 0) { pageIdx--; showPage(); navStart(); } };
+      if (S.swipe && adx > 60 && ady < 80 && dt < 600 && camState.s <= 1.02) { if (dx < 0) goNext(); else goPrev(); return; }
+      if (S.tap && adx < 8 && ady < 8 && dt < 350) {
+        if (S.phase === "holdEnd" && S.holdWhy === "setting") { goNext(); return; }
+        if (!S.active) { const r = st.getBoundingClientRect(); const fx = (e.clientX - r.left) / r.width; if (fx < 0.22) { goPrev(); return; } if (fx > 0.78) { goNext(); return; } }
+      }
+    }
+    if (was) onFingerUp();
+  };
   st.addEventListener("pointerup", end);
   st.addEventListener("pointercancel", end);
   window.addEventListener("pointerup", () => { if (S.touching) { S.touching = false; onFingerUp(); } });
 })();
 function onFingerUp(){
-  if (S.phase !== "holdEnd" || !S.active) return;
+  if (S.phase !== "holdEnd" || !S.active || S.holdWhy !== "finger") return;
   timers.push(setTimeout(() => {
     if (S.phase !== "holdEnd" || !S.active || S.paused || !S.auto) return;
     stopPlay();
@@ -443,14 +488,17 @@ function buildLib(){
   chWrap.innerHTML = "";
   for (let c = 1; c <= 64; c++) {
     const b = document.createElement("button");
-    if (AUDIO_CH[c] || AUDIO_FETCH[c]) { b.className = "tile audio"; b.innerHTML = "<span class='num'>" + c + "</span><span class='bdg'>🎧 " + L().ready + "</span>"; b.onclick = () => openReader(c); }
-    else if (typeof CHAPTER_PAGES !== "undefined" && CHAPTER_PAGES[c]) { b.className = "tile"; b.innerHTML = "<span class='num'>" + c + "</span><span class='bdg'>📖 " + L().read + "</span>"; b.onclick = () => openReader(c); }
+    const pg = PROG[c] && PROG[c] > 1 ? " • p." + PROG[c] : "";
+    if (AUDIO_CH[c] || AUDIO_FETCH[c]) { b.className = "tile audio"; b.innerHTML = "<span class='num'>" + c + "</span><span class='bdg'>🎧 " + L().ready + pg + "</span>"; b.onclick = () => openReader(c); }
+    else if (typeof CHAPTER_PAGES !== "undefined" && CHAPTER_PAGES[c]) { b.className = "tile"; b.innerHTML = "<span class='num'>" + c + "</span><span class='bdg'>📖 " + L().read + pg + "</span>"; b.onclick = () => openReader(c); }
     else { b.className = "tile lock"; b.innerHTML = "<span class='num'>" + c + "</span><span class='bdg'>" + L().soon + "</span>"; }
     chWrap.appendChild(b);
   }
 }
+window.addEventListener("scroll", () => { const tb = $("#topBtn"); if (tb) tb.style.display = window.scrollY > 600 && $("#library").style.display !== "none" ? "block" : "none"; }, { passive: true });
+$("#topBtn").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 $("#startBtn").onclick = () => openReader(1);
-$("#listenBtn").onclick = () => openReader(3);
+$("#listenBtn").onclick = () => openReader(1);
 applyLang();
 </script>
 </body>
