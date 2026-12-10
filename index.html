@@ -51,9 +51,8 @@
   .setRow:last-child { border-bottom: none; }
   .setRow .pill { flex: 0 0 auto; min-width: 58px; text-align: center; padding: 6px 12px; border-radius: 99px; border: 1px solid #3a3a44; background: #1b1b20; color: #9a9aa5; font-size: 13px; }
   .setRow .pill.on { background: linear-gradient(135deg, #b3001b, #5c0013); border: none; color: #fff; font-weight: 700; }
-  #topArt { display: block; width: calc(100% - 28px); margin: 4px 14px 10px; height: 150px; object-fit: cover; object-position: center 30%; border-radius: 18px; border: 1px solid #26262e; }
   #topBtn { position: fixed; bottom: 22px; inset-inline-end: 18px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #3a3a44; background: rgba(18,18,22,.92); color: #fff; font-size: 20px; z-index: 30; display: none; box-shadow: 0 10px 26px rgba(0,0,0,.5); }
-  @media (min-width: 900px) { #library { max-width: 1240px; } #topArt { height: 230px; } #chapters { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } #brand { font-size: 32px; padding-top: 24px; } .heroTxt h1 { font-size: 48px; } }
+  @media (min-width: 900px) { #library { max-width: 1240px; } #chapters { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } #brand { font-size: 32px; padding-top: 24px; } .heroTxt h1 { font-size: 48px; } }
   #reader { display: none; flex-direction: column; height: 100dvh; }
   #stage { position: relative; flex: 1; overflow: hidden; background: #000; display: flex; align-items: flex-start; justify-content: center; touch-action: none; }
   #pageImg { display: block; width: min(100vw, 520px); height: auto; -webkit-user-drag: none; user-select: none; }
@@ -95,7 +94,7 @@
 <div id="library">
   <header id="brand">SHUT<span>UP</span><button id="setBtn" title="Settings">⚙</button></header>
   <div class="sub" id="libSub">The interactive reader — hear the whole dialogue in one go</div>
-  <img id="topArt" src="bg.webp" alt="">
+  
   <section id="hero">
     <div class="heroIn">
       <img class="cover" src="cover.webp" alt="Homunculus">
