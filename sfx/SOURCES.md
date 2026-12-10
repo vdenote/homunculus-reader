@@ -69,3 +69,11 @@ credited below (attribution is included here as required).
 | `song.mp3` | 30 s | "122-sad-piano-chords" by GENERALMiDiGUy, Freesound #431200 (preview MP3) — low-passed 1.05 kHz + echo for a distant feel, looped — https://freesound.org/people/GENERALMiDiGUy/sounds/431200/ | CC0 |
 | `rainsong.mp3` | 30 s | rain bed + the same distant piano mixed low | CC0 |
 | `footsteps_fast.mp3` / `panting_fast.mp3` / `panting_heavy.mp3` | — | in-house tempo variants of the library's footsteps/panting | CC0 |
+| `park_talk.mp3` (v2) | 40 s | park bed + "Indoor adult murmur, couple" by SpliceSound, Freesound #260124 (two adults murmuring, perfect loop) low-passed — https://freesound.org/people/SpliceSound/sounds/260124/ | CC0 |
+| `stone_hit.mp3` | 1.2 s | "ROCKImpt_Brick25" by InMotionAudio, Freesound #702860 — https://freesound.org/people/InMotionAudio/sounds/702860/ | CC0 |
+| `screech.mp3` | 0.6 s | "Crow Caw" (Hooded Crow: Panic Cawing, cut by qubodup), Freesound #813115 — https://freesound.org/people/qubodup/sounds/813115/ | CC0 |
+| `crowtree.mp3` | 9 s | built in-house: crows bed (#414320) front + pigeons (#154865) low behind — tree full of crows at dusk | CC0 |
+| `nightfall.mp3` | 8 s | built in-house: soft excerpt of the night bed with fades | CC0 |
+| `crowtree.mp3` | 9 s | built in-house: crows bed (#414320) front + pigeons (#154865) low behind — tree full of crows at dusk | CC0 |
+| `nightfall.mp3` | 8 s | built in-house: soft excerpt of the night bed with fades | CC0 |
+| `table_eat.mp3` | 22 s | built in-house: sparse soft glass/metal clinks + fabric over silence — people eating quietly at a table | CC0 |

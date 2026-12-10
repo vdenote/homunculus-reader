@@ -133,6 +133,7 @@ function toast(t){ const el=$("#toast"); el.textContent=t; el.style.opacity=1; s
 function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 function stopPlay(){ playing = false; clearTimers(); audio.pause(); $("#playBtn").textContent = L().play; }
 
+const AV = "20261210b"; function U(u){ return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + AV; }
 function showPage(){
   stopPlay();
   const p = DATA.pages[pageIdx];
@@ -142,12 +143,12 @@ function showPage(){
   camReset();
   const [ambFile, ambVol] = ambFor(p);
   amb.volume = ambVol;
-  if (!amb.src.endsWith(ambFile)) amb.src = ambFile;
+  if (!amb.src.includes(ambFile)) amb.src = U(ambFile);
   if (S.audio && S.amb) amb.play().catch(()=>{}); else amb.pause();
 }
 function openReader(c){
   curCh = c || 3;
-  if (AUDIO_FETCH[curCh] && !AUDIO_CH[curCh]) { fetch("ch" + curCh + "/data.json").then(r => r.json()).then(d => { AUDIO_CH[curCh] = d; openReader(curCh); }).catch(() => {}); return; }
+  if (AUDIO_FETCH[curCh] && !AUDIO_CH[curCh]) { fetch("ch" + curCh + "/data.json?v=" + AV).then(r => r.json()).then(d => { AUDIO_CH[curCh] = d; openReader(curCh); }).catch(() => {}); return; }
   plainMode = !(AUDIO_CH[curCh] || AUDIO_FETCH[curCh]) || !S.audio;
   DATA = (AUDIO_CH[curCh] && S.audio) ? AUDIO_CH[curCh] : plainData(curCh);
   $("#playBtn").style.display = plainMode ? "none" : "";
@@ -181,8 +182,8 @@ function applyLang(){
 }
 function gapAfter(prev, next){
   if (!next) return 0;
-  if (prev.speaker !== next.speaker) return 700;
-  return 350;
+  if (prev.speaker !== next.speaker) return 550;
+  return 250;
 }
 function dwellFor(panel){
   const r = panel.rect || { w: 100, h: 100 };
@@ -191,7 +192,7 @@ function dwellFor(panel){
 }
 const AMB = { cafe: ["ambience/cafe.mp3", 0.045], interior: ["ambience/interior.mp3", 0.3], silence: ["ambience/silence.mp3", 0.13], street: ["sfx/street.mp3", 0.10], park: ["sfx/park.mp3", 0.10], parktalk: ["sfx/park_talk.mp3", 0.16], car: ["sfx/car.mp3", 0.10], night: ["sfx/night.mp3", 0.09], clinic: ["sfx/clinic.mp3", 0.10], waves: ["sfx/waves.mp3", 0.14], rain: ["sfx/rain.mp3", 0.13], rainsong: ["sfx/rainsong.mp3", 0.13], song: ["sfx/song.mp3", 0.10] };
 function ambFor(p){ return AMB[p.ambience] || AMB.silence; }
-const sfxLib = { paper: "ambience/paper.mp3", metal: "ambience/metal.mp3", drill: "ambience/drill.mp3", thud: "ambience/thud.mp3", pour: "ambience/pour.mp3", footsteps: "sfx/footsteps.mp3", door_open: "sfx/door_open.mp3", door_close: "sfx/door_close.mp3", lock: "sfx/lock.mp3", car_door: "sfx/car_door.mp3", engine_start: "sfx/engine_start.mp3", glass: "sfx/glass.mp3", bills: "sfx/bills.mp3", lighter: "sfx/lighter.mp3", chair: "sfx/chair.mp3", gasp: "sfx/gasp.mp3", knock: "sfx/knock.mp3", moto: "sfx/moto.mp3", drillscene: "sfx/drillscene.mp3", drillscene_far: "sfx/drillscene_far.mp3", snore: "sfx/snore.mp3", womb: "sfx/womb.mp3", crows: "sfx/crows.mp3", pigeons: "sfx/pigeons.mp3", book: "sfx/book.mp3", hood: "sfx/hood.mp3", caw: "sfx/caw.mp3", boil: "sfx/boil.mp3", dinner: "sfx/dinner.mp3", camera: "sfx/camera.mp3", vomit: "sfx/vomit.mp3", stomach: "sfx/stomach.mp3", panting: "sfx/panting.mp3", chalk: "sfx/chalk.mp3", shiver: "sfx/shiver.mp3", fabric: "sfx/fabric.mp3", brush: "sfx/brush.mp3", crumple: "sfx/crumple.mp3", footsteps_fast: "sfx/footsteps_fast.mp3", panting_fast: "sfx/panting_fast.mp3", panting_heavy: "sfx/panting_heavy.mp3", p37whisper: "ch2/audio/extra-p37-whisper.mp3" };
+const sfxLib = { paper: "ambience/paper.mp3", metal: "ambience/metal.mp3", drill: "ambience/drill.mp3", thud: "ambience/thud.mp3", pour: "ambience/pour.mp3", footsteps: "sfx/footsteps.mp3", door_open: "sfx/door_open.mp3", door_close: "sfx/door_close.mp3", lock: "sfx/lock.mp3", car_door: "sfx/car_door.mp3", engine_start: "sfx/engine_start.mp3", glass: "sfx/glass.mp3", bills: "sfx/bills.mp3", lighter: "sfx/lighter.mp3", chair: "sfx/chair.mp3", gasp: "sfx/gasp.mp3", knock: "sfx/knock.mp3", moto: "sfx/moto.mp3", drillscene: "sfx/drillscene.mp3", drillscene_far: "sfx/drillscene_far.mp3", snore: "sfx/snore.mp3", womb: "sfx/womb.mp3", crows: "sfx/crows.mp3", pigeons: "sfx/pigeons.mp3", book: "sfx/book.mp3", hood: "sfx/hood.mp3", caw: "sfx/caw.mp3", boil: "sfx/boil.mp3", dinner: "sfx/dinner.mp3", camera: "sfx/camera.mp3", vomit: "sfx/vomit.mp3", stomach: "sfx/stomach.mp3", panting: "sfx/panting.mp3", chalk: "sfx/chalk.mp3", shiver: "sfx/shiver.mp3", fabric: "sfx/fabric.mp3", brush: "sfx/brush.mp3", crumple: "sfx/crumple.mp3", heartbeat: "sfx/heartbeat.mp3", stone_hit: "sfx/stone_hit.mp3", screech: "sfx/screech.mp3", crowtree: "sfx/crowtree.mp3", nightfall: "sfx/nightfall.mp3", table_eat: "sfx/table_eat.mp3", footsteps_fast: "sfx/footsteps_fast.mp3", panting_fast: "sfx/panting_fast.mp3", panting_heavy: "sfx/panting_heavy.mp3", p37whisper: "ch2/audio/extra-p37-whisper.mp3" };
 let camTarget = "";
 let camState = { tx: 0, ty: 0, s: 1 };
 function applyCam(){
@@ -245,7 +246,7 @@ function camToPanel(pn){
   camTarget = key;
 }
 function setGlow(ln){
-  if (ln.sfx && sfxLib[ln.sfx]) { const fx = new Audio(sfxLib[ln.sfx]); fx.volume = 0.25; fx.play().catch(()=>{}); }
+  if (ln.sfx && sfxLib[ln.sfx]) { const fx = new Audio(U(sfxLib[ln.sfx])); fx.volume = 0.25; fx.play().catch(()=>{}); }
   $("#mark").style.opacity = 0;
   const w = $("#pageWrap");
   if (ln.wide) { camReset(); camTarget = "wide"; return; }
@@ -263,14 +264,14 @@ function setGlow(ln){
 }
 function playPanelSfx(sfx){
   const list = Array.isArray(sfx) ? sfx : [sfx];
-  list.forEach((k, i) => { if (sfxLib[k]) timers.push(setTimeout(() => { const fx = new Audio(sfxLib[k]); fx.volume = 0.3; fx.play().catch(()=>{}); }, i * 380)); });
+  list.forEach((k, i) => { if (sfxLib[k]) timers.push(setTimeout(() => { const fx = new Audio(U(sfxLib[k])); fx.volume = 0.3; fx.play().catch(()=>{}); }, i * 380)); });
 }
 function camReset(){ camState = { tx: 0, ty: 0, s: 1 }; const w = $("#pageWrap"); if (w) applyCam(); camTarget = ""; }
 let bgfxEl = null;
 function playBgfx(){
   stopBgfx();
   const pg = DATA.pages[pageIdx];
-  if (pg && pg.bgfx && sfxLib[pg.bgfx] && S.audio) { bgfxEl = new Audio(sfxLib[pg.bgfx]); bgfxEl.volume = 0.5; bgfxEl.play().catch(()=>{}); }
+  if (pg && pg.bgfx && sfxLib[pg.bgfx] && S.audio) { bgfxEl = new Audio(U(sfxLib[pg.bgfx])); bgfxEl.volume = 0.5; bgfxEl.play().catch(()=>{}); }
 }
 function stopBgfx(){ if (bgfxEl) { try { bgfxEl.pause(); } catch(e){} bgfxEl = null; } }
 function stopPlay(){
@@ -325,13 +326,13 @@ function step(){
   const camBefore = camTarget;
   setGlow(ln);
   const camMoved = camTarget !== camBefore;
-  audio.src = ln.audio;
+  audio.src = U(ln.audio);
   const adv = () => { if (!S.active) return; S.back = 0; S.phase = "gap"; const nxt = sh.lines[S.sidx + 1]; const g = nxt ? gapAfter(ln, nxt) : 400; S.sidx++; timers.push(setTimeout(step, g)); };
   audio.onended = adv;
   audio.onerror = () => { S.sidx++; timers.push(setTimeout(step, 250)); };
   const seq = (S.playSeq = (S.playSeq || 0) + 1);
   const playNow = () => { if (!S.active || S.paused || S.playSeq !== seq) return; audio.play().catch(() => { S.sidx++; timers.push(setTimeout(step, 250)); }); };
-  if (camMoved && S.zoom) timers.push(setTimeout(playNow, 450)); else playNow();
+  if (camMoved && S.zoom) timers.push(setTimeout(playNow, 380)); else playNow();
 }
 function startPlay(from, keepBack){
   clearTimers(); audio.pause();
@@ -386,7 +387,7 @@ function syncSetUI(){ const t = L(); const set = (id, txt) => { const e = $(id);
   set("#langBtn", "Language: " + t.langName); set("#langBtn2", "Language: " + t.langName); }
 function applyAudioMode(){ const was = plainMode; plainMode = !AUDIO_CH[curCh] || !S.audio; if (plainMode && !was) stopPlay();
   $("#playBtn").style.display = plainMode ? "none" : ""; $("#repLine").style.display = plainMode ? "none" : ""; $("#repPage").style.display = plainMode ? "none" : "";
-  if (!S.audio || !S.amb) amb.pause(); else if (!plainMode) { const p = DATA.pages[pageIdx]; const [f, av] = ambFor(p); amb.volume = av; if (!amb.src.endsWith(f)) amb.src = f; amb.play().catch(()=>{}); } }
+  if (!S.audio || !S.amb) amb.pause(); else if (!plainMode) { const p = DATA.pages[pageIdx]; const [f, av] = ambFor(p); amb.volume = av; if (!amb.src.includes(f)) amb.src = U(f); amb.play().catch(()=>{}); } }
 function tog(key, after){ S[key] = !S[key]; saveSet(); syncSetUI(); if (after) after(); }
 $("#audioBtn").onclick = () => tog("audio", applyAudioMode);
 $("#audioBtn2").onclick = () => tog("audio", applyAudioMode);
