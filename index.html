@@ -126,9 +126,6 @@
   <h2 id="chTitle">Chapters</h2>
   <div id="chapters"></div>
   <section id="support">
-    <h2 id="supTitle"></h2>
-    <p class="supSub" id="supSub"></p>
-    <div id="supWall"></div>
     <div id="likeRow"><span id="likeQ"></span><button id="likeBtn" class="voteBtn">👍 <span id="likeN">–</span></button><button id="dislikeBtn" class="voteBtn">👎 <span id="dislikeN">–</span></button></div>
     <h3 id="msgTitle"></h3>
     <textarea id="msgBox" rows="3"></textarea>
@@ -225,8 +222,7 @@ function applyLang(){
   document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr"; document.documentElement.lang = S.lang;
   $("#libSub").textContent = t.libSub; $("#setLbl").textContent = t.settings; const sl2 = $("#setLbl2"); if (sl2) sl2.textContent = t.settings;
   $("#back").textContent = t.back; $("#prev").textContent = t.prev; $("#next").textContent = t.next;
-  $("#kick").textContent = t.kick; $("#desc").textContent = t.desc; $("#metaLine").textContent = t.metaLine; $("#startBtn").textContent = t.start; $("#listenBtn").textContent = t.listen; $("#chTitle").textContent = t.chaptersH; $("#madeBy").textContent = "DENOTE"; $("#supTitle").textContent = t.supTitle; $("#supSub").textContent = t.supSub; $("#likeQ").textContent = t.likeQ; $("#msgTitle").textContent = t.msgTitle; $("#msgBox").placeholder = t.msgPh; $("#msgBtn").textContent = t.msgSend;
-  const wall = $("#supWall"); wall.innerHTML = ""; if (!SUPPORTERS.length) { const s = document.createElement("span"); s.className = "supEmpty"; s.textContent = t.supEmpty; wall.appendChild(s); } SUPPORTERS.forEach(n => { const c = document.createElement("span"); c.className = "supChip"; c.textContent = "💛 " + n; wall.appendChild(c); });
+  $("#kick").textContent = t.kick; $("#desc").textContent = t.desc; $("#metaLine").textContent = t.metaLine; $("#startBtn").textContent = t.start; $("#listenBtn").textContent = t.listen; $("#chTitle").textContent = t.chaptersH; $("#madeBy").textContent = "DENOTE"; $("#likeQ").textContent = t.likeQ; $("#msgTitle").textContent = t.msgTitle; $("#msgBox").placeholder = t.msgPh; $("#msgBtn").textContent = t.msgSend;
   $("#repLine").textContent = t.repLine; $("#repPage").textContent = t.repPage;
   syncSetUI();
   if (!S.active) $("#playBtn").textContent = t.play;
