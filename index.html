@@ -6,6 +6,7 @@
 <title>SHUTUP</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
+<script defer src="/_vercel/insights/script.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body { background: #0a0a0c; color: #eee; font-family: system-ui, "Segoe UI", Tahoma, sans-serif; min-height: 100dvh; }
@@ -43,6 +44,16 @@
   #bgFixed { position: fixed; inset: 0; background: #0a0a0c url("bg.webp") center 18% / cover no-repeat; z-index: 0; }
   #gate, #library, #reader { position: relative; z-index: 1; }
   #brand #setBtn { margin-inline-start: auto; background: rgba(18,18,22,.85); border: 1px solid #3a3a44; color: #fff; border-radius: 10px; width: 42px; height: 42px; font-size: 18px; }
+  #support { max-width: 860px; margin: 34px auto 0; padding: 0 14px; }
+  #support h2 { font-size: 20px; margin: 0 0 6px; }
+  #support h3 { font-size: 16px; margin: 22px 0 8px; }
+  .supSub { color: #9a9aa2; font-size: 13.5px; margin: 0 0 12px; }
+  #supWall { display: flex; flex-wrap: wrap; gap: 8px; }
+  .supChip { background: #17171c; border: 1px solid #2c2c33; color: #eee; border-radius: 999px; padding: 7px 14px; font-size: 13.5px; }
+  .supEmpty { color: #777; font-size: 13px; }
+  #tlkio { border: 1px solid #26262e; border-radius: 14px; overflow: hidden; background: #101013; }
+  #madeBy { text-align: center; color: #8a8a92; font-size: 12.5px; letter-spacing: 2px; padding: 30px 0 10px; }
+  #madeBy b { color: #e8e8ec; letter-spacing: 3px; }
   #setPanel { position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 70; display: none; align-items: flex-start; justify-content: center; padding: 26px 14px; overflow-y: auto; }
   #setPanel.open { display: flex; }
   .setCard { background: #121216; border: 1px solid #2c2c33; border-radius: 18px; padding: 18px; width: 100%; max-width: 560px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
@@ -111,7 +122,15 @@
   </section>
   <h2 id="chTitle">Chapters</h2>
   <div id="chapters"></div>
-  <div style="text-align:center;color:#555;font-size:12px;letter-spacing:3px;padding:26px 0 6px">DENOTE</div>
+  <section id="support">
+    <h2 id="supTitle"></h2>
+    <p class="supSub" id="supSub"></p>
+    <div id="supWall"></div>
+    <h3 id="chatTitle"></h3>
+    <div id="tlkio" data-channel="shutup-homunculus" data-theme="theme--night" style="width:100%;height:420px"></div>
+    <script async src="https://tlk.io/embed.js" type="text/javascript"></script>
+  </section>
+  <div id="madeBy"></div>
 </div>
 
 <div id="reader">
@@ -184,8 +203,8 @@ function progPage(c){ const v = PROG[c]; if (!v) return 0; return typeof v === "
 function saveProg(){ if (!S.resume) return; const prev = PROG[curCh]; PROG[curCh] = { p: DATA.pages[pageIdx].page, f: (prev && typeof prev === "object" && prev.p === DATA.pages[pageIdx].page) ? (prev.f || 0) : 0 }; try { localStorage.setItem("hm_prog", JSON.stringify(PROG)); } catch(e) {} }
 function saveLine(){ if (!S.resume || !PROG[curCh] || typeof PROG[curCh] !== "object") return; PROG[curCh].f = S.flat || 0; try { localStorage.setItem("hm_prog", JSON.stringify(PROG)); } catch(e) {} }
 const T = {
-  en: { gateSub:"Interactive reader — enter the access code", enter:"Enter", wrong:"Wrong code", libSub:"The interactive reader — hear the whole dialogue in one go", settings:"Settings", audioL:"Audio", ambL:"Ambience", auto:"Auto", zoom:"Zoom", swipeL:"Swipe to turn pages", tapL:"Tap page sides", endHoldL:"Stay on full page at page end", resumeL:"Resume where I left off", on:"On", off:"Off", back:"Library", prev:"Previous", next:"Next", play:"▶ Listen", pause:"⏸ Pause", resume:"▶ Resume", repLine:"↺ Line", repPage:"↺ Page", page:"Page", silent:"Silent page", end:"End of chapter", yes:"Yes", no:"No", lastOne:"This was the last chapter 🏁", endQ:"Chapter %n% finished — go to chapter %m%?", ch:"Chapter", ready:"Ready", soon:"Soon", read:"Read", noAudio:"Audio coming soon — happy reading", kick:"The manga, played like a film — not a normal reader", desc:"Nakoshi, a man who lost everything and lives in his car, accepts a strange offer from a medical student: a hole drilled in his skull, for money... and after that, he starts seeing what no one else can see.", metaLine:"64 chapters • Arabic translation • Every line voiced, with ambience & sound effects", start:"Start reading — Chapter 1", listen:"▶ Chapter 1 — voiced like a film", chaptersH:"Chapters", langName:"EN" },
-  ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", audioL:"الصوت", ambL:"الأجواء", auto:"Auto", zoom:"زوم", swipeL:"قلّب بالسحب", tapL:"قلّب بلمس جوانب الصفحة", endHoldL:"بقى في الصفحة كاملة في آخرها", resumeL:"كمّل منين وقفت", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", yes:"نعم", no:"لا", lastOne:"هذا كان آخر فصل 🏁", endQ:"سالا الفصل %n% — تدوز للفصل %m%؟", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"المانجا كتتلعب بحال فيلم — ماشي قارئ عادي", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • كل سطر بالصوت، مع أجواء ومؤثرات بحال الفيلم", start:"ابدأ القراءة — الفصل 1", listen:"▶ الفصل 1 — بالصوت بحال فيلم", chaptersH:"الفصول", langName:"عربي" }
+  en: { gateSub:"Interactive reader — enter the access code", enter:"Enter", wrong:"Wrong code", libSub:"The interactive reader — hear the whole dialogue in one go", settings:"Settings", audioL:"Audio", ambL:"Ambience", auto:"Auto", zoom:"Zoom", swipeL:"Swipe to turn pages", tapL:"Tap page sides", endHoldL:"Stay on full page at page end", resumeL:"Resume where I left off", on:"On", off:"Off", back:"Library", prev:"Previous", next:"Next", play:"▶ Listen", pause:"⏸ Pause", resume:"▶ Resume", repLine:"↺ Line", repPage:"↺ Page", page:"Page", silent:"Silent page", end:"End of chapter", yes:"Yes", no:"No", lastOne:"This was the last chapter 🏁", endQ:"Chapter %n% finished — go to chapter %m%?", ch:"Chapter", ready:"Ready", soon:"Soon", read:"Read", noAudio:"Audio coming soon — happy reading", kick:"The manga, played like a film — not a normal reader", desc:"Nakoshi, a man who lost everything and lives in his car, accepts a strange offer from a medical student: a hole drilled in his skull, for money... and after that, he starts seeing what no one else can see.", metaLine:"64 chapters • Arabic translation • Every line voiced, with ambience & sound effects", start:"Start reading — Chapter 1", listen:"▶ Chapter 1 — voiced like a film", chaptersH:"Chapters", madeBy:"Crafted by", supTitle:"💛 Supporters", supSub:"The people who believed in this idea and pushed it forward.", supEmpty:"Be the first — share the site and your name lands here.", chatTitle:"💬 Free chat — talk with other readers", langName:"EN" },
+  ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", audioL:"الصوت", ambL:"الأجواء", auto:"Auto", zoom:"زوم", swipeL:"قلّب بالسحب", tapL:"قلّب بلمس جوانب الصفحة", endHoldL:"بقى في الصفحة كاملة في آخرها", resumeL:"كمّل منين وقفت", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", yes:"نعم", no:"لا", lastOne:"هذا كان آخر فصل 🏁", endQ:"سالا الفصل %n% — تدوز للفصل %m%؟", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"المانجا كتتلعب بحال فيلم — ماشي قارئ عادي", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • كل سطر بالصوت، مع أجواء ومؤثرات بحال الفيلم", start:"ابدأ القراءة — الفصل 1", listen:"▶ الفصل 1 — بالصوت بحال فيلم", chaptersH:"الفصول", madeBy:"صُنع بواسطة", supTitle:"💛 الداعمون", supSub:"الناس اللي آمنوا بهاد الفكرة ودفعوها للقدام.", supEmpty:"كن أول واحد — شارك السيت واسمك يتحط هنا.", chatTitle:"💬 دردشة حرة — هضر مع قرّاء آخرين", langName:"عربي" }
 };
 const L = () => T[S.lang];
 function applyLang(){
@@ -193,7 +212,8 @@ function applyLang(){
   document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr"; document.documentElement.lang = S.lang;
   $("#libSub").textContent = t.libSub; $("#setLbl").textContent = t.settings; const sl2 = $("#setLbl2"); if (sl2) sl2.textContent = t.settings;
   $("#back").textContent = t.back; $("#prev").textContent = t.prev; $("#next").textContent = t.next;
-  $("#kick").textContent = t.kick; $("#desc").textContent = t.desc; $("#metaLine").textContent = t.metaLine; $("#startBtn").textContent = t.start; $("#listenBtn").textContent = t.listen; $("#chTitle").textContent = t.chaptersH;
+  $("#kick").textContent = t.kick; $("#desc").textContent = t.desc; $("#metaLine").textContent = t.metaLine; $("#startBtn").textContent = t.start; $("#listenBtn").textContent = t.listen; $("#chTitle").textContent = t.chaptersH; $("#madeBy").innerHTML = t.madeBy + " <b>DENOTE</b>"; $("#supTitle").textContent = t.supTitle; $("#supSub").textContent = t.supSub; $("#chatTitle").textContent = t.chatTitle;
+  const wall = $("#supWall"); wall.innerHTML = ""; if (!SUPPORTERS.length) { const s = document.createElement("span"); s.className = "supEmpty"; s.textContent = t.supEmpty; wall.appendChild(s); } SUPPORTERS.forEach(n => { const c = document.createElement("span"); c.className = "supChip"; c.textContent = "💛 " + n; wall.appendChild(c); });
   $("#repLine").textContent = t.repLine; $("#repPage").textContent = t.repPage;
   syncSetUI();
   if (!S.active) $("#playBtn").textContent = t.play;
@@ -438,7 +458,8 @@ function tog(key, after){ S[key] = !S[key]; saveSet(); syncSetUI(); if (after) a
 $("#setBtn").onclick = () => { $("#setPanel").classList.add("open"); };
 $("#setClose").onclick = () => { $("#setPanel").classList.remove("open"); };
 $("#setPanel").addEventListener("click", e => { if (e.target.id === "setPanel") $("#setPanel").classList.remove("open"); });
-function flipLang(){ S.lang = S.lang === "en" ? "ar" : "en"; try { localStorage.setItem("hm_lang", S.lang); } catch(e) {} applyLang(); }
+function flipLang(){ S.lang = S.lang === "en" ? "ar" : "en"; try { localStorage.setItem("hm_lang", S.lang); } catch(e) {} const SUPPORTERS = [];
+applyLang(); }
 $("#dashBtn").onclick = () => { const p = $("#dash"); const opening = p.style.display !== "block"; p.style.display = opening ? "block" : "none"; if (opening) { if (S.active && !S.paused) { S.dashPause = true; togglePlay(); } } else if (S.dashPause) { S.dashPause = false; togglePlay(); } };
 $("#dashClose").onclick = () => { $("#dash").style.display = "none"; if (S.dashPause) { S.dashPause = false; togglePlay(); } };
 function showEndModal(){ const t = L(); const last = curCh >= 64;
