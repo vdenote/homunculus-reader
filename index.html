@@ -127,7 +127,8 @@
     <p class="supSub" id="supSub"></p>
     <div id="supWall"></div>
     <h3 id="chatTitle"></h3>
-    <div id="tlkio" data-channel="shutup-homunculus" data-theme="theme--night" style="width:100%;height:420px"></div>
+    <button id="chatBtn" class="hb" style="margin:2px 0 10px">💬 Open chat</button>
+    <div id="tlkio" data-channel="shutup-homunculus" data-theme="theme--night" style="width:100%;height:360px;display:none"></div>
     <script async src="https://tlk.io/embed.js" type="text/javascript"></script>
   </section>
   <div id="madeBy"></div>
@@ -207,12 +208,13 @@ const T = {
   ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", audioL:"الصوت", ambL:"الأجواء", auto:"Auto", zoom:"زوم", swipeL:"قلّب بالسحب", tapL:"قلّب بلمس جوانب الصفحة", endHoldL:"بقى في الصفحة كاملة في آخرها", resumeL:"كمّل منين وقفت", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", yes:"نعم", no:"لا", lastOne:"هذا كان آخر فصل 🏁", endQ:"سالا الفصل %n% — تدوز للفصل %m%؟", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"المانجا كتتلعب بحال فيلم — ماشي قارئ عادي", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • كل سطر بالصوت، مع أجواء ومؤثرات بحال الفيلم", start:"ابدأ القراءة — الفصل 1", listen:"▶ الفصل 1 — بالصوت بحال فيلم", chaptersH:"الفصول", madeBy:"صُنع بواسطة", supTitle:"💛 الداعمون", supSub:"الناس اللي آمنوا بهاد الفكرة ودفعوها للقدام.", supEmpty:"كن أول واحد — شارك السيت واسمك يتحط هنا.", chatTitle:"💬 دردشة حرة — هضر مع قرّاء آخرين", langName:"عربي" }
 };
 const L = () => T[S.lang];
+const SUPPORTERS = [];
 function applyLang(){
   const t = L();
   document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr"; document.documentElement.lang = S.lang;
   $("#libSub").textContent = t.libSub; $("#setLbl").textContent = t.settings; const sl2 = $("#setLbl2"); if (sl2) sl2.textContent = t.settings;
   $("#back").textContent = t.back; $("#prev").textContent = t.prev; $("#next").textContent = t.next;
-  $("#kick").textContent = t.kick; $("#desc").textContent = t.desc; $("#metaLine").textContent = t.metaLine; $("#startBtn").textContent = t.start; $("#listenBtn").textContent = t.listen; $("#chTitle").textContent = t.chaptersH; $("#madeBy").innerHTML = t.madeBy + " <b>DENOTE</b>"; $("#supTitle").textContent = t.supTitle; $("#supSub").textContent = t.supSub; $("#chatTitle").textContent = t.chatTitle;
+  $("#kick").textContent = t.kick; $("#desc").textContent = t.desc; $("#metaLine").textContent = t.metaLine; $("#startBtn").textContent = t.start; $("#listenBtn").textContent = t.listen; $("#chTitle").textContent = t.chaptersH; $("#madeBy").innerHTML = t.madeBy + " <b>DENOTE</b>"; $("#supTitle").textContent = t.supTitle; $("#supSub").textContent = t.supSub; $("#chatTitle").textContent = t.chatTitle; $("#chatBtn").onclick = () => { const c = $("#tlkio"); const open = c.style.display !== "none"; c.style.display = open ? "none" : "block"; $("#chatBtn").textContent = open ? "💬 Open chat" : "✕ Close chat"; };
   const wall = $("#supWall"); wall.innerHTML = ""; if (!SUPPORTERS.length) { const s = document.createElement("span"); s.className = "supEmpty"; s.textContent = t.supEmpty; wall.appendChild(s); } SUPPORTERS.forEach(n => { const c = document.createElement("span"); c.className = "supChip"; c.textContent = "💛 " + n; wall.appendChild(c); });
   $("#repLine").textContent = t.repLine; $("#repPage").textContent = t.repPage;
   syncSetUI();
@@ -458,8 +460,7 @@ function tog(key, after){ S[key] = !S[key]; saveSet(); syncSetUI(); if (after) a
 $("#setBtn").onclick = () => { $("#setPanel").classList.add("open"); };
 $("#setClose").onclick = () => { $("#setPanel").classList.remove("open"); };
 $("#setPanel").addEventListener("click", e => { if (e.target.id === "setPanel") $("#setPanel").classList.remove("open"); });
-function flipLang(){ S.lang = S.lang === "en" ? "ar" : "en"; try { localStorage.setItem("hm_lang", S.lang); } catch(e) {} const SUPPORTERS = [];
-applyLang(); }
+function flipLang(){ S.lang = S.lang === "en" ? "ar" : "en"; try { localStorage.setItem("hm_lang", S.lang); } catch(e) {} applyLang(); }
 $("#dashBtn").onclick = () => { const p = $("#dash"); const opening = p.style.display !== "block"; p.style.display = opening ? "block" : "none"; if (opening) { if (S.active && !S.paused) { S.dashPause = true; togglePlay(); } } else if (S.dashPause) { S.dashPause = false; togglePlay(); } };
 $("#dashClose").onclick = () => { $("#dash").style.display = "none"; if (S.dashPause) { S.dashPause = false; togglePlay(); } };
 function showEndModal(){ const t = L(); const last = curCh >= 64;
