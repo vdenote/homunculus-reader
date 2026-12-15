@@ -77,3 +77,15 @@ credited below (attribution is included here as required).
 | `crowtree.mp3` | 9 s | built in-house: crows bed (#414320) front + pigeons (#154865) low behind — tree full of crows at dusk | CC0 |
 | `nightfall.mp3` | 8 s | built in-house: soft excerpt of the night bed with fades | CC0 |
 | `table_eat.mp3` | 22 s | built in-house: sparse soft glass/metal clinks + fabric over silence — people eating quietly at a table | CC0 |
+- faucet.mp3 — Freesound #396017 (CC0), sink washing/splashing, trimmed 5s, loudnorm -18
+- wring.mp3 — Freesound #518474 (CC0), wringing wet cloth onto paving, trimmed 2.5s
+- spit.mp3 — Freesound #267897 (CC0), spitting, trimmed 1s
+- gargle.mp3 — Freesound #100880 (CC0), gargling water, trimmed 1.8s
+- crank.mp3 — Freesound #871321 (CC0), long engine crank, trimmed 2.8s
+- passby.mp3 — Freesound #441881 (CC0), car passing by, trimmed 4s
+- flap.mp3 — Freesound #655322 (CC0), bird wings flapping, trimmed 1.8s
+- fluor.mp3 — Freesound #638895 (CC0), fluorescent hum extended, 12s loop, loudnorm -30
+- tapwheel.mp3 — Freesound #830855 (CC0), finger tapping hard plastic, trimmed 1.4s
+- stereo.mp3 — Freesound #514446 (CC0), Rock Loop #1, lowpass 1500Hz (in-car), loudnorm -23
+- drone.mp3 — in-house: 55Hz+82.5Hz sine swell, 4s, loudnorm -32
+- Gemini plan: ~/workspace/manga/homunculus/audio-drama/sfx-plans/ch1-gemini-plan.md (2026-12-15)
