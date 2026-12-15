@@ -89,3 +89,40 @@ credited below (attribution is included here as required).
 - stereo.mp3 — Freesound #514446 (CC0), Rock Loop #1, lowpass 1500Hz (in-car), loudnorm -23
 - drone.mp3 — in-house: 55Hz+82.5Hz sine swell, 4s, loudnorm -32
 - Gemini plan: ~/workspace/manga/homunculus/audio-drama/sfx-plans/ch1-gemini-plan.md (2026-12-15)
+
+## Chapter 2 Gemini pass (2026-12-15) — plan: ~/workspace/manga/homunculus/audio-drama/sfx-plans/ch2-gemini-plan.md
+
+### Sourced (Freesound, all CC0, HQ previews, RMS-window trimmed)
+- coins.mp3 — "coindrop-sample.wav" by egill.ian1 #567478 — https://freesound.org/people/egill.ian1/sounds/567478/
+- coinclink.mp3 — "coins.wav" by monotraum #162192 — https://freesound.org/people/monotraum/sounds/162192/
+- leather.mp3 / leather2.mp3 — "Leather Stretched" by altfuture #174638 (two windows) — https://freesound.org/people/altfuture/sounds/174638/
+- tape.mp3 / tape2.mp3 — "Duct Tape 1" by _natiKatz #223375 — https://freesound.org/people/_natiKatz/sounds/223375/
+- snap.mp3 — "Finger Snap 01" by chaosportal #137105 — https://freesound.org/people/chaosportal/sounds/137105/
+- twig.mp3 — "twig snap.wav" by mrjingles #17184 — https://freesound.org/people/mrjingles/sounds/17184/
+- wincrank.mp3 — "crank.wav" by genel #138260 — https://freesound.org/people/genel/sounds/138260/
+- woodcreak.mp3 — "scary-creaking-knocking-wood.wav" by MinigunFiend #175205 — https://freesound.org/people/MinigunFiend/sounds/175205/
+- cancrush.mp3 — "Crushing aluminum can 2.wav" by nahmandub #131323 + cascade from "Crushed Can.wav" by husky70 #157300
+- canclatter.mp3 — "Crushed Can.wav" by husky70 #157300 — https://freesound.org/people/husky70/sounds/157300/
+- winsqueak.mp3 — "Glass Squeaking.aif" by ftpalad #119916 — https://freesound.org/people/ftpalad/sounds/119916/
+- winslide.mp3 / autodoor.mp3 — "Sliding_Window.aif" by crcavol #154675 (autodoor adds a soft 120Hz hum) — https://freesound.org/people/crcavol/sounds/154675/
+- mag.mp3 — "News Paper, open, fold, crinkle.mp3" by JohnsonBrandEditing #173935 — https://freesound.org/people/JohnsonBrandEditing/sounds/173935/
+- pageturn.mp3 — "Unfolding a newspaper.aif" by carroll27 #151913 — https://freesound.org/people/carroll27/sounds/151913/
+- truck.mp3 — "Diesel Truck Idling Front.wav" by ibirdfilm #128160, low-passed 420Hz for distance — https://freesound.org/people/ibirdfilm/sounds/128160/
+- drip1.mp3 / drops3.mp3 / drops4.mp3 — "Drip_003" by jamesabels #166950, single drip re-sequenced at Gemini's spacings — https://freesound.org/people/jamesabels/sounds/166950/
+- tarp.mp3 — "waving flag" by AlaskaRobotics #221090, self-crossfaded loop — https://freesound.org/people/AlaskaRobotics/sounds/221090/
+- wind.mp3 — "Halloween - Graveyard At Night Howling Wind.mp3" by mistersherlock #159509, 30s self-crossfaded loop — https://freesound.org/people/mistersherlock/sounds/159509/
+- windcab.mp3 — "windfree.wav" by moxobna #15421 (howling wind heard indoors), 10s loop — https://freesound.org/people/moxobna/sounds/15421/
+- gust.mp3 — "Wind Gust" by crashoverride6 #146932 — https://freesound.org/people/crashoverride6/sounds/146932/
+- leaves.mp3 — "Bushes Rustling.WAV" by G.Lamont #117884, high-passed — https://freesound.org/people/G.Lamont/sounds/117884/
+- chirp.mp3 — "pardal V A.wav" (sparrows) by Baldirideltasona #341899 — https://freesound.org/people/Baldirideltasona/sounds/341899/
+- elevhum.mp3 — "lift running.wav" by soundmary #117621, steady segment looped — https://freesound.org/people/soundmary/sounds/117621/
+- elevdoor.mp3 — "Office_elevator_door open_ding.aif" by vrodge #119554, door-slide segment — https://freesound.org/people/vrodge/sounds/119554/
+
+### Synthesized in-house (ffmpeg/numpy, per Gemini's exact Hz/duration specs)
+- Sub-bass family: sub52, sub54, sub55, sub58, sub60, sub62 (swells); thump64, thump70; pulse56, pulse64, pulse68, pulse70, thrum65; sting90; sting60 (60Hz+310Hz); shimmer60 (60Hz+fifth)
+- Pings/rings: ping11 (1.1kHz+68Hz), ping12, ping14 (1.4kHz+72Hz), ping16 (1.6kHz+64Hz), ping22 (2.2kHz+64Hz), tone21 (2.1kHz), ring24, ring28, ring29, ring31, ring32 (thin sine rings), bowl680, shimmer320, swell480 (480Hz+58Hz), sting19 (1.9kHz+60Hz)
+- Chords: chord55 (55+fifth), chord58 (58+87), chord58o (58+174 overtone), chord48, disson (55+58.27Hz beat)
+- chime880 (880Hz bell), hbpulse + panic37/panic38/panic40 (synth heartbeat loops at 82/96/112 BPM + faint 2.8/3.1/2.6kHz rings), hvac (65+130Hz hum + filtered brown noise, loop), wheeze (band-passed noise pulses), click, twitch, slap, gulp
+
+### Derived in-house from existing CC0 library files
+- step1 / stepsfar (from footsteps), knock2 (from knock), paperslap (paper+thud), rip (from crumple), smash (thud+crumple), fall (thud+fabric), bark (fabric+woodcreak), toothtap (from tapwheel), breath (from panting), winch (from ambience/metal), dining (murmur+table_eat+song mix), foyer (interior+murmur mix), tent (fabric low-passed loop), feltpiano (excerpt of song.mp3)
