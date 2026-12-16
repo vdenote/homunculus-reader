@@ -126,3 +126,26 @@ credited below (attribution is included here as required).
 
 ### Derived in-house from existing CC0 library files
 - step1 / stepsfar (from footsteps), knock2 (from knock), paperslap (paper+thud), rip (from crumple), smash (thud+crumple), fall (thud+fabric), bark (fabric+woodcreak), toothtap (from tapwheel), breath (from panting), winch (from ambience/metal), dining (murmur+table_eat+song mix), foyer (interior+murmur mix), tent (fabric low-passed loop), feltpiano (excerpt of song.mp3)
+
+## Chapter 3 — Gemini SFX pass (2026-12-16)
+Design: Gemini Pro per-page plan (sfx-plans/ch3-gemini-plan.md), implemented literally over the old wiring. Rollback: audio-drama/backups/ch3-sfx-map-pre-gemini-20261215.json + ch3-data-pre-gemini-20261215.json; replaced map kept as audio-drama/ch3/sfx-map-old-replaced-20261215.json.
+
+### Freesound CC0 (license verified on each sound page; HQ previews, sections chosen by RMS window scan)
+- forkattack — #629528 by lmcgraw1 "Fork Knife on plate Scuffs and scrapes close to mic", scrape cluster at 70.9s, 0.85s
+- chew — #244370 by philip1789 "Chew Food", 0.9–2.25s
+- sniff2 — #652257 by frenkfurth "Nose pulling air 001", two bursts (3.2s + 5.2s) joined
+- keyjingle — #676839 by BanditXF "Keys Jingle", 8.5–9.85s
+- sleepbreath (bgfx bed) — #874181 by looplihood "Sleeping Breath Pattern", 0.2–13.8s, self-crossfaded loop
+- motoidle (bgfx bed) — #632631 by reg7783 "Victory Motorcyle Idle", steady idle from 20s, self-crossfaded loop
+- motoapproach — #404983 by kyles "motorcycle real throaty various", pull-up at 10.4–13.0s
+- motolaunch — #657763 by Tom_Kaszuba "Motorcycle idle and take off at Red Light", rev+launch at 45.0–48.4s
+- motostop — #632631 engine cut at ~112.5s + coinclink cooling ticks layered
+- Downloaded but unused: #690514, #632219, #724080, #450034 (moto alternates), #439586, #328529 (fork alternates), #515149, #656052, #465462, #744380, #831706
+
+### Synthesized in-house (numpy/ffmpeg, to Gemini's Hz/duration specs)
+- Beds: orb (120Hz hum + 2.3kHz thread + brown-noise room tone, 28s loop), anomaly48 (48Hz + slow pulse, 10s loop), drilldrone (280+1400+780Hz, 8s loop), crt (from fluor.mp3 excerpt, crossfaded loop), drillbone (drillscene.mp3 low-passed 1.5kHz, crossfaded loop)
+- Tones: sub42, sub56, res70 (70Hz tremolo), res110 (110+330Hz), chord55g (55+660Hz), shimmer5 (520→880Hz five blooms), shimmer760, sheen620, sting24 (2.4kHz+72Hz), sting54 (1.9kHz+54Hz), sting13 (1.3kHz), sting78 (780Hz+50Hz), ring26 (2.6kHz+52Hz), tick18 (1.8kHz), pulse74/pulse78 (heartbeat thumps at 74/78 BPM), trigswell (trigger click + 52Hz swell), keychime (1.9+2.6kHz), hoopflick (3.2+7.5kHz double ping)
+- Noise/body: bonebuzz (70–340Hz stack, 8Hz tremolo), boneclose (crackle grains + 120Hz thud), cranial (decompression wash + vascular pulses), neural (stereo bio-electric crackles), steam, squirt, prick, incise, scalpglint, capsule, poke2 (two 180Hz thumps), oralclicks, tsk (two tongue clicks), thumbpop, helmetpop, helmetcatch, lidclose, lidopen, rem (3 wet ticks), inhale, draft, sunrise
+
+### Derived in-house from existing CC0 library files
+- citywash (street low-passed 300Hz), stepsecho (footsteps + aecho), keychink (loudest coinclink tick), keylatch (click+coinclink), keyslide (lock + band-passed noise sweep), snatch (slap+coinclink), plateset (thud+glass), forkdown (metal+thud), silverware/iceclink/sip/watergulp (glass/metal/pour/gulp assemblies), cardslide/carddrop (paperslap low-passed), toolsort (metal+glass tick cluster), glovesq (winsqueak excerpts), traydrop (metal bounces), drillgrab (metal+thud+tapwheel), gauze/gauzepress (fabric-based), elevride (elevhum+woodcreak), hingefluor (woodcreak+fluor), bedflop (low-passed noise burst + 80Hz thump + fabric tail), nursery (warm wash + breath swells + 68 BPM fontanelle thumps), strap (leather2+click+fabric), slipskid (winsqueak+tarp), bodycrash (fall+tarp), whipturn (reversed fabric + winsqueak + 46Hz thump), drillspin/drilldown (time-ramped resamples of drillscene/drillscene_far), drillflash/drillgrind (drillscene excerpts)
