@@ -175,7 +175,7 @@ function toast(t){ const el=$("#toast"); el.textContent=t; el.style.opacity=1; s
 function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 function stopPlay(){ playing = false; clearTimers(); audio.pause(); $("#playBtn").textContent = L().play; }
 
-const AV = "20261216b"; function U(u){ return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + AV; }
+const AV = "20261216c"; function U(u){ return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + AV; }
 function showPage(){
   stopPlay();
   const p = DATA.pages[pageIdx];
@@ -393,6 +393,7 @@ function step(){
     S.shot++; S.sidx = 0; step(); return;
   }
   const ln = sh.lines[S.sidx];
+  if (S.sidx === 0 && sh.panel && sh.panel.sfx) playPanelSfx(sh.panel.sfx);
   S.flat = 0;
   for (let i = 0; i < S.shot; i++) S.flat += shots[i].lines.length;
   S.flat += S.sidx; saveLine();
