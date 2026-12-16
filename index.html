@@ -75,7 +75,7 @@
   #pageImg.sway { animation: sway 7s ease-in-out infinite alternate; }
   @keyframes sway { from { transform: rotate(-0.45deg) translateY(-5px) scale(1.015); } to { transform: rotate(0.45deg) translateY(5px) scale(1.015); } }
   #pageWrap { position: relative; flex: 0 0 auto; margin: auto; transition: transform 1s cubic-bezier(.22,.61,.21,1); will-change: transform; }
-  @media (min-width: 700px) { #pageImg { width: auto; height: calc(100dvh - 88px); max-width: 94vw; } #bar { justify-content: center; } #bar #prev, #bar #next { flex: 0 1 210px; } #bar .main { flex: 0 1 400px; } }
+  @media (min-width: 700px) { #pageImg { width: auto; height: calc(100dvh - 126px); max-width: 94vw; } #bar { justify-content: center; } #bar #prev, #bar #next { flex: 0 1 210px; } #bar .main { flex: 0 1 400px; } }
   #pageWrap.zoom { animation: zin 1.6s ease both; } #pageWrap.pan { animation: pan 2.2s ease both; } #pageWrap.shake { animation: shk .5s ease both; }
   @keyframes zin { from { transform: scale(1);} to { transform: scale(1.06);} }
   @keyframes pan { from { transform: translateX(0);} to { transform: translateX(-2.5%);} }
@@ -93,6 +93,9 @@
   #bar .main { flex: 1.5; background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 700; font-size: 17px; }
   #bar #dashBtn { flex: 0 0 54px; font-size: 19px; }
   #bar #homeBtn { flex: 0 0 54px; font-size: 19px; }
+  #scrubRow { display: flex; align-items: center; gap: 10px; padding: 6px 14px 2px; background: #101013; }
+  #scrub { flex: 1; accent-color: #b3001b; height: 28px; margin: 0; }
+  #scrubLbl { color: #aaa; font-size: 12px; min-width: 54px; text-align: center; }
   #reader { position: relative; }
   #pgChip { position: absolute; top: 8px; inset-inline-start: 10px; background: rgba(12,12,14,.72); color: #ccc; font-size: 12px; padding: 4px 10px; border-radius: 99px; pointer-events: none; z-index: 6; }
   #mark { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid #fff; background: #ffcd5a; pointer-events: none; z-index: 5; opacity: 0; transition: opacity .25s, left .35s, top .35s; }
@@ -143,6 +146,7 @@
   <div id="stage"><div id="pageWrap"><img id="pageImg" alt="صفحة مانغا"><div id="mark"></div></div></div>
   <span id="pgChip"></span>
   <div id="dash"><div class="dhead"><span class="lbl" id="setLbl">Settings</span><button id="dashClose">✕</button></div><div class="dgrid"><button id="repLine">↺ Line</button><button id="repPage">↺ Page</button><button id="back">Library</button></div><div id="dashRows"></div></div>
+  <div id="scrubRow"><input type="range" id="scrub" min="0" max="0" value="0" step="1" dir="rtl" aria-label="Page"><span id="scrubLbl"></span></div>
   <div id="bar">
     <button id="homeBtn" title="Chapters">⌂</button>
     <button id="prev">Previous</button>
@@ -178,6 +182,7 @@ function showPage(){
   $("#pageImg").src = p.img || p.url || ("pages/page-" + String(p.page).padStart(3,"0") + ".webp");
   const nx = DATA.pages[pageIdx + 1]; if (nx) { const im = new Image(); im.src = nx.img || nx.url || ("pages/page-" + String(nx.page).padStart(3,"0") + ".webp"); }
   $("#pgChip").textContent = L().page + " " + p.page + " / " + DATA.pageCount;
+  const scEl = $("#scrub"); if (scEl) { scEl.max = DATA.pages.length - 1; if (document.activeElement !== scEl) scEl.value = pageIdx; $("#scrubLbl").textContent = p.page + " / " + DATA.pageCount; }
   saveProg();
   camReset();
   const [ambFile, ambVol] = ambFor(p);
@@ -490,6 +495,8 @@ $("#emNo").onclick = () => { hideEndModal(); stopPlay(); amb.pause(); $("#reader
 function navStart(){ const p = DATA.pages[pageIdx]; if (!plainMode && p && ((p.lines || []).length || (p.panels || []).length)) startPlay(0); else if (S.active) stopPlay(); }
 $("#prev").onclick = () => { if (pageIdx > 0) { pageIdx--; showPage(); navStart(); } };
 $("#next").onclick = () => { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); navStart(); } else showEndModal(); };
+$("#scrub").addEventListener("input", e => { const v = +e.target.value; const pg = DATA.pages[v]; if (pg) $("#scrubLbl").textContent = pg.page + " / " + DATA.pageCount; });
+$("#scrub").addEventListener("change", e => { const v = +e.target.value; if (v !== pageIdx) { pageIdx = v; showPage(); navStart(); } });
 $("#homeBtn").onclick = () => { saveLine(); $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
 $("#back").onclick = () => { saveLine(); $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
 (() => {
