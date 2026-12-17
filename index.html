@@ -75,7 +75,7 @@
   #pageImg.sway { animation: sway 7s ease-in-out infinite alternate; }
   @keyframes sway { from { transform: rotate(-0.45deg) translateY(-5px) scale(1.015); } to { transform: rotate(0.45deg) translateY(5px) scale(1.015); } }
   #pageWrap { position: relative; flex: 0 0 auto; margin: auto; transition: transform 1s cubic-bezier(.22,.61,.21,1); will-change: transform; }
-  @media (min-width: 700px) { #pageImg { width: auto; height: calc(100dvh - 126px); max-width: 94vw; } #bar { justify-content: center; } #bar #prev, #bar #next { flex: 0 1 210px; } #bar .main { flex: 0 1 400px; } }
+  @media (min-width: 700px) { #pageImg { width: auto; height: calc(100dvh - 104px); max-width: 94vw; } #bar { justify-content: center; } #bar #prev, #bar #next { flex: 0 1 120px; } #bar .main { flex: 0 1 400px; } }
   #pageWrap.zoom { animation: zin 1.6s ease both; } #pageWrap.pan { animation: pan 2.2s ease both; } #pageWrap.shake { animation: shk .5s ease both; }
   @keyframes zin { from { transform: scale(1);} to { transform: scale(1.06);} }
   @keyframes pan { from { transform: translateX(0);} to { transform: translateX(-2.5%);} }
@@ -87,16 +87,23 @@
   #dashClose { background: none; border: none; color: #aaa; font-size: 17px; padding: 4px 8px; }
   #dash .dgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   #dash .dgrid button { background: #1b1b20; border: 1px solid #2c2c33; color: #eee; border-radius: 12px; padding: 15px 4px; font-size: 15px; }
-  #bar { min-height: 64px; display: flex; align-items: stretch; gap: 8px; padding: 8px; background: #101013; border-top: 1px solid #232329; }
-  #bar button { border: 1px solid #2c2c33; background: #17171b; color: #eee; border-radius: 12px; padding: 14px 10px; font-size: 16px; white-space: nowrap; }
-  #bar #prev, #bar #next { flex: 1; }
-  #bar .main { flex: 1.5; background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 700; font-size: 17px; }
-  #bar #dashBtn { flex: 0 0 54px; font-size: 19px; }
-  #bar #homeBtn { flex: 0 0 54px; font-size: 19px; }
+  #bar { min-height: 56px; display: flex; align-items: stretch; gap: 8px; padding: 8px; background: #101013; border-top: 1px solid #232329; }
+  #bar button { border: 1px solid #2c2c33; background: #17171b; color: #eee; border-radius: 12px; padding: 10px 8px; font-size: 15px; white-space: nowrap; }
+  #bar #prev, #bar #next { flex: 0 0 72px; font-size: 14px; color: #c9c9d2; }
+  #bar .main { flex: 1; background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 700; font-size: 17px; }
+  #bar #dashBtn { flex: 0 0 48px; font-size: 19px; }
+  #bar #homeBtn { flex: 0 0 48px; font-size: 19px; }
   #scrubRow { display: flex; align-items: center; gap: 10px; padding: 6px 14px 2px; background: #101013; }
   #scrub { flex: 1; accent-color: #b3001b; height: 28px; margin: 0; }
   #scrubLbl { color: #aaa; font-size: 12px; min-width: 54px; text-align: center; }
   #reader { position: relative; }
+  #turnWrap { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
+  #turnImg { display: block; width: min(100vw, 520px); height: auto; user-select: none; -webkit-user-drag: none; box-shadow: 0 0 44px rgba(0,0,0,.65); will-change: transform; }
+  @media (min-width: 700px) { #turnImg { width: auto; height: calc(100dvh - 104px); max-width: 94vw; } }
+  #turnShade { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  #holdChip { position: absolute; top: 8px; inset-inline-end: 10px; background: rgba(179,0,27,.85); color: #fff; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 99px; pointer-events: none; z-index: 6; display: none; }
+  .setRow .srange { flex: 1; accent-color: #b3001b; height: 26px; margin: 0 4px; }
+  .setRow .pill.val { min-width: 52px; }
   #pgChip { position: absolute; top: 8px; inset-inline-start: 10px; background: rgba(12,12,14,.72); color: #ccc; font-size: 12px; padding: 4px 10px; border-radius: 99px; pointer-events: none; z-index: 6; }
   #mark { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid #fff; background: #ffcd5a; pointer-events: none; z-index: 5; opacity: 0; transition: opacity .25s, left .35s, top .35s; }
   #endModal { position: fixed; inset: 0; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; z-index: 60; padding: 20px; }
@@ -143,8 +150,9 @@
 </div>
 
 <div id="reader">
-  <div id="stage"><div id="pageWrap"><img id="pageImg" alt="صفحة مانغا"><div id="mark"></div></div></div>
+  <div id="stage"><div id="turnWrap"><img id="turnImg" alt=""><div id="turnShade"></div></div><div id="pageWrap"><img id="pageImg" alt="صفحة مانغا"><div id="mark"></div></div></div>
   <span id="pgChip"></span>
+  <span id="holdChip">×2</span>
   <div id="dash"><div class="dhead"><span class="lbl" id="setLbl">Settings</span><button id="dashClose">✕</button></div><div class="dgrid"><button id="repLine">↺ Line</button><button id="repPage">↺ Page</button><button id="back">Library</button></div><div id="dashRows"></div></div>
   <div id="scrubRow"><input type="range" id="scrub" min="0" max="0" value="0" step="1" dir="rtl" aria-label="Page"><span id="scrubLbl"></span></div>
   <div id="bar">
@@ -175,9 +183,9 @@ function toast(t){ const el=$("#toast"); el.textContent=t; el.style.opacity=1; s
 function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 function stopPlay(){ playing = false; clearTimers(); audio.pause(); $("#playBtn").textContent = L().play; }
 
-const AV = "20261216c"; function U(u){ return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + AV; }
-function showPage(){
-  stopPlay();
+const AV = "20261217a"; function U(u){ return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + AV; }
+function showPage(soft){
+  if (!soft) stopPlay();
   const p = DATA.pages[pageIdx];
   $("#pageImg").src = p.img || p.url || ("pages/page-" + String(p.page).padStart(3,"0") + ".webp");
   const nx = DATA.pages[pageIdx + 1]; if (nx) { const im = new Image(); im.src = nx.img || nx.url || ("pages/page-" + String(nx.page).padStart(3,"0") + ".webp"); }
@@ -201,7 +209,7 @@ function openReader(c){
   $("#dash").style.display = "none";
   $("#library").style.display="none"; $("#reader").style.display="flex"; pageIdx=0;
   if (S.resume && PROG[curCh]) { const ix = DATA.pages.findIndex(p => p.page === progPage(curCh)); if (ix > 0) pageIdx = ix; }
-  showPage();
+  showPage(); applyBright(); applyWake();
   if (S.resume && PROG[curCh] && !plainMode && S.audio) { const ent = PROG[curCh]; const f = (ent && typeof ent === "object") ? (ent.f || 0) : 0; if (f > 0) { playBgfx(); startPlay(f, true); } }
 }
 
@@ -209,13 +217,21 @@ let S = { active:false, paused:false, idx:0, phase:"idle", auto:true, zoom:true,
 const SETKEYS = ["auto","zoom","audio","amb","swipe","tap","endHold","resume"];
 try { const p = JSON.parse(localStorage.getItem("hm_set") || "{}"); SETKEYS.forEach(k => { if (typeof p[k] === "boolean") S[k] = p[k]; }); } catch(e) {}
 function saveSet(){ try { const o = {}; SETKEYS.forEach(k => o[k] = S[k]); localStorage.setItem("hm_set", JSON.stringify(o)); } catch(e) {} }
+let SET2 = { speed: 1, hold: 2, holdOn: true, turn: "slide", tapz: "edges", bright: 100, wake: true };
+try { const p2 = JSON.parse(localStorage.getItem("hm_set2") || "{}"); ["speed","hold","bright"].forEach(k => { if (typeof p2[k] === "number") SET2[k] = p2[k]; }); ["holdOn","wake"].forEach(k => { if (typeof p2[k] === "boolean") SET2[k] = p2[k]; }); if (["curl","slide","none"].indexOf(p2.turn) >= 0) SET2.turn = p2.turn; if (["edges","wide","off"].indexOf(p2.tapz) >= 0) SET2.tapz = p2.tapz; } catch(e) {}
+function saveSet2(){ try { localStorage.setItem("hm_set2", JSON.stringify(SET2)); } catch(e) {} }
+function effRate(){ return (SET2.speed || 1) * (S.holdRate || 1); }
+function applyBright(){ const f = "brightness(" + (SET2.bright || 100) + "%)"; const pi = $("#pageImg"); if (pi) pi.style.filter = f; const ti = $("#turnImg"); if (ti) ti.style.filter = f; }
+let wakeLock = null;
+function applyWake(){ try { const rd = $("#reader"); const inReader = rd && rd.style.display === "flex"; if (SET2.wake && inReader && document.visibilityState === "visible" && navigator.wakeLock) { if (!wakeLock) navigator.wakeLock.request("screen").then(wl => { wakeLock = wl; wl.addEventListener("release", () => { wakeLock = null; }); }).catch(() => {}); } else if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch(e) {} }
+document.addEventListener("visibilitychange", applyWake);
 let PROG = {}; try { PROG = JSON.parse(localStorage.getItem("hm_prog") || "{}"); } catch(e) {}
 function progPage(c){ const v = PROG[c]; if (!v) return 0; return typeof v === "number" ? v : (v.p || 0); }
 function saveProg(){ if (!S.resume) return; const prev = PROG[curCh]; PROG[curCh] = { p: DATA.pages[pageIdx].page, f: (prev && typeof prev === "object" && prev.p === DATA.pages[pageIdx].page) ? (prev.f || 0) : 0 }; try { localStorage.setItem("hm_prog", JSON.stringify(PROG)); } catch(e) {} }
 function saveLine(){ if (!S.resume || !PROG[curCh] || typeof PROG[curCh] !== "object") return; PROG[curCh].f = S.flat || 0; try { localStorage.setItem("hm_prog", JSON.stringify(PROG)); } catch(e) {} }
 const T = {
-  en: { gateSub:"Interactive reader — enter the access code", enter:"Enter", wrong:"Wrong code", libSub:"The interactive reader — hear the whole dialogue in one go", settings:"Settings", audioL:"Audio", ambL:"Ambience", auto:"Auto", zoom:"Zoom", swipeL:"Swipe to turn pages", tapL:"Tap page sides", endHoldL:"Stay on full page at page end", resumeL:"Resume where I left off", on:"On", off:"Off", back:"Library", prev:"Previous", next:"Next", play:"▶ Listen", pause:"⏸ Pause", resume:"▶ Resume", repLine:"↺ Line", repPage:"↺ Page", page:"Page", silent:"Silent page", end:"End of chapter", yes:"Yes", no:"No", lastOne:"This was the last chapter 🏁", endQ:"Chapter %n% finished — go to chapter %m%?", ch:"Chapter", ready:"Ready", soon:"Soon", read:"Read", noAudio:"Audio coming soon — happy reading", kick:"The manga, played like a film — not a normal reader", desc:"Nakoshi, a man who lost everything and lives in his car, accepts a strange offer from a medical student: a hole drilled in his skull, for money... and after that, he starts seeing what no one else can see.", metaLine:"64 chapters • Arabic translation • Every line voiced, with ambience & sound effects", start:"Start reading — Chapter 1", listen:"▶ Chapter 1 — voiced like a film", chaptersH:"Chapters", madeBy:"Crafted by", supTitle:"💛 Supporters", supSub:"The people who believed in this idea and pushed it forward.", supEmpty:"Be the first — share the site and your name lands here.", likeQ:"Think this idea will work?", msgTitle:"✉️ Send a message", msgPh:"Write your message…", msgSend:"Send", igMsg:"You are inside Instagram — the sound will not play properly here.", igBtn:"Open in your browser", igCopied:"Link copied — paste it in Chrome or Safari", langName:"EN" },
-  ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", audioL:"الصوت", ambL:"الأجواء", auto:"Auto", zoom:"زوم", swipeL:"قلّب بالسحب", tapL:"قلّب بلمس جوانب الصفحة", endHoldL:"بقى في الصفحة كاملة في آخرها", resumeL:"كمّل منين وقفت", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", yes:"نعم", no:"لا", lastOne:"هذا كان آخر فصل 🏁", endQ:"سالا الفصل %n% — تدوز للفصل %m%؟", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"المانجا كتتلعب بحال فيلم — ماشي قارئ عادي", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • كل سطر بالصوت، مع أجواء ومؤثرات بحال الفيلم", start:"ابدأ القراءة — الفصل 1", listen:"▶ الفصل 1 — بالصوت بحال فيلم", chaptersH:"الفصول", madeBy:"صُنع بواسطة", supTitle:"💛 الداعمون", supSub:"الناس اللي آمنوا بهاد الفكرة ودفعوها للقدام.", supEmpty:"كن أول واحد — شارك السيت واسمك يتحط هنا.", likeQ:"واش تايق بلي هاد الفكرة غادي تخدم؟", msgTitle:"✉️ صيفط رسالة", msgPh:"كتب رسالتك…", msgSend:"صيفط", igMsg:"راك داخل Instagram — الصوت ما غاديش يخدم مزيان هنا.", igBtn:"حلّ في المتصفح ديالك", igCopied:"تنسخ الرابط — لصقو في Chrome ولا Safari", langName:"عربي" }
+  en: { gateSub:"Interactive reader — enter the access code", enter:"Enter", wrong:"Wrong code", libSub:"The interactive reader — hear the whole dialogue in one go", settings:"Settings", audioL:"Audio", ambL:"Ambience", auto:"Auto", zoom:"Zoom", swipeL:"Swipe to turn pages", tapL:"Tap page sides", endHoldL:"Stay on full page at page end", resumeL:"Resume where I left off", speedL:"Dialogue speed", holdL:"Hold to fast-forward", turnL:"Page turn effect", tapzL:"Tap zones", brightL:"Page brightness", wakeL:"Keep screen on", curl:"Curl", slide:"Slide", none:"None", edges:"Edges", wide:"Wide", on:"On", off:"Off", back:"Library", prev:"Previous", next:"Next", play:"▶ Listen", pause:"⏸ Pause", resume:"▶ Resume", repLine:"↺ Line", repPage:"↺ Page", page:"Page", silent:"Silent page", end:"End of chapter", yes:"Yes", no:"No", lastOne:"This was the last chapter 🏁", endQ:"Chapter %n% finished — go to chapter %m%?", ch:"Chapter", ready:"Ready", soon:"Soon", read:"Read", noAudio:"Audio coming soon — happy reading", kick:"The manga, played like a film — not a normal reader", desc:"Nakoshi, a man who lost everything and lives in his car, accepts a strange offer from a medical student: a hole drilled in his skull, for money... and after that, he starts seeing what no one else can see.", metaLine:"64 chapters • Arabic translation • Every line voiced, with ambience & sound effects", start:"Start reading — Chapter 1", listen:"▶ Chapter 1 — voiced like a film", chaptersH:"Chapters", madeBy:"Crafted by", supTitle:"💛 Supporters", supSub:"The people who believed in this idea and pushed it forward.", supEmpty:"Be the first — share the site and your name lands here.", likeQ:"Think this idea will work?", msgTitle:"✉️ Send a message", msgPh:"Write your message…", msgSend:"Send", igMsg:"You are inside Instagram — the sound will not play properly here.", igBtn:"Open in your browser", igCopied:"Link copied — paste it in Chrome or Safari", langName:"EN" },
+  ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", audioL:"الصوت", ambL:"الأجواء", auto:"Auto", zoom:"زوم", swipeL:"قلّب بالسحب", tapL:"قلّب بلمس جوانب الصفحة", endHoldL:"بقى في الصفحة كاملة في آخرها", resumeL:"كمّل منين وقفت", speedL:"سرعة الحوار", holdL:"الضغط المطوّل للتسريع", turnL:"حركة قلب الصفحة", tapzL:"مناطق اللمس", brightL:"سطوع الصفحة", wakeL:"الشاشة تبقى شاعلة", curl:"التفاف", slide:"انزلاق", none:"بلا حركة", edges:"الأطراف", wide:"واسعة", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", yes:"نعم", no:"لا", lastOne:"هذا كان آخر فصل 🏁", endQ:"سالا الفصل %n% — تدوز للفصل %m%؟", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"المانجا كتتلعب بحال فيلم — ماشي قارئ عادي", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • كل سطر بالصوت، مع أجواء ومؤثرات بحال الفيلم", start:"ابدأ القراءة — الفصل 1", listen:"▶ الفصل 1 — بالصوت بحال فيلم", chaptersH:"الفصول", madeBy:"صُنع بواسطة", supTitle:"💛 الداعمون", supSub:"الناس اللي آمنوا بهاد الفكرة ودفعوها للقدام.", supEmpty:"كن أول واحد — شارك السيت واسمك يتحط هنا.", likeQ:"واش تايق بلي هاد الفكرة غادي تخدم؟", msgTitle:"✉️ صيفط رسالة", msgPh:"كتب رسالتك…", msgSend:"صيفط", igMsg:"راك داخل Instagram — الصوت ما غاديش يخدم مزيان هنا.", igBtn:"حلّ في المتصفح ديالك", igCopied:"تنسخ الرابط — لصقو في Chrome ولا Safari", langName:"عربي" }
 };
 const L = () => T[S.lang];
 const SUPPORTERS = [];
@@ -376,9 +392,8 @@ function step(){
       toast(L().page + " " + DATA.pages[pageIdx].page + " ✓");
       return;
     }
-    stopPlay();
-    if (S.auto && pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); startPlay(0); }
-    else if (pageIdx >= DATA.pages.length - 1) showEndModal();
+    if (S.auto && pageIdx < DATA.pages.length - 1) { const pb = DATA.pages[pageIdx].bgfx; pageIdx++; showPage(true); startPlay(0, false, true, !!pb && DATA.pages[pageIdx].bgfx === pb); }
+    else { stopPlay(); if (pageIdx >= DATA.pages.length - 1) showEndModal(); }
     return;
   }
   const sh = shots[S.shot];
@@ -387,7 +402,7 @@ function step(){
       camToPanel(sh.panel);
       if (sh.panel.sfx) playPanelSfx(sh.panel.sfx);
       S.phase = "dwell";
-      timers.push(setTimeout(() => { S.shot++; S.sidx = 0; step(); }, sh.panel.showcase ? 2300 : dwellFor(sh.panel)));
+      timers.push(setTimeout(() => { S.shot++; S.sidx = 0; step(); }, (sh.panel.showcase ? 2300 : dwellFor(sh.panel)) / effRate()));
       return;
     }
     S.shot++; S.sidx = 0; step(); return;
@@ -402,16 +417,17 @@ function step(){
   setGlow(ln);
   const camMoved = camTarget !== camBefore;
   audio.src = U(ln.audio);
-  const adv = () => { if (!S.active) return; S.back = 0; S.phase = "gap"; const nxt = sh.lines[S.sidx + 1]; const g = nxt ? gapAfter(ln, nxt) : 400; S.sidx++; timers.push(setTimeout(step, g)); };
+  audio.playbackRate = effRate();
+  const adv = () => { if (!S.active) return; S.back = 0; S.phase = "gap"; const nxt = sh.lines[S.sidx + 1]; const g = (nxt ? gapAfter(ln, nxt) : 400) / effRate(); S.sidx++; timers.push(setTimeout(step, g)); };
   audio.onended = adv;
   audio.onerror = () => { S.sidx++; timers.push(setTimeout(step, 250)); };
   const seq = (S.playSeq = (S.playSeq || 0) + 1);
   const playNow = () => { if (!S.active || S.paused || S.playSeq !== seq) return; audio.play().catch((e) => { if (e && e.name === "NotAllowedError") { S.paused = true; $("#playBtn").textContent = L().resume; syncSway(); return; } S.sidx++; timers.push(setTimeout(step, 250)); }); };
-  if (camMoved && S.zoom) timers.push(setTimeout(playNow, 380)); else playNow();
+  if (camMoved && S.zoom) timers.push(setTimeout(playNow, Math.max(120, Math.round(380 / effRate())))); else playNow();
 }
-function startPlay(from, keepBack){
+function startPlay(from, keepBack, cont, keepBgfx){
   S.dashPause = false; clearTimers(); audio.pause();
-  if (from === 0 && !keepBack) playBgfx();
+  if (from === 0 && !keepBack && !keepBgfx) playBgfx();
   if (!keepBack) S.back = 0;
   S.shots = buildShots();
   S.active = true; S.paused = false;
@@ -427,7 +443,7 @@ function startPlay(from, keepBack){
     // Establishing beat: whole page first, then the tour in reading order
     camReset(); syncSway();
     S.phase = "intro";
-    timers.push(setTimeout(step, 1300));
+    timers.push(setTimeout(step, cont ? 450 : 1300));
     return;
   }
   step();
@@ -447,28 +463,50 @@ function togglePlay(){
   } else {
     S.paused = false; $("#playBtn").textContent = L().pause; syncSway();
     if (bgfxEl) bgfxEl.play().catch(()=>{});
-    if (S.phase === "line") { if (S.zoom) { const sh = S.shots[S.shot]; const ln = sh && sh.lines[S.sidx]; if (ln) setGlow(ln); } audio.play().catch(()=>{}); }
+    if (S.phase === "line") { if (S.zoom) { const sh = S.shots[S.shot]; const ln = sh && sh.lines[S.sidx]; if (ln) setGlow(ln); } audio.playbackRate = effRate(); audio.play().catch(()=>{}); }
     else timers.push(setTimeout(step, 350));
   }
 }
 $("#playBtn").onclick = togglePlay;
 $("#repLine").onclick = () => { $("#dash").style.display = "none"; if (!DATA.pages[pageIdx].lines.length) return; const target = Math.max(0, S.flat - (S.back || 0)); S.back = (S.back || 0) + 1; startPlay(target, true); };
 $("#repPage").onclick = () => { $("#dash").style.display = "none"; startPlay(0); };
-const SETROWS = [["audio","audioL"],["amb","ambL"],["auto","auto"],["zoom","zoom"],["swipe","swipeL"],["tap","tapL"],["endHold","endHoldL"],["resume","resumeL"]];
+const SETROWS = [["audio","audioL"],["amb","ambL"],["auto","auto"],["zoom","zoom"],["swipe","swipeL"],["endHold","endHoldL"],["resume","resumeL"]];
 function buildSetRows(box){
   if (!box) return; box.innerHTML = "";
+  box.dataset.full = "1";
   SETROWS.forEach(([key, lk]) => {
     const b = document.createElement("button"); b.className = "setRow"; b.dataset.key = key;
     b.innerHTML = "<span class='rl'></span><span class='pill'></span>";
     b.onclick = () => tog(key, key === "audio" || key === "amb" ? applyAudioMode : key === "zoom" ? () => { if (!S.zoom) camReset(); } : null);
     box.appendChild(b);
   });
+  const mkChoice = (key, cycle) => { const b = document.createElement("button"); b.className = "setRow"; b.dataset.key2 = key; b.innerHTML = "<span class='rl'></span><span class='pill val'></span>"; b.onclick = () => { cycle(); saveSet2(); syncSet2UI(); }; box.appendChild(b); };
+  const mkSlider = (key, min, max, step, get, set) => { const d = document.createElement("div"); d.className = "setRow"; d.dataset.key2 = key; d.innerHTML = "<span class='rl'></span><input type='range' class='srange'><span class='pill val'></span>"; const inp = d.querySelector("input"); inp.min = min; inp.max = max; inp.step = step; inp.value = get(); inp.addEventListener("input", () => { set(+inp.value); saveSet2(); syncSet2UI(); }); box.appendChild(d); };
+  mkSlider("speed", 0.5, 2, 0.25, () => SET2.speed, v => { SET2.speed = v; });
+  mkChoice("hold", () => { if (!SET2.holdOn) { SET2.holdOn = true; SET2.hold = 2; } else if (SET2.hold === 2) SET2.hold = 3; else if (SET2.hold === 3) SET2.hold = 1.5; else SET2.holdOn = false; });
+  mkChoice("turn", () => { SET2.turn = SET2.turn === "curl" ? "slide" : SET2.turn === "slide" ? "none" : "curl"; });
+  mkChoice("tapz", () => { SET2.tapz = SET2.tapz === "edges" ? "wide" : SET2.tapz === "wide" ? "off" : "edges"; });
+  mkSlider("bright", 60, 120, 5, () => SET2.bright, v => { SET2.bright = v; applyBright(); });
+  mkChoice("wake", () => { SET2.wake = !SET2.wake; applyWake(); });
   const lb = document.createElement("button"); lb.className = "setRow"; lb.dataset.key = "lang";
   lb.innerHTML = "<span class='rl'>Language</span><span class='pill on'></span>";
   lb.onclick = flipLang; box.appendChild(lb);
 }
 buildSetRows($("#setRows")); buildSetRows($("#dashRows"));
-function syncSetUI(){ const t = L();
+function syncSet2UI(){ const t = L();
+  document.querySelectorAll(".setRow[data-key2]").forEach(b => {
+    const k = b.dataset.key2; const rl = b.querySelector(".rl"); const pill = b.querySelector(".pill");
+    const names = { speed: "speedL", hold: "holdL", turn: "turnL", tapz: "tapzL", bright: "brightL", wake: "wakeL" };
+    if (rl && names[k]) rl.textContent = t[names[k]];
+    if (!pill) return;
+    if (k === "speed") pill.textContent = "×" + SET2.speed;
+    else if (k === "hold") pill.textContent = SET2.holdOn ? "×" + SET2.hold : t.off;
+    else if (k === "turn") pill.textContent = t[SET2.turn];
+    else if (k === "tapz") pill.textContent = SET2.tapz === "off" ? t.off : t[SET2.tapz];
+    else if (k === "bright") pill.textContent = SET2.bright + "%";
+    else if (k === "wake") { pill.textContent = SET2.wake ? t.on : t.off; pill.classList.toggle("on", !!SET2.wake); }
+  }); }
+function syncSetUI(){ const t = L(); syncSet2UI();
   document.querySelectorAll(".setRow").forEach(b => {
     const k = b.dataset.key; const rl = b.querySelector(".rl"); const pill = b.querySelector(".pill");
     if (k === "lang") { pill.textContent = t.langName; return; }
@@ -492,45 +530,108 @@ function showEndModal(){ const t = L(); const last = curCh >= 64;
   $("#endModal").style.display = "flex"; }
 function hideEndModal(){ $("#endModal").style.display = "none"; }
 $("#emYes").onclick = () => { hideEndModal(); openReader(curCh + 1); };
-$("#emNo").onclick = () => { hideEndModal(); stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
+$("#emNo").onclick = () => { hideEndModal(); stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; applyWake(); };
 function navStart(){ const p = DATA.pages[pageIdx]; if (!plainMode && p && ((p.lines || []).length || (p.panels || []).length)) startPlay(0); else if (S.active) stopPlay(); }
 $("#prev").onclick = () => { if (pageIdx > 0) { pageIdx--; showPage(); navStart(); } };
 $("#next").onclick = () => { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); navStart(); } else showEndModal(); };
 $("#scrub").addEventListener("input", e => { const v = +e.target.value; const pg = DATA.pages[v]; if (pg) $("#scrubLbl").textContent = pg.page + " / " + DATA.pageCount; });
 $("#scrub").addEventListener("change", e => { const v = +e.target.value; if (v !== pageIdx) { pageIdx = v; showPage(); navStart(); } });
-$("#homeBtn").onclick = () => { saveLine(); $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
-$("#back").onclick = () => { saveLine(); $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; };
+$("#homeBtn").onclick = () => { saveLine(); $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; applyWake(); };
+$("#back").onclick = () => { saveLine(); $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; applyWake(); };
 (() => {
-  const st = $("#stage"), w = $("#pageWrap");
-  let drag = null;
-  window.__dragReset = () => { drag = null; w.style.transition = ""; };
-  st.addEventListener("pointerdown", e => { S.touching = true; drag = { x: e.clientX, y: e.clientY, tx: camState.tx, ty: camState.ty, t: Date.now() }; w.style.transition = "none"; try { st.setPointerCapture(e.pointerId); } catch(_){} });
-  st.addEventListener("pointermove", e => { if (!drag) return; camState.tx = drag.tx + (e.clientX - drag.x); camState.ty = drag.ty + (e.clientY - drag.y); applyCam(); });
+  const st = $("#stage"), w = $("#pageWrap"), tw = $("#turnWrap"), ti = $("#turnImg"), tsh = $("#turnShade");
+  let drag = null, turn = null, holdTimer = null;
+  function holdOff(){ if (S.holdRate && S.holdRate !== 1) { S.holdRate = 1; try { audio.playbackRate = effRate(); } catch(e){} } const hc = $("#holdChip"); if (hc) hc.style.display = "none"; }
+  window.__dragReset = () => { drag = null; turn = null; clearTimeout(holdTimer); holdOff(); w.style.transition = ""; if (tw) tw.style.display = "none"; };
+  function pageURL(i){ const p = DATA.pages[i]; return p ? (p.img || p.url || ("pages/page-" + String(p.page).padStart(3, "0") + ".webp")) : null; }
+  function camAtFull(){ return camState.s <= 1.02 && Math.abs(camState.tx) < 4 && Math.abs(camState.ty) < 4; }
+  st.addEventListener("pointerdown", e => {
+    S.touching = true;
+    drag = { x: e.clientX, y: e.clientY, tx: camState.tx, ty: camState.ty, t: Date.now(), moved: false };
+    w.style.transition = "none";
+    try { st.setPointerCapture(e.pointerId); } catch(_){}
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => {
+      if (drag && !drag.moved && SET2.holdOn && S.active && !S.paused && !plainMode) {
+        S.holdRate = SET2.hold || 2;
+        try { audio.playbackRate = effRate(); } catch(_){}
+        w.style.transition = "";
+        const hc = $("#holdChip"); if (hc) { hc.textContent = "×" + (SET2.hold || 2); hc.style.display = "block"; }
+      }
+    }, 380);
+  });
+  function startTurn(dir){
+    turn = { dir: dir, w: st.clientWidth || window.innerWidth, p: 0 };
+    ti.src = pageURL(pageIdx + dir);
+    tw.style.display = "flex";
+    w.style.zIndex = "2";
+    tw.style.zIndex = SET2.turn === "curl" ? "3" : "1";
+    ti.style.transition = "none";
+  }
+  function turnMove(dx){
+    if (!turn) return;
+    const W = turn.w, d = turn.dir;
+    const p = Math.max(0, Math.min(1, (d > 0 ? -dx : dx) / W));
+    turn.p = p;
+    if (SET2.turn === "curl") {
+      ti.style.transformOrigin = d > 0 ? "left center" : "right center";
+      ti.style.transform = "perspective(1500px) rotateY(" + ((d > 0 ? 1 : -1) * (1 - p) * 66) + "deg)";
+      tsh.style.background = d > 0 ? "linear-gradient(to right, rgba(0,0,0,.75), rgba(0,0,0,0) 55%)" : "linear-gradient(to left, rgba(0,0,0,.75), rgba(0,0,0,0) 55%)";
+      tsh.style.opacity = (1 - p) * 0.6;
+    } else {
+      camState.tx = dx; camState.ty = 0; applyCam();
+    }
+  }
+  function endTurn(commit){
+    const d = turn.dir; turn = null;
+    if (SET2.turn === "curl") {
+      ti.style.transition = "transform .3s ease";
+      ti.style.transform = "perspective(1500px) rotateY(" + (commit ? 0 : (d > 0 ? 1 : -1) * 66) + "deg)";
+      tsh.style.opacity = commit ? 0 : 0.6;
+      setTimeout(() => { tw.style.display = "none"; ti.style.transition = "none"; if (commit) { pageIdx += d; showPage(); navStart(); } }, 300);
+    } else {
+      w.style.transition = "transform .3s cubic-bezier(.22,.61,.21,1)";
+      camState.tx = commit ? -d * (st.clientWidth || window.innerWidth) : 0; camState.ty = 0; applyCam();
+      setTimeout(() => { tw.style.display = "none"; w.style.transition = ""; if (commit) { pageIdx += d; camReset(); showPage(); navStart(); } else { camState.tx = 0; camState.ty = 0; applyCam(); } }, 300);
+    }
+  }
+  st.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) > 12 || Math.abs(dy) > 12) { drag.moved = true; clearTimeout(holdTimer); }
+    if (turn) { turnMove(dx); return; }
+    if (S.swipe && SET2.turn !== "none" && camAtFull() && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      const dir = dx < 0 ? 1 : -1, ni = pageIdx + dir;
+      if (ni >= 0 && ni < DATA.pages.length) { startTurn(dir); turnMove(dx); return; }
+    }
+    camState.tx = drag.tx + (e.clientX - drag.x); camState.ty = drag.ty + (e.clientY - drag.y); applyCam();
+  });
   const end = e => {
-    const was = S.touching; const d = drag; drag = null; w.style.transition = ""; S.touching = false;
-    if (d && e && e.clientX !== undefined) {
-      const dx = e.clientX - d.x, dy = e.clientY - d.y, adx = Math.abs(dx), ady = Math.abs(dy), dt = Date.now() - d.t;
-      const goNext = () => { if (S.phase === "holdEnd") { S.phase = "idle"; stopPlay(); if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); startPlay(0); } else showEndModal(); } else if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); navStart(); } else showEndModal(); };
+    const was = S.touching; const d0 = drag; drag = null; clearTimeout(holdTimer); holdOff(); S.touching = false;
+    if (turn) { endTurn((turn.p || 0) > 0.28); return; }
+    w.style.transition = "";
+    if (d0 && e && e.clientX !== undefined) {
+      const dx = e.clientX - d0.x, dy = e.clientY - d0.y, adx = Math.abs(dx), ady = Math.abs(dy), dt = Date.now() - d0.t;
+      const goNext = () => { if (S.phase === "holdEnd") { S.phase = "idle"; stopPlay(); if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); startPlay(0); } else showEndModal(); } else if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); navStart(); } };
       const goPrev = () => { if (pageIdx > 0) { pageIdx--; showPage(); navStart(); } };
-      if (S.swipe && adx > 60 && ady < 80 && dt < 600 && camState.s <= 1.02) { if (dx < 0) goNext(); else goPrev(); return; }
-      if (S.tap && adx < 8 && ady < 8 && dt < 350) {
+      if (S.swipe && SET2.turn === "none" && adx > 60 && ady < 80 && dt < 600 && camState.s <= 1.02) { if (dx < 0) goNext(); else goPrev(); return; }
+      if (SET2.tapz !== "off" && adx < 8 && ady < 8 && dt < 350) {
         if (S.phase === "holdEnd" && S.holdWhy === "setting") { goNext(); return; }
-        if (!S.active) { const r = st.getBoundingClientRect(); const fx = (e.clientX - r.left) / r.width; if (fx < 0.22) { goPrev(); return; } if (fx > 0.78) { goNext(); return; } }
+        if (!S.active) { const r = st.getBoundingClientRect(); const fx = (e.clientX - r.left) / r.width; const z = SET2.tapz === "wide" ? 0.40 : 0.22; if (fx < z) { goPrev(); return; } if (fx > 1 - z) { goNext(); return; } }
       }
     }
     if (was) onFingerUp();
   };
   st.addEventListener("pointerup", end);
   st.addEventListener("pointercancel", end);
-  window.addEventListener("pointerup", () => { if (S.touching) { S.touching = false; onFingerUp(); } });
+  window.addEventListener("pointerup", () => { if (S.touching) { S.touching = false; holdOff(); onFingerUp(); } });
 })();
 function onFingerUp(){
   if (S.phase !== "holdEnd" || !S.active || S.holdWhy !== "finger") return;
   timers.push(setTimeout(() => {
     if (S.phase !== "holdEnd" || !S.active || S.paused || !S.auto) return;
-    stopPlay();
-    if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); startPlay(0); }
-    else showEndModal();
+    if (pageIdx < DATA.pages.length - 1) { const pb = DATA.pages[pageIdx].bgfx; pageIdx++; showPage(true); startPlay(0, false, true, !!pb && DATA.pages[pageIdx].bgfx === pb); }
+    else { stopPlay(); showEndModal(); }
   }, 1000));
 }
 
