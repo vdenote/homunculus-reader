@@ -15,7 +15,7 @@
   #gate h1 { font-size: 28px; letter-spacing: 1px; }
   #gate p { color: #999; font-size: 14px; }
   #gate input { width: 180px; padding: 12px; font-size: 20px; text-align: center; border-radius: 12px; border: 1px solid #333; background: #141416; color: #fff; }
-  #gate .go { padding: 12px 34px; border: none; border-radius: 12px; background: linear-gradient(135deg, #b3001b, #5c0013); color: #fff; font-size: 16px; }
+  #gate .go { padding: 12px 34px; border: none; border-radius: 12px; background: #C8102E; color: #fff; font-size: 16px; }
   #gate .err { color: #ff5566; font-size: 13px; min-height: 18px; }
   #library { padding: 0 0 48px; max-width: 1060px; margin: 0 auto; }
   #brand { font-size: 26px; font-weight: 900; letter-spacing: 2px; padding: 18px 18px 4px; display: flex; align-items: center; }
@@ -31,7 +31,7 @@
   .heroTxt .meta { color: #9a9aa5; font-size: 13px; margin-bottom: 16px; }
   .heroBtns { display: flex; gap: 10px; flex-wrap: wrap; }
   .hb { border: 1px solid #3a3a44; background: rgba(18,18,22,.85); color: #fff; border-radius: 12px; padding: 12px 20px; font-size: 15px; }
-  .hb.main { background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 700; }
+  .hb.main { background: #C8102E; border: none; font-weight: 700; }
   #chTitle { font-size: 19px; margin: 20px 18px 12px; }
   #chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 10px; padding: 0 14px; }
   .tile { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border-radius: 14px; border: 1px solid #2c2c33; background: rgba(13,13,17,.88); backdrop-filter: blur(3px); color: #eee; }
@@ -66,7 +66,7 @@
   .setRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; background: none; border: none; border-bottom: 1px solid #232329; color: #eee; padding: 14px 2px; font-size: 15px; text-align: start; }
   .setRow:last-child { border-bottom: none; }
   .setRow .pill { flex: 0 0 auto; min-width: 58px; text-align: center; padding: 6px 12px; border-radius: 99px; border: 1px solid #3a3a44; background: #1b1b20; color: #9a9aa5; font-size: 13px; }
-  .setRow .pill.on { background: linear-gradient(135deg, #b3001b, #5c0013); border: none; color: #fff; font-weight: 700; }
+  .setRow .pill.on { background: #C8102E; border: none; color: #fff; font-weight: 700; }
   #topBtn { position: fixed; bottom: 22px; inset-inline-end: 18px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #3a3a44; background: rgba(18,18,22,.92); color: #fff; font-size: 20px; z-index: 30; display: none; box-shadow: 0 10px 26px rgba(0,0,0,.5); }
   @media (min-width: 900px) { #library { max-width: 1240px; } #chapters { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } #brand { font-size: 32px; padding-top: 24px; } .heroTxt h1 { font-size: 48px; } }
   #reader { display: none; flex-direction: column; height: 100dvh; }
@@ -90,7 +90,7 @@
   #bar { min-height: 56px; display: flex; align-items: stretch; gap: 8px; padding: 8px; background: #101013; border-top: 1px solid #232329; }
   #bar button { border: 1px solid #2c2c33; background: #17171b; color: #eee; border-radius: 12px; padding: 10px 8px; font-size: 15px; white-space: nowrap; }
   #bar #prev, #bar #next { flex: 0 0 72px; font-size: 14px; color: #c9c9d2; }
-  #bar .main { flex: 1; background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 700; font-size: 17px; }
+  #bar .main { flex: 1; background: #C8102E; border: none; font-weight: 700; font-size: 17px; }
   #bar #dashBtn { flex: 0 0 48px; font-size: 19px; }
   #bar #homeBtn { flex: 0 0 48px; font-size: 19px; }
   #scrubRow { display: flex; align-items: center; gap: 10px; padding: 6px 14px 2px; background: #101013; }
@@ -111,7 +111,7 @@
   #endModal .emTitle { font-size: 18px; line-height: 1.7; margin-bottom: 18px; }
   #endModal .emBtns { display: flex; gap: 10px; }
   #endModal .emBtns button { flex: 1; padding: 13px; border-radius: 12px; border: 1px solid #3a3a44; background: #1b1b20; color: #fff; font-size: 16px; }
-  #endModal #emYes { background: linear-gradient(135deg, #b3001b, #5c0013); border: none; font-weight: 700; }
+  #endModal #emYes { background: #C8102E; border: none; font-weight: 700; }
   #toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); background: rgba(20,20,24,.92); border: 1px solid #333; color: #eee; padding: 8px 14px; border-radius: 99px; font-size: 13px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 40; max-width: 92vw; text-align: center; }
 
   #deck { position: absolute; left: 50%; transform: translateX(-50%); bottom: 10px; width: min(96vw, 560px); background: rgba(13,13,16,.93); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid #2b2b34; border-radius: 18px; box-shadow: 0 12px 36px rgba(0,0,0,.6); padding: 4px 10px 8px; z-index: 7; }
@@ -130,6 +130,58 @@
   .vopt { flex: 1; background: #1b1b20; border: 1px solid #2c2c33; border-radius: 12px; color: #c9c9d2; padding: 8px 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; }
   .vopt svg { width: 44px; height: 32px; }
   .vopt.sel { border-color: #e5484d; background: rgba(179,0,27,.16); color: #fff; }
+
+  #stage { padding-bottom: 0; }
+  #hairline { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: rgba(255,255,255,.07); z-index: 6; }
+  #hairFill { position: absolute; right: 0; top: 0; bottom: 0; width: 0; background: #E5484D; transition: width .3s ease; }
+  #holdPill { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: none; align-items: center; gap: 7px; background: rgba(19,19,24,.92); border: 1px solid rgba(255,255,255,.12); color: #fff; padding: 5px 13px 5px 6px; border-radius: 999px; z-index: 9; font-weight: 700; font-size: 14px; pointer-events: none; }
+  #holdPill svg { width: 22px; height: 22px; }
+  #holdRingFg { stroke: #E5484D; stroke-width: 2.5; fill: none; stroke-dasharray: 56.5; stroke-dashoffset: 56.5; transform: rotate(-90deg); transform-origin: center; }
+  #holdPill.charging #holdRingFg { transition: stroke-dashoffset .38s linear; stroke-dashoffset: 0; }
+  #chrome { position: absolute; inset: 0; z-index: 8; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  #chrome.vis { opacity: 1; }
+  #chrome .scrim { position: absolute; left: 0; right: 0; pointer-events: none; }
+  #chrome .scrim.top { top: 0; height: 24%; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0)); }
+  #chrome .scrim.bot { bottom: 0; height: 36%; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.62)); }
+  #topStrip { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: flex-start; justify-content: space-between; padding: 10px 12px; }
+  #chrome.vis #topStrip, #chrome.vis #deck, #chrome.vis #speedPop { pointer-events: auto; }
+  #topStrip #homeBtn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0; cursor: pointer; }
+  #topStrip #homeBtn .bic { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.16); background: rgba(13,13,16,.55); color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+  #topStrip #homeBtn .blb { font-size: 9px; color: #c9c9d2; }
+  #topStrip #dashBtn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.16); background: rgba(13,13,16,.55); color: #fff; font-size: 17px; cursor: pointer; }
+  #topStrip #pgChip { position: static; background: none; color: #F2F2F5; font-size: 13px; padding: 11px 0 0; pointer-events: none; }
+  #pgChip.live::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #E5484D; margin-inline-start: 7px; animation: pulseDot 1.6s ease-in-out infinite; vertical-align: 1px; }
+  @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  #deck { bottom: 12px; padding: 6px 12px 8px; }
+  #deck #scrubRow { direction: rtl; align-items: center; }
+  .chBtn { background: none; border: none; color: #9B9BA6; font-size: 19px; padding: 2px 7px; cursor: pointer; flex: 0 0 auto; }
+  .chBtn:active { color: #fff; }
+  #deck #bar { direction: ltr; align-items: center; justify-content: space-between; min-height: 62px; gap: 8px; }
+  .navB { display: flex; flex-direction: column; align-items: center; gap: 1px; background: transparent; border: none; color: #eee; flex: 0 0 52px; padding: 6px 0; cursor: pointer; border-radius: 12px; }
+  .navB:active { background: rgba(255,255,255,.08); }
+  .navB .chev { font-size: 22px; line-height: 1; }
+  .navB .nlb { font-size: 11px; color: #9B9BA6; }
+  #repLine.navB { flex-basis: 44px; }
+  #speedChip { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13); color: #fff; border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
+  #deck #playBtn { flex: 0 0 60px; height: 60px; border-radius: 50%; background: #C8102E; border: none; color: #fff; font-size: 23px; box-shadow: 0 8px 22px rgba(0,0,0,.5); cursor: pointer; padding: 0; }
+  #speedPop { position: absolute; left: 50%; transform: translateX(-50%); bottom: 158px; display: none; background: rgba(19,19,24,.96); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 6px; gap: 4px; z-index: 9; box-shadow: 0 12px 32px rgba(0,0,0,.55); }
+  #speedPop.open { display: flex; }
+  #speedPop button { background: transparent; border: none; color: #ccc; padding: 9px 12px; border-radius: 9px; font-size: 14px; cursor: pointer; font-variant-numeric: tabular-nums; }
+  #speedPop button.sel { background: #C8102E; color: #fff; font-weight: 700; }
+  #listenHint { display: none; text-align: center; color: #d8d8de; font-size: 12.5px; padding: 3px 0 5px; }
+  .sideZone { position: absolute; top: 0; bottom: 0; width: 72px; z-index: 3; display: none; }
+  #zoneNext { left: 0; } #zonePrev { right: 0; }
+  @media (min-width: 1024px) { .sideZone { display: block; cursor: pointer; } .sideZone::after { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 44px; color: #fff; opacity: 0; transition: opacity .15s; } .sideZone:hover::after { opacity: .35; } #zoneNext::after { content: "‹"; } #zonePrev::after { content: "›"; } }
+  #setPanel { align-items: flex-end; justify-content: center; padding: 0; }
+  #setPanel .setCard { width: min(100vw, 560px); max-width: 560px; max-height: 86dvh; overflow-y: auto; border-radius: 24px 24px 0 0; border-bottom: none; padding: 14px 18px 28px; background: #131318; }
+  .setGroup { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: #9B9BA6; margin: 20px 0 0; }
+  .segRow { display: flex; gap: 6px; }
+  .segBtn { flex: 1; background: #1b1b20; border: 1px solid #2c2c33; color: #c9c9d2; border-radius: 10px; padding: 9px 4px; font-size: 13px; cursor: pointer; }
+  .segBtn.sel { background: #C8102E; border-color: #C8102E; color: #fff; font-weight: 700; }
+  .tapCap { font-size: 12px; color: #9B9BA6; padding: 2px 2px 10px; border-bottom: 1px solid #232329; }
+  #pageWrap.cut { transition: none; }
+
+  #deck .navB { background: transparent; border: none; box-shadow: none; }
 </style>
 </head>
 <body>
@@ -167,19 +219,29 @@
 </div>
 
 <div id="reader">
-  <div id="stage"><div id="turnWrap"><img id="turnImg" alt=""><div id="turnShade"></div></div><div id="pageWrap"><img id="pageImg" alt="صفحة مانغا"><div id="mark"></div></div></div>
-  <span id="pgChip"></span>
-  <span id="holdChip">×2</span>
-  <div id="dash"><div class="dhead"><span class="lbl" id="setLbl">Settings</span><button id="dashClose">✕</button></div><div class="dgrid"><button id="repLine">↺ Line</button><button id="repPage">↺ Page</button><button id="back">Library</button></div><div id="dashRows"></div></div>
-  <div id="deck">
-  <div id="scrubRow"><input type="range" id="scrub" min="0" max="0" value="0" step="1" dir="rtl" aria-label="Page"><span id="scrubLbl"></span></div>
-  <div id="bar">
-    <button id="homeBtn" title="Chapters"><span class="bic">⌂</span><span class="blb" id="homeLbl">Library</span></button>
-    <button id="prev">Previous</button>
-    <button class="main" id="playBtn">▶ Listen</button>
-    <button id="next">Next</button>
-    <button id="dashBtn">⚙</button>
-  </div>
+  <div id="stage"><div id="turnWrap"><img id="turnImg" alt=""><div id="turnShade"></div></div><div id="pageWrap"><img id="pageImg" alt="صفحة مانغا"><div id="mark"></div></div><div id="zonePrev" class="sideZone"></div><div id="zoneNext" class="sideZone"></div></div>
+  <div id="hairline"><div id="hairFill"></div></div>
+  <div id="holdPill"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" style="stroke:rgba(255,255,255,.18);stroke-width:2.5;fill:none"></circle><circle id="holdRingFg" cx="11" cy="11" r="9"></circle></svg><span id="holdTxt">» ×2</span></div>
+  <div id="dash" style="display:none"><div class="dhead"><span class="lbl" id="setLbl">Settings</span><button id="dashClose">✕</button></div><div class="dgrid"><button id="repPage">↺ Page</button><button id="back">Library</button></div><div id="dashRows"></div></div>
+  <div id="chrome">
+    <div class="scrim top"></div><div class="scrim bot"></div>
+    <div id="topStrip">
+      <button id="homeBtn" title="Chapters"><span class="bic">⌂</span><span class="blb" id="homeLbl">Library</span></button>
+      <span id="pgChip"></span>
+      <button id="dashBtn" title="Settings">⚙</button>
+    </div>
+    <div id="speedPop"><button data-r="0.75">0.75×</button><button data-r="1">1×</button><button data-r="1.25">1.25×</button><button data-r="1.5">1.5×</button><button data-r="2">2×</button></div>
+    <div id="deck">
+      <div id="scrubRow"><button id="chPrev" class="chBtn" title="Previous chapter">»</button><input type="range" id="scrub" min="0" max="0" value="0" step="1" dir="rtl" aria-label="Page"><span id="scrubLbl"></span><button id="chNext" class="chBtn" title="Next chapter">«</button></div>
+      <div id="bar">
+        <button id="next" class="navB"><span class="chev">‹</span><span class="nlb">Next</span></button>
+        <button id="speedChip">1×</button>
+        <button class="main" id="playBtn">▶</button>
+        <button id="repLine" class="navB"><span class="chev">↺</span><span class="nlb">Line</span></button>
+        <button id="prev" class="navB"><span class="chev">›</span><span class="nlb">Previous</span></button>
+      </div>
+      <div id="listenHint"></div>
+    </div>
   </div>
 </div>
 <div id="setPanel"><div class="setCard"><div class="dhead"><span class="lbl" id="setLbl2">Settings</span><button id="setClose">✕</button></div><div id="setRows"></div></div></div>
@@ -200,20 +262,22 @@ amb.loop = true; amb.volume = 0.15;
 
 function toast(t){ const el=$("#toast"); el.textContent=t; el.style.opacity=1; setTimeout(()=>el.style.opacity=0, 2200); }
 function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
-function stopPlay(){ playing = false; clearTimers(); audio.pause(); $("#playBtn").textContent = L().play; }
+function stopPlay(){ playing = false; clearTimers(); audio.pause(); setPlayGlyph(); }
 
-const AV = "20261217b"; function U(u){ return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + AV; }
+const AV = "20261217c"; function U(u){ return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + AV; }
 function showPage(soft){
   if (!soft) stopPlay();
+  hideChrome();
   const p = DATA.pages[pageIdx];
   $("#pageImg").src = p.img || p.url || ("pages/page-" + String(p.page).padStart(3,"0") + ".webp");
   const nx = DATA.pages[pageIdx + 1]; if (nx) { const im = new Image(); im.src = nx.img || nx.url || ("pages/page-" + String(nx.page).padStart(3,"0") + ".webp"); }
-  $("#pgChip").textContent = L().page + " " + p.page + " / " + DATA.pageCount;
+  $("#pgChip").textContent = chipText();
+  const hf = $("#hairFill"); if (hf) hf.style.width = ((pageIdx + 1) / DATA.pages.length * 100) + "%";
   const scEl = $("#scrub"); if (scEl) { scEl.max = DATA.pages.length - 1; if (document.activeElement !== scEl) scEl.value = pageIdx; $("#scrubLbl").textContent = p.page + " / " + DATA.pageCount; }
   saveProg();
   camReset();
   const [ambFile, ambVol] = ambFor(p);
-  amb.volume = ambVol;
+  amb.volume = ambVol * volF();
   if (!amb.src.includes(ambFile)) amb.src = U(ambFile);
   if (S.audio && S.amb) amb.play().catch(()=>{}); else amb.pause();
 }
@@ -225,10 +289,11 @@ function openReader(c){
   $("#playBtn").style.display = plainMode ? "none" : "";
   $("#repLine").style.display = plainMode ? "none" : "";
   $("#repPage").style.display = plainMode ? "none" : "";
-  $("#dash").style.display = "none";
   $("#library").style.display="none"; $("#reader").style.display="flex"; pageIdx=0;
   if (S.resume && PROG[curCh]) { const ix = DATA.pages.findIndex(p => p.page === progPage(curCh)); if (ix > 0) pageIdx = ix; }
   showPage(); applyBright(); applyWake();
+  const lh = $("#listenHint"); if (lh) lh.style.display = (!plainMode && !window.__heardOnce) ? "block" : "none";
+  if (!plainMode && !window.__heardOnce) showChrome();
   if (S.resume && PROG[curCh] && !plainMode && S.audio) { const ent = PROG[curCh]; const f = (ent && typeof ent === "object") ? (ent.f || 0) : 0; if (f > 0) { playBgfx(); startPlay(f, true); } }
 }
 
@@ -236,10 +301,15 @@ let S = { active:false, paused:false, idx:0, phase:"idle", auto:true, zoom:true,
 const SETKEYS = ["auto","zoom","audio","amb","swipe","tap","endHold","resume"];
 try { const p = JSON.parse(localStorage.getItem("hm_set") || "{}"); SETKEYS.forEach(k => { if (typeof p[k] === "boolean") S[k] = p[k]; }); } catch(e) {}
 function saveSet(){ try { const o = {}; SETKEYS.forEach(k => o[k] = S[k]); localStorage.setItem("hm_set", JSON.stringify(o)); } catch(e) {} }
-let SET2 = { speed: 1, hold: 2, holdOn: true, turn: "curl", tapz: "edges", bright: 100, wake: true };
-try { const p2 = JSON.parse(localStorage.getItem("hm_set2") || "{}"); ["speed","hold","bright"].forEach(k => { if (typeof p2[k] === "number") SET2[k] = p2[k]; }); ["holdOn","wake"].forEach(k => { if (typeof p2[k] === "boolean") SET2[k] = p2[k]; }); if (["curl","slide","none"].indexOf(p2.turn) >= 0) SET2.turn = p2.turn; if (["edges","wide","off"].indexOf(p2.tapz) >= 0) SET2.tapz = p2.tapz; } catch(e) {}
+let SET2 = { speed: 1, hold: 2, holdOn: true, turn: "slide", tapz: "edges", bright: 100, wake: true, vol: 80, cam: "full", hide: 2.5 };
+try { const p2 = JSON.parse(localStorage.getItem("hm_set2") || "{}"); ["speed","hold","bright","vol","hide"].forEach(k => { if (typeof p2[k] === "number") SET2[k] = p2[k]; }); if (["full","reduced"].indexOf(p2.cam) >= 0) SET2.cam = p2.cam; ["holdOn","wake"].forEach(k => { if (typeof p2[k] === "boolean") SET2[k] = p2[k]; }); if (["curl","slide","none"].indexOf(p2.turn) >= 0) SET2.turn = p2.turn; if (["edges","wide","off"].indexOf(p2.tapz) >= 0) SET2.tapz = p2.tapz; } catch(e) {}
 function saveSet2(){ try { localStorage.setItem("hm_set2", JSON.stringify(SET2)); } catch(e) {} }
 function effRate(){ return (SET2.speed || 1) * (S.holdRate || 1); }
+function fmtRate(r){ return (Math.round(r * 100) / 100) + "×"; }
+function volF(){ return (SET2.vol == null ? 80 : SET2.vol) / 100; }
+function applyVol(){ const p = DATA.pages[pageIdx]; if (p) { const pr = ambFor(p); amb.volume = pr[1] * volF(); } }
+function chipText(){ const p = DATA.pages[pageIdx]; return p ? (L().chL + " " + curCh + " · " + p.page + " / " + DATA.pageCount) : ""; }
+function setPlayGlyph(){ const b = $("#playBtn"); if (b) { const playing = !!(S.active && !S.paused); b.textContent = playing ? "❚❚" : "▶"; b.setAttribute("aria-label", playing ? L().pause : L().play); } const pc = $("#pgChip"); if (pc) pc.classList.toggle("live", !!(S.active && !S.paused)); }
 function applyBright(){ const f = "brightness(" + (SET2.bright || 100) + "%)"; const pi = $("#pageImg"); if (pi) pi.style.filter = f; const ti = $("#turnImg"); if (ti) ti.style.filter = f; }
 let wakeLock = null;
 function applyWake(){ try { const rd = $("#reader"); const inReader = rd && rd.style.display === "flex"; if (SET2.wake && inReader && document.visibilityState === "visible" && navigator.wakeLock) { if (!wakeLock) navigator.wakeLock.request("screen").then(wl => { wakeLock = wl; wl.addEventListener("release", () => { wakeLock = null; }); }).catch(() => {}); } else if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch(e) {} }
@@ -249,8 +319,8 @@ function progPage(c){ const v = PROG[c]; if (!v) return 0; return typeof v === "
 function saveProg(){ if (!S.resume) return; const prev = PROG[curCh]; PROG[curCh] = { p: DATA.pages[pageIdx].page, f: (prev && typeof prev === "object" && prev.p === DATA.pages[pageIdx].page) ? (prev.f || 0) : 0 }; try { localStorage.setItem("hm_prog", JSON.stringify(PROG)); } catch(e) {} }
 function saveLine(){ if (!S.resume || !PROG[curCh] || typeof PROG[curCh] !== "object") return; PROG[curCh].f = S.flat || 0; try { localStorage.setItem("hm_prog", JSON.stringify(PROG)); } catch(e) {} }
 const T = {
-  en: { gateSub:"Interactive reader — enter the access code", enter:"Enter", wrong:"Wrong code", libSub:"The interactive reader — hear the whole dialogue in one go", settings:"Settings", audioL:"Audio", ambL:"Ambience", auto:"Auto", zoom:"Zoom", swipeL:"Swipe to turn pages", tapL:"Tap page sides", endHoldL:"Stay on full page at page end", resumeL:"Resume where I left off", speedL:"Dialogue speed", holdL:"Hold to fast-forward", turnL:"Page turn effect", tapzL:"Tap zones", brightL:"Page brightness", wakeL:"Keep screen on", curl:"Curl", slide:"Slide", none:"None", edges:"Edges", wide:"Wide", on:"On", off:"Off", back:"Library", prev:"Previous", next:"Next", play:"▶ Listen", pause:"⏸ Pause", resume:"▶ Resume", repLine:"↺ Line", repPage:"↺ Page", page:"Page", silent:"Silent page", end:"End of chapter", yes:"Yes", no:"No", lastOne:"This was the last chapter 🏁", endQ:"Chapter %n% finished — go to chapter %m%?", ch:"Chapter", ready:"Ready", soon:"Soon", read:"Read", noAudio:"Audio coming soon — happy reading", kick:"The manga, played like a film — not a normal reader", desc:"Nakoshi, a man who lost everything and lives in his car, accepts a strange offer from a medical student: a hole drilled in his skull, for money... and after that, he starts seeing what no one else can see.", metaLine:"64 chapters • Arabic translation • Every line voiced, with ambience & sound effects", start:"Start reading — Chapter 1", listen:"▶ Chapter 1 — voiced like a film", chaptersH:"Chapters", madeBy:"Crafted by", supTitle:"💛 Supporters", supSub:"The people who believed in this idea and pushed it forward.", supEmpty:"Be the first — share the site and your name lands here.", likeQ:"Think this idea will work?", msgTitle:"✉️ Send a message", msgPh:"Write your message…", msgSend:"Send", igMsg:"You are inside Instagram — the sound will not play properly here.", igBtn:"Open in your browser", igCopied:"Link copied — paste it in Chrome or Safari", langName:"EN" },
-  ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", audioL:"الصوت", ambL:"الأجواء", auto:"Auto", zoom:"زوم", swipeL:"قلّب بالسحب", tapL:"قلّب بلمس جوانب الصفحة", endHoldL:"بقى في الصفحة كاملة في آخرها", resumeL:"كمّل منين وقفت", speedL:"سرعة الحوار", holdL:"الضغط المطوّل للتسريع", turnL:"حركة قلب الصفحة", tapzL:"مناطق اللمس", brightL:"سطوع الصفحة", wakeL:"الشاشة تبقى شاعلة", curl:"التفاف", slide:"انزلاق", none:"بلا حركة", edges:"الأطراف", wide:"واسعة", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", yes:"نعم", no:"لا", lastOne:"هذا كان آخر فصل 🏁", endQ:"سالا الفصل %n% — تدوز للفصل %m%؟", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"المانجا كتتلعب بحال فيلم — ماشي قارئ عادي", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • كل سطر بالصوت، مع أجواء ومؤثرات بحال الفيلم", start:"ابدأ القراءة — الفصل 1", listen:"▶ الفصل 1 — بالصوت بحال فيلم", chaptersH:"الفصول", madeBy:"صُنع بواسطة", supTitle:"💛 الداعمون", supSub:"الناس اللي آمنوا بهاد الفكرة ودفعوها للقدام.", supEmpty:"كن أول واحد — شارك السيت واسمك يتحط هنا.", likeQ:"واش تايق بلي هاد الفكرة غادي تخدم؟", msgTitle:"✉️ صيفط رسالة", msgPh:"كتب رسالتك…", msgSend:"صيفط", igMsg:"راك داخل Instagram — الصوت ما غاديش يخدم مزيان هنا.", igBtn:"حلّ في المتصفح ديالك", igCopied:"تنسخ الرابط — لصقو في Chrome ولا Safari", langName:"عربي" }
+  en: { gateSub:"Interactive reader — enter the access code", enter:"Enter", wrong:"Wrong code", libSub:"The interactive reader — hear the whole dialogue in one go", settings:"Settings", audioL:"Audio", ambL:"Ambience", auto:"Auto", zoom:"Zoom", swipeL:"Swipe to turn pages", tapL:"Tap page sides", endHoldL:"Stay on full page at page end", resumeL:"Resume where I left off", speedL:"Dialogue speed", holdL:"Hold to fast-forward", turnL:"Page turn effect", tapzL:"Tap zones", brightL:"Page brightness", wakeL:"Keep screen on", curl:"Curl", slide:"Slide", none:"None", edges:"Edges", wide:"Wide", chL:"Ch.", volL:"Ambience & effects volume", camL:"Camera motion", hideL:"Auto-hide controls", full:"Full", reduced:"Reduced", never:"Never", grpPlay:"Playback", grpRead:"Reading", grpScreen:"Screen", grpGen:"General", tapCap:"While listening, side taps skip lines instead.", listenHint:"▶ Listen — voiced like a film", on:"On", off:"Off", back:"Library", prev:"Previous", next:"Next", play:"▶ Listen", pause:"⏸ Pause", resume:"▶ Resume", repLine:"↺ Line", repPage:"↺ Page", page:"Page", silent:"Silent page", end:"End of chapter", yes:"Yes", no:"No", lastOne:"This was the last chapter 🏁", endQ:"Chapter %n% finished — go to chapter %m%?", ch:"Chapter", ready:"Ready", soon:"Soon", read:"Read", noAudio:"Audio coming soon — happy reading", kick:"The manga, played like a film — not a normal reader", desc:"Nakoshi, a man who lost everything and lives in his car, accepts a strange offer from a medical student: a hole drilled in his skull, for money... and after that, he starts seeing what no one else can see.", metaLine:"64 chapters • Arabic translation • Every line voiced, with ambience & sound effects", start:"Start reading — Chapter 1", listen:"▶ Chapter 1 — voiced like a film", chaptersH:"Chapters", madeBy:"Crafted by", supTitle:"💛 Supporters", supSub:"The people who believed in this idea and pushed it forward.", supEmpty:"Be the first — share the site and your name lands here.", likeQ:"Think this idea will work?", msgTitle:"✉️ Send a message", msgPh:"Write your message…", msgSend:"Send", igMsg:"You are inside Instagram — the sound will not play properly here.", igBtn:"Open in your browser", igCopied:"Link copied — paste it in Chrome or Safari", langName:"EN" },
+  ar: { gateSub:"قارئ تفاعلي — دخل كود الدخول", enter:"دخول", wrong:"الكود غير صحيح", libSub:"القارئ التفاعلي — كتسمع الحوار كامل دقة وحدة، بلا ما تبقى تورك", settings:"الإعدادات", audioL:"الصوت", ambL:"الأجواء", auto:"Auto", zoom:"زوم", swipeL:"قلّب بالسحب", tapL:"قلّب بلمس جوانب الصفحة", endHoldL:"بقى في الصفحة كاملة في آخرها", resumeL:"كمّل منين وقفت", speedL:"سرعة الحوار", holdL:"الضغط المطوّل للتسريع", turnL:"حركة قلب الصفحة", tapzL:"مناطق اللمس", brightL:"سطوع الصفحة", wakeL:"الشاشة تبقى شاعلة", curl:"التفاف", slide:"انزلاق", none:"بلا حركة", edges:"الأطراف", wide:"واسعة", chL:"الفصل", volL:"مستوى الأجواء والمؤثرات", camL:"حركة الكاميرا", hideL:"إخفاء الأزرار تلقائياً", full:"كاملة", reduced:"مخفّضة", never:"أبداً", grpPlay:"التشغيل", grpRead:"القراية", grpScreen:"الشاشة", grpGen:"عام", tapCap:"أثناء الاستماع، اللمس على الجوانب كيبدّل الأسطر.", listenHint:"▶ استمع — مدبلج بحال فيلم", on:"نعم", off:"لا", back:"المكتبة", prev:"السابق", next:"التالي", play:"▶ سمع الحوار", pause:"⏸ وقف", resume:"▶ كمل", repLine:"↺ السطر", repPage:"↺ الصفحة", page:"صفحة", silent:"صفحة صامتة", end:"نهاية الفصل", yes:"نعم", no:"لا", lastOne:"هذا كان آخر فصل 🏁", endQ:"سالا الفصل %n% — تدوز للفصل %m%؟", ch:"الفصل", ready:"جاهز", soon:"قريباً", read:"قراءة", noAudio:"الصوت جاي قريباً — قراءة ممتعة", kick:"المانجا كتتلعب بحال فيلم — ماشي قارئ عادي", desc:"ناكوشي، رجل خسر كلشي وكيعيش في طوموبيلتو، كيقبل عرض غريب من طالب طب: ثقب في الجمجمة مقابل الفلوس... ومن بعد، كيبدا يشوف اللي حتى واحد آخر ما كيشوفو.", metaLine:"64 فصل • ترجمة عربية • كل سطر بالصوت، مع أجواء ومؤثرات بحال الفيلم", start:"ابدأ القراءة — الفصل 1", listen:"▶ الفصل 1 — بالصوت بحال فيلم", chaptersH:"الفصول", madeBy:"صُنع بواسطة", supTitle:"💛 الداعمون", supSub:"الناس اللي آمنوا بهاد الفكرة ودفعوها للقدام.", supEmpty:"كن أول واحد — شارك السيت واسمك يتحط هنا.", likeQ:"واش تايق بلي هاد الفكرة غادي تخدم؟", msgTitle:"✉️ صيفط رسالة", msgPh:"كتب رسالتك…", msgSend:"صيفط", igMsg:"راك داخل Instagram — الصوت ما غاديش يخدم مزيان هنا.", igBtn:"حلّ في المتصفح ديالك", igCopied:"تنسخ الرابط — لصقو في Chrome ولا Safari", langName:"عربي" }
 };
 const L = () => T[S.lang];
 const SUPPORTERS = [];
@@ -271,15 +341,13 @@ function applyLang(){
   const t = L();
   document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr"; document.documentElement.lang = S.lang;
   $("#libSub").textContent = t.libSub; $("#setLbl").textContent = t.settings; const sl2 = $("#setLbl2"); if (sl2) sl2.textContent = t.settings;
-  $("#back").textContent = t.back; const hl = $("#homeLbl"); if (hl) hl.textContent = t.back; $("#prev").textContent = t.prev; $("#next").textContent = t.next;
+  $("#back").textContent = t.back; const hl = $("#homeLbl"); if (hl) hl.textContent = t.back; const pvL = $("#prev .nlb"); if (pvL) pvL.textContent = t.prev; const nxL = $("#next .nlb"); if (nxL) nxL.textContent = t.next;
   $("#kick").textContent = t.kick; $("#desc").textContent = t.desc; $("#metaLine").textContent = t.metaLine; $("#startBtn").textContent = t.start; $("#listenBtn").textContent = t.listen; $("#chTitle").textContent = t.chaptersH; $("#madeBy").textContent = "DENOTE"; $("#igMsg").textContent = t.igMsg; $("#igBtn").textContent = t.igBtn; $("#likeQ").textContent = t.likeQ; $("#msgTitle").textContent = t.msgTitle; $("#msgBox").placeholder = t.msgPh; $("#msgBtn").textContent = t.msgSend;
-  $("#repLine").textContent = t.repLine; $("#repPage").textContent = t.repPage;
+  const rlL = $("#repLine .nlb"); if (rlL) rlL.textContent = t.repLine; const rpL = $("#repPage"); if (rpL) rpL.textContent = t.repPage; const lhT = $("#listenHint"); if (lhT) lhT.textContent = t.listenHint;
   syncSetUI();
-  if (!S.active) $("#playBtn").textContent = t.play;
-  else if (S.paused) $("#playBtn").textContent = t.resume;
-  else $("#playBtn").textContent = t.pause;
+  setPlayGlyph();
   buildLib();
-  if ($("#reader").style.display === "flex") { const p = DATA.pages[pageIdx]; $("#pgChip").textContent = t.page + " " + p.page + " / " + DATA.pageCount; }
+  if ($("#reader").style.display === "flex") { $("#pgChip").textContent = chipText(); }
 }
 function gapAfter(prev, next){
   if (!next) return 0;
@@ -347,7 +415,7 @@ function camToPanel(pn){
   camTarget = key;
 }
 function setGlow(ln){
-  if (ln.sfx && sfxLib[ln.sfx]) { const fx = new Audio(U(sfxLib[ln.sfx])); fx.volume = 0.25; fx.play().catch(()=>{}); }
+  if (ln.sfx && sfxLib[ln.sfx]) { const fx = new Audio(U(sfxLib[ln.sfx])); fx.volume = 0.25 * volF(); fx.play().catch(()=>{}); }
   $("#mark").style.opacity = 0;
   const w = $("#pageWrap");
   if (ln.wide) { camReset(); camTarget = "wide"; return; }
@@ -367,21 +435,21 @@ let panelFxEls = [];
 function stopPanelFx(){ panelFxEls.forEach(fx => { try { fx.pause(); } catch(e){} }); panelFxEls = []; }
 function playPanelSfx(sfx){
   const list = Array.isArray(sfx) ? sfx : [sfx];
-  list.forEach((k, i) => { if (sfxLib[k]) timers.push(setTimeout(() => { const fx = new Audio(U(sfxLib[k])); fx.volume = 0.3; panelFxEls.push(fx); fx.play().catch(()=>{}); }, i * 380)); });
+  list.forEach((k, i) => { if (sfxLib[k]) timers.push(setTimeout(() => { const fx = new Audio(U(sfxLib[k])); fx.volume = 0.3 * volF(); panelFxEls.push(fx); fx.play().catch(()=>{}); }, i * 380)); });
 }
 function camReset(){ camState = { tx: 0, ty: 0, s: 1 }; const w = $("#pageWrap"); if (w) applyCam(); camTarget = ""; }
 let bgfxEl = null;
 function playBgfx(){
   stopBgfx();
   const pg = DATA.pages[pageIdx];
-  if (pg && pg.bgfx && sfxLib[pg.bgfx] && S.audio) { bgfxEl = new Audio(U(sfxLib[pg.bgfx])); bgfxEl.loop = true; bgfxEl.volume = 0; bgfxEl.play().catch(()=>{}); const be = bgfxEl; let fv = 0; const fi = setInterval(()=>{ fv += 0.05; const target = (DATA.pages[pageIdx] && DATA.pages[pageIdx].bgfxVol) || 0.5; if (fv >= target || bgfxEl !== be) { if (bgfxEl === be) be.volume = target; clearInterval(fi); } else be.volume = fv; }, 60); }
+  if (pg && pg.bgfx && sfxLib[pg.bgfx] && S.audio) { bgfxEl = new Audio(U(sfxLib[pg.bgfx])); bgfxEl.loop = true; bgfxEl.volume = 0; bgfxEl.play().catch(()=>{}); const be = bgfxEl; let fv = 0; const fi = setInterval(()=>{ fv += 0.05; const target = ((DATA.pages[pageIdx] && DATA.pages[pageIdx].bgfxVol) || 0.5) * volF(); if (fv >= target || bgfxEl !== be) { if (bgfxEl === be) be.volume = target; clearInterval(fi); } else be.volume = fv; }, 60); }
 }
 function stopBgfx(){ if (bgfxEl) { try { bgfxEl.pause(); } catch(e){} bgfxEl = null; } }
 function stopPlay(){
   camReset(); stopBgfx(); stopPanelFx(); $("#pageImg").classList.remove("sway");
   const mk = $("#mark"); if (mk) mk.style.opacity = 0;
   S.active = false; S.paused = false; S.dashPause = false; S.phase = "idle"; clearTimers(); audio.pause();
-  $("#playBtn").textContent = L().play;
+  setPlayGlyph();
 }
 function buildShots(){
   const p = DATA.pages[pageIdx];
@@ -441,11 +509,12 @@ function step(){
   audio.onended = adv;
   audio.onerror = () => { S.sidx++; timers.push(setTimeout(step, 250)); };
   const seq = (S.playSeq = (S.playSeq || 0) + 1);
-  const playNow = () => { if (!S.active || S.paused || S.playSeq !== seq) return; audio.play().catch((e) => { if (e && e.name === "NotAllowedError") { S.paused = true; $("#playBtn").textContent = L().resume; syncSway(); return; } S.sidx++; timers.push(setTimeout(step, 250)); }); };
+  const playNow = () => { if (!S.active || S.paused || S.playSeq !== seq) return; audio.play().catch((e) => { if (e && e.name === "NotAllowedError") { S.paused = true; setPlayGlyph(); syncSway(); return; } S.sidx++; timers.push(setTimeout(step, 250)); }); };
   if (camMoved && S.zoom) timers.push(setTimeout(playNow, Math.max(120, Math.round(380 / effRate())))); else playNow();
 }
 function startPlay(from, keepBack, cont, keepBgfx){
   S.dashPause = false; clearTimers(); audio.pause();
+  window.__heardOnce = true; const lh2 = $("#listenHint"); if (lh2) lh2.style.display = "none";
   if (from === 0 && !keepBack && !keepBgfx) playBgfx();
   if (!keepBack) S.back = 0;
   S.shots = buildShots();
@@ -457,7 +526,7 @@ function startPlay(from, keepBack, cont, keepBgfx){
     acc += S.shots[i].lines.length;
   }
   if (!placed) { S.shot = 0; S.sidx = 0; }
-  $("#playBtn").textContent = L().pause;
+  setPlayGlyph();
   if (from === 0 && !keepBack) {
     // Establishing beat: whole page first, then the tour in reading order
     camReset(); syncSway();
@@ -467,7 +536,7 @@ function startPlay(from, keepBack, cont, keepBgfx){
   }
   step();
 }
-function syncSway(){ const pg = DATA.pages[pageIdx]; $("#pageImg").classList.toggle("sway", !!(pg && pg.sway && S.active && !S.paused)); }
+function syncSway(){ const pg = DATA.pages[pageIdx]; $("#pageImg").classList.toggle("sway", !!(pg && pg.sway && S.active && !S.paused && SET2.cam !== "reduced")); }
 function togglePlay(){
   const lines = DATA.pages[pageIdx].lines;
   if (plainMode) { toast(L().noAudio); return; }
@@ -478,59 +547,82 @@ function togglePlay(){
     if (S.phase === "line") audio.pause();
     if (bgfxEl) bgfxEl.pause();
     camReset(); syncSway();
-    $("#playBtn").textContent = L().resume;
+    setPlayGlyph();
   } else {
-    S.paused = false; $("#playBtn").textContent = L().pause; syncSway();
+    S.paused = false; setPlayGlyph(); syncSway();
     if (bgfxEl) bgfxEl.play().catch(()=>{});
     if (S.phase === "line") { if (S.zoom) { const sh = S.shots[S.shot]; const ln = sh && sh.lines[S.sidx]; if (ln) setGlow(ln); } audio.playbackRate = effRate(); audio.play().catch(()=>{}); }
     else timers.push(setTimeout(step, 350));
   }
 }
 $("#playBtn").onclick = togglePlay;
-$("#repLine").onclick = () => { $("#dash").style.display = "none"; if (!DATA.pages[pageIdx].lines.length) return; const target = Math.max(0, S.flat - (S.back || 0)); S.back = (S.back || 0) + 1; startPlay(target, true); };
+$("#repLine").onclick = () => { if (!DATA.pages[pageIdx].lines.length) return; const target = Math.max(0, S.flat - (S.back || 0)); S.back = (S.back || 0) + 1; startPlay(target, true); };
 $("#repPage").onclick = () => { $("#dash").style.display = "none"; startPlay(0); };
-const SETROWS = [["audio","audioL"],["amb","ambL"],["auto","auto"],["zoom","zoom"],["swipe","swipeL"],["endHold","endHoldL"],["resume","resumeL"]];
+const SETROWS = [["audio","audioL"],["amb","ambL"],["auto","auto"],["zoom","zoom"],["swipe","swipeL"],["resume","resumeL"]];
+const SVG_ICONS = { curl: "<svg viewBox='0 0 44 32'><path d='M10 4 h24 v24 H10 z' fill='none' stroke='currentColor' stroke-width='1.6'/><path d='M34 4 C24 6 18 12 16 22 C24 18 30 12 34 4 Z' fill='rgba(229,72,77,.4)' stroke='#e5484d' stroke-width='1.4'/></svg>", slide: "<svg viewBox='0 0 44 32'><rect x='5' y='5' width='15' height='22' fill='none' stroke='currentColor' stroke-width='1.6'/><rect x='24' y='5' width='15' height='22' fill='none' stroke='currentColor' stroke-width='1.6' opacity='.4'/><path d='M27 16 H13 M13 16 l5 -4 M13 16 l5 4' fill='none' stroke='#e5484d' stroke-width='1.8'/></svg>", none: "<svg viewBox='0 0 44 32'><rect x='12' y='4' width='20' height='24' fill='none' stroke='currentColor' stroke-width='1.6'/><path d='M17 11 L27 21 M27 11 L17 21' stroke='#e5484d' stroke-width='1.8'/></svg>", edges: "<svg viewBox='0 0 44 32'><rect x='9' y='3' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.6'/><rect x='9' y='3' width='6' height='26' fill='rgba(229,72,77,.45)'/><rect x='29' y='3' width='6' height='26' fill='rgba(229,72,77,.45)'/></svg>", wide: "<svg viewBox='0 0 44 32'><rect x='9' y='3' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.6'/><rect x='9' y='3' width='11' height='26' fill='rgba(229,72,77,.45)'/><rect x='24' y='3' width='11' height='26' fill='rgba(229,72,77,.45)'/></svg>", off: "<svg viewBox='0 0 44 32'><rect x='9' y='3' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.6'/><path d='M14 9 L30 23 M30 9 L14 23' stroke='#e5484d' stroke-width='1.8'/></svg>" };
 function buildSetRows(box){
   if (!box) return; box.innerHTML = "";
-  box.dataset.full = "1";
-  SETROWS.forEach(([key, lk]) => {
-    const b = document.createElement("button"); b.className = "setRow"; b.dataset.key = key;
-    b.innerHTML = "<span class='rl'></span><span class='pill'></span>";
-    b.onclick = () => tog(key, key === "audio" || key === "amb" ? applyAudioMode : key === "zoom" ? () => { if (!S.zoom) camReset(); } : null);
-    box.appendChild(b);
-  });
-  const mkChoice = (key, cycle) => { const b = document.createElement("button"); b.className = "setRow"; b.dataset.key2 = key; b.innerHTML = "<span class='rl'></span><span class='pill val'></span>"; b.onclick = () => { cycle(); saveSet2(); syncSet2UI(); }; box.appendChild(b); };
-  const mkSlider = (key, min, max, step, get, set) => { const d = document.createElement("div"); d.className = "setRow"; d.dataset.key2 = key; d.innerHTML = "<span class='rl'></span><input type='range' class='srange'><span class='pill val'></span>"; const inp = d.querySelector("input"); inp.min = min; inp.max = max; inp.step = step; inp.value = get(); inp.addEventListener("input", () => { set(+inp.value); saveSet2(); syncSet2UI(); }); box.appendChild(d); };
-  mkSlider("speed", 0.5, 2, 0.25, () => SET2.speed, v => { SET2.speed = v; });
-  mkChoice("hold", () => { if (!SET2.holdOn) { SET2.holdOn = true; SET2.hold = 2; } else if (SET2.hold === 2) SET2.hold = 3; else if (SET2.hold === 3) SET2.hold = 1.5; else SET2.holdOn = false; });
+  const grp = name => { const d = document.createElement("div"); d.className = "setGroup"; d.dataset.grp = name; box.appendChild(d); };
+  const boolRow = (key, lk, after) => { const b = document.createElement("button"); b.className = "setRow"; b.dataset.key = key; b.innerHTML = "<span class='rl'></span><span class='pill'></span>"; b.onclick = () => tog(key, after || null); box.appendChild(b); };
+  const bool2Row = (key, after) => { const b = document.createElement("button"); b.className = "setRow"; b.dataset.key2 = key; b.innerHTML = "<span class='rl'></span><span class='pill'></span>"; b.onclick = () => { SET2[key] = !SET2[key]; saveSet2(); syncSet2UI(); if (after) after(); }; box.appendChild(b); };
+  const sliderRow = (key, min, max, step, get, set) => { const d = document.createElement("div"); d.className = "setRow"; d.dataset.key2 = key; d.innerHTML = "<span class='rl'></span><input type='range' class='srange'><span class='pill val'></span>"; const inp = d.querySelector("input"); inp.min = min; inp.max = max; inp.step = step; inp.value = get(); inp.addEventListener("input", () => { set(+inp.value); saveSet2(); syncSet2UI(); }); box.appendChild(d); };
+  const segRow = (key, vals, set) => { const d = document.createElement("div"); d.className = "setRowCol"; d.dataset.skey = key; d.innerHTML = "<div class='vlab'></div><div class='segRow'>" + vals.map(v => "<button class='segBtn' data-v='" + v + "'></button>").join("") + "</div>"; d.querySelectorAll(".segBtn").forEach(b => { b.onclick = () => { set(b.dataset.v); saveSet2(); syncSet2UI(); }; }); box.appendChild(d); };
   const mkVisual = (key, opts) => { const wrap = document.createElement("div"); wrap.className = "setRowCol"; wrap.dataset.vkey = key; wrap.innerHTML = "<div class='vlab'></div><div class='vopts'>" + opts.map(o => "<button class='vopt' data-v='" + o[0] + "'>" + o[1] + "<span></span></button>").join("") + "</div>"; wrap.querySelectorAll(".vopt").forEach(b => { b.onclick = () => { SET2[key] = b.dataset.v; saveSet2(); syncSet2UI(); }; }); box.appendChild(wrap); };
-  mkVisual("turn", [["curl", "<svg viewBox='0 0 44 32'><path d='M10 4 h24 v24 H10 z' fill='none' stroke='currentColor' stroke-width='1.6'/><path d='M34 4 C24 6 18 12 16 22 C24 18 30 12 34 4 Z' fill='rgba(229,72,77,.4)' stroke='#e5484d' stroke-width='1.4'/></svg>"], ["slide", "<svg viewBox='0 0 44 32'><rect x='5' y='5' width='15' height='22' fill='none' stroke='currentColor' stroke-width='1.6'/><rect x='24' y='5' width='15' height='22' fill='none' stroke='currentColor' stroke-width='1.6' opacity='.4'/><path d='M27 16 H13 M13 16 l5 -4 M13 16 l5 4' fill='none' stroke='#e5484d' stroke-width='1.8'/></svg>"], ["none", "<svg viewBox='0 0 44 32'><rect x='12' y='4' width='20' height='24' fill='none' stroke='currentColor' stroke-width='1.6'/><path d='M17 11 L27 21 M27 11 L17 21' stroke='#e5484d' stroke-width='1.8'/></svg>"]]);
-  mkVisual("tapz", [["edges", "<svg viewBox='0 0 44 32'><rect x='9' y='3' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.6'/><rect x='9' y='3' width='6' height='26' fill='rgba(229,72,77,.45)'/><rect x='29' y='3' width='6' height='26' fill='rgba(229,72,77,.45)'/></svg>"], ["wide", "<svg viewBox='0 0 44 32'><rect x='9' y='3' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.6'/><rect x='9' y='3' width='11' height='26' fill='rgba(229,72,77,.45)'/><rect x='24' y='3' width='11' height='26' fill='rgba(229,72,77,.45)'/></svg>"], ["off", "<svg viewBox='0 0 44 32'><rect x='9' y='3' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.6'/><path d='M14 9 L30 23 M30 9 L14 23' stroke='#e5484d' stroke-width='1.8'/></svg>"]]);
-  mkSlider("bright", 60, 120, 5, () => SET2.bright, v => { SET2.bright = v; applyBright(); });
-  mkChoice("wake", () => { SET2.wake = !SET2.wake; applyWake(); });
-  const lb = document.createElement("button"); lb.className = "setRow"; lb.dataset.key = "lang";
-  lb.innerHTML = "<span class='rl'>Language</span><span class='pill on'></span>";
-  lb.onclick = flipLang; box.appendChild(lb);
+  grp("grpPlay");
+  boolRow("audio", "audioL", applyAudioMode);
+  boolRow("amb", "ambL", applyAudioMode);
+  sliderRow("vol", 0, 100, 5, () => SET2.vol, v => { SET2.vol = v; applyVol(); });
+  sliderRow("speed", 0.5, 2, 0.25, () => SET2.speed, v => { SET2.speed = v; });
+  segRow("hold", ["off","1.5","2","3"], v => { if (v === "off") SET2.holdOn = false; else { SET2.holdOn = true; SET2.hold = +v; } });
+  boolRow("auto", "auto");
+  boolRow("resume", "resumeL");
+  grp("grpRead");
+  mkVisual("turn", [["curl", SVG_ICONS.curl], ["slide", SVG_ICONS.slide], ["none", SVG_ICONS.none]]);
+  mkVisual("tapz", [["edges", SVG_ICONS.edges], ["wide", SVG_ICONS.wide], ["off", SVG_ICONS.off]]);
+  const cap = document.createElement("div"); cap.className = "tapCap"; box.appendChild(cap);
+  boolRow("swipe", "swipeL");
+  boolRow("zoom", "zoom", () => { if (!S.zoom) camReset(); });
+  segRow("cam", ["full","reduced"], v => { SET2.cam = v; applyCamMotion(); });
+  grp("grpScreen");
+  sliderRow("bright", 60, 120, 5, () => SET2.bright, v => { SET2.bright = v; applyBright(); });
+  bool2Row("wake", applyWake);
+  segRow("hide", ["2.5","5","0"], v => { SET2.hide = +v; });
+  grp("grpGen");
+  const lb = document.createElement("button"); lb.className = "setRow"; lb.dataset.key = "lang"; lb.innerHTML = "<span class='rl'>Language</span><span class='pill on'></span>"; lb.onclick = flipLang; box.appendChild(lb);
 }
-buildSetRows($("#setRows")); buildSetRows($("#dashRows"));
+buildSetRows($("#setRows"));
+function applyCamMotion(){ const w = $("#pageWrap"); if (w) w.classList.toggle("cut", SET2.cam === "reduced"); syncSway(); }
 function syncSet2UI(){ const t = L();
+  document.querySelectorAll(".setGroup").forEach(g => { g.textContent = t[g.dataset.grp] || ""; });
   document.querySelectorAll(".setRow[data-key2]").forEach(b => {
-    const k = b.dataset.key2; const rl = b.querySelector(".rl"); const pill = b.querySelector(".pill");
-    const names = { speed: "speedL", hold: "holdL", turn: "turnL", tapz: "tapzL", bright: "brightL", wake: "wakeL" };
+    const k = b.dataset.key2; const rl = b.querySelector(".rl"); const pill = b.querySelector(".pill"); const inp = b.querySelector("input");
+    const names = { speed: "speedL", vol: "volL", bright: "brightL", wake: "wakeL" };
     if (rl && names[k]) rl.textContent = t[names[k]];
+    if (inp && SET2[k] != null) inp.value = SET2[k];
     if (!pill) return;
-    if (k === "speed") pill.textContent = "×" + SET2.speed;
-    else if (k === "hold") pill.textContent = SET2.holdOn ? "×" + SET2.hold : t.off;
-    else if (k === "turn") pill.textContent = t[SET2.turn];
-    else if (k === "tapz") pill.textContent = SET2.tapz === "off" ? t.off : t[SET2.tapz];
+    if (k === "speed") pill.textContent = fmtRate(SET2.speed);
+    else if (k === "vol") pill.textContent = SET2.vol + "%";
     else if (k === "bright") pill.textContent = SET2.bright + "%";
     else if (k === "wake") { pill.textContent = SET2.wake ? t.on : t.off; pill.classList.toggle("on", !!SET2.wake); }
   });
-  document.querySelectorAll(".setRowCol[data-vkey]").forEach(wrap => { const k = wrap.dataset.vkey; const lab = wrap.querySelector(".vlab"); if (lab) lab.textContent = t[k === "turn" ? "turnL" : "tapzL"]; wrap.querySelectorAll(".vopt").forEach(b => { const v = b.dataset.v; b.classList.toggle("sel", SET2[k] === v); const sp = b.querySelector("span"); if (sp) sp.textContent = v === "off" ? t.off : t[v]; }); }); }
+  document.querySelectorAll(".setRowCol[data-skey]").forEach(d => {
+    const k = d.dataset.skey; const lab = d.querySelector(".vlab"); const names = { hold: "holdL", cam: "camL", hide: "hideL" };
+    if (lab) lab.textContent = t[names[k]];
+    d.querySelectorAll(".segBtn").forEach(b => { const v = b.dataset.v; let sel = false, txt = v;
+      if (k === "hold") { sel = v === "off" ? !SET2.holdOn : (SET2.holdOn && SET2.hold === +v); txt = v === "off" ? t.off : "×" + v; }
+      else if (k === "cam") { sel = SET2.cam === v; txt = t[v]; }
+      else if (k === "hide") { sel = SET2.hide === +v; txt = v === "0" ? t.never : v + "s"; }
+      b.classList.toggle("sel", sel); b.textContent = txt; });
+  });
+  document.querySelectorAll(".setRowCol[data-vkey]").forEach(wrap => { const k = wrap.dataset.vkey; const lab = wrap.querySelector(".vlab"); if (lab) lab.textContent = t[k === "turn" ? "turnL" : "tapzL"]; wrap.querySelectorAll(".vopt").forEach(b => { const v = b.dataset.v; b.classList.toggle("sel", SET2[k] === v); const sp = b.querySelector("span"); if (sp) sp.textContent = v === "off" ? t.off : t[v]; }); });
+  const cap = document.querySelector(".tapCap"); if (cap) cap.textContent = t.tapCap;
+  const sc = $("#speedChip"); if (sc) sc.textContent = fmtRate(SET2.speed);
+  if (typeof syncSpeedPop === "function") syncSpeedPop();
+}
 function syncSetUI(){ const t = L(); syncSet2UI();
-  document.querySelectorAll(".setRow").forEach(b => {
+  document.querySelectorAll(".setRow[data-key]").forEach(b => {
     const k = b.dataset.key; const rl = b.querySelector(".rl"); const pill = b.querySelector(".pill");
-    if (k === "lang") { pill.textContent = t.langName; return; }
+    if (k === "lang") { if (pill) pill.textContent = t.langName; return; }
     const lk = (SETROWS.find(r => r[0] === k) || [])[1];
     if (rl && lk) rl.textContent = t[lk];
     if (pill) { pill.textContent = S[k] ? t.on : t.off; pill.classList.toggle("on", !!S[k]); }
@@ -540,10 +632,10 @@ function applyAudioMode(){ const was = plainMode; plainMode = !AUDIO_CH[curCh] |
   if (!S.audio || !S.amb) amb.pause(); else if (!plainMode) { const p = DATA.pages[pageIdx]; const [f, av] = ambFor(p); amb.volume = av; if (!amb.src.includes(f)) amb.src = U(f); amb.play().catch(()=>{}); } }
 function tog(key, after){ S[key] = !S[key]; saveSet(); syncSetUI(); if (after) after(); }
 $("#setBtn").onclick = () => { $("#setPanel").classList.add("open"); };
-$("#setClose").onclick = () => { $("#setPanel").classList.remove("open"); };
-$("#setPanel").addEventListener("click", e => { if (e.target.id === "setPanel") $("#setPanel").classList.remove("open"); });
+$("#setClose").onclick = () => { $("#setPanel").classList.remove("open"); if (S.dashPause) { S.dashPause = false; togglePlay(); } };
+$("#setPanel").addEventListener("click", e => { if (e.target.id === "setPanel") { $("#setPanel").classList.remove("open"); if (S.dashPause) { S.dashPause = false; togglePlay(); } } });
 function flipLang(){ S.lang = S.lang === "en" ? "ar" : "en"; try { localStorage.setItem("hm_lang", S.lang); } catch(e) {} applyLang(); }
-$("#dashBtn").onclick = () => { const p = $("#dash"); const opening = p.style.display !== "block"; p.style.display = opening ? "block" : "none"; if (opening) { if (S.active && !S.paused) { S.dashPause = true; togglePlay(); } } else if (S.dashPause) { S.dashPause = false; togglePlay(); } };
+$("#dashBtn").onclick = () => { hideChrome(); if (S.active && !S.paused) { S.dashPause = true; togglePlay(); } $("#setPanel").classList.add("open"); };
 $("#dashClose").onclick = () => { $("#dash").style.display = "none"; if (S.dashPause) { S.dashPause = false; togglePlay(); } };
 function showEndModal(){ const t = L(); const last = curCh >= 64;
   $("#emTitle").textContent = last ? t.lastOne : t.endQ.replace("%n%", curCh).replace("%m%", curCh + 1);
@@ -557,12 +649,27 @@ $("#prev").onclick = () => { if (pageIdx > 0) { pageIdx--; showPage(); navStart(
 $("#next").onclick = () => { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); navStart(); } else showEndModal(); };
 $("#scrub").addEventListener("input", e => { const v = +e.target.value; const pg = DATA.pages[v]; if (pg) $("#scrubLbl").textContent = pg.page + " / " + DATA.pageCount; });
 $("#scrub").addEventListener("change", e => { const v = +e.target.value; if (v !== pageIdx) { pageIdx = v; showPage(); navStart(); } });
+let chromeTimer = null;
+function showChrome(){ const c = $("#chrome"); if (!c) return; c.classList.add("vis"); pokeChrome(); }
+function hideChrome(){ const c = $("#chrome"); if (c) c.classList.remove("vis"); const sp = $("#speedPop"); if (sp) sp.classList.remove("open"); if (chromeTimer) { clearTimeout(chromeTimer); chromeTimer = null; } }
+function pokeChrome(){ if (chromeTimer) { clearTimeout(chromeTimer); chromeTimer = null; } const c = $("#chrome"); if (!c || !c.classList.contains("vis")) return; if (S.active && S.paused) return; if (S.scrubbing) return; const sp2 = $("#setPanel"); if (sp2 && sp2.classList.contains("open")) return; if (!SET2.hide) return; chromeTimer = setTimeout(() => { if (!((S.active && S.paused)) && !$("#setPanel").classList.contains("open")) hideChrome(); }, SET2.hide * 1000); }
+$("#reader").addEventListener("pointerdown", () => { if ($("#chrome") && $("#chrome").classList.contains("vis")) pokeChrome(); });
+function skipLine(dir){ if (!S.active || S.paused || plainMode) return; const total = S.shots.reduce((a, s) => a + s.lines.length, 0); if (!total) return; let t = (S.flat || 0) + dir; if (t < 0) t = 0; if (t > total - 1) t = total - 1; startPlay(t, true); }
+$("#speedChip").onclick = e => { e.stopPropagation(); syncSpeedPop(); $("#speedPop").classList.toggle("open"); pokeChrome(); };
+function syncSpeedPop(){ document.querySelectorAll("#speedPop button").forEach(b => b.classList.toggle("sel", Math.abs(+b.dataset.r - SET2.speed) < 0.01)); }
+document.querySelectorAll("#speedPop button").forEach(b => { b.onclick = () => { SET2.speed = +b.dataset.r; saveSet2(); syncSet2UI(); syncSpeedPop(); $("#speedPop").classList.remove("open"); }; });
+$("#chPrev").onclick = () => { if (curCh > 1) openReader(curCh - 1); };
+$("#chNext").onclick = () => { if (curCh < 64) openReader(curCh + 1); };
+$("#scrub").addEventListener("pointerdown", () => { S.scrubbing = true; pokeChrome(); });
+window.addEventListener("pointerup", () => { if (S.scrubbing) { S.scrubbing = false; pokeChrome(); } });
+[["#zoneNext", 1], ["#zonePrev", -1]].forEach(([sel, d]) => { const z = $(sel); if (!z) return; ["pointerdown","pointerup"].forEach(ev => z.addEventListener(ev, e => e.stopPropagation())); z.addEventListener("click", () => { if (d > 0) { if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); navStart(); } else showEndModal(); } else if (pageIdx > 0) { pageIdx--; showPage(); navStart(); } }); });
+window.addEventListener("keydown", e => { if (!$("#reader") || $("#reader").style.display !== "flex") return; if (e.key === "ArrowLeft") { if (S.active && !S.paused && !plainMode) skipLine(1); else if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); navStart(); } } else if (e.key === "ArrowRight") { if (S.active && !S.paused && !plainMode) skipLine(-1); else if (pageIdx > 0) { pageIdx--; showPage(); navStart(); } } else if (e.key === " ") { e.preventDefault(); togglePlay(); } });
 $("#homeBtn").onclick = () => { saveLine(); $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; applyWake(); };
 $("#back").onclick = () => { saveLine(); $("#dash").style.display = "none"; stopPlay(); amb.pause(); $("#reader").style.display="none"; $("#library").style.display="block"; applyWake(); };
 (() => {
   const st = $("#stage"), w = $("#pageWrap"), tw = $("#turnWrap"), ti = $("#turnImg"), tsh = $("#turnShade");
   let drag = null, turn = null, holdTimer = null;
-  function holdOff(){ if (S.holdRate && S.holdRate !== 1) { S.holdRate = 1; try { audio.playbackRate = effRate(); } catch(e){} } const hc = $("#holdChip"); if (hc) hc.style.display = "none"; }
+  function holdOff(){ if (S.holdRate && S.holdRate !== 1) { S.holdRate = 1; try { audio.playbackRate = effRate(); } catch(e){} } const hp = $("#holdPill"); if (hp) { hp.style.display = "none"; hp.classList.remove("charging"); } }
   window.__dragReset = () => { drag = null; turn = null; clearTimeout(holdTimer); holdOff(); w.style.transition = ""; if (tw) tw.style.display = "none"; };
   function pageURL(i){ const p = DATA.pages[i]; return p ? (p.img || p.url || ("pages/page-" + String(p.page).padStart(3, "0") + ".webp")) : null; }
   function camAtFull(){ return camState.s <= 1.02 && Math.abs(camState.tx) < 4 && Math.abs(camState.ty) < 4; }
@@ -572,12 +679,13 @@ $("#back").onclick = () => { saveLine(); $("#dash").style.display = "none"; stop
     w.style.transition = "none";
     try { st.setPointerCapture(e.pointerId); } catch(_){}
     clearTimeout(holdTimer);
+    if (SET2.holdOn && S.active && !S.paused && !plainMode) { const hp = $("#holdPill"); if (hp) { hp.style.display = "flex"; hp.classList.remove("charging"); const ht = $("#holdTxt"); if (ht) ht.textContent = "» " + fmtRate(effRate()); void hp.offsetWidth; hp.classList.add("charging"); } }
     holdTimer = setTimeout(() => {
       if (drag && !drag.moved && SET2.holdOn && S.active && !S.paused && !plainMode) {
         S.holdRate = SET2.hold || 2;
         try { audio.playbackRate = effRate(); } catch(_){}
         w.style.transition = "";
-        const hc = $("#holdChip"); if (hc) { hc.textContent = "×" + (SET2.hold || 2); hc.style.display = "block"; }
+        const ht = $("#holdTxt"); if (ht) ht.textContent = "» " + fmtRate(effRate());
       }
     }, 380);
   });
@@ -619,7 +727,7 @@ $("#back").onclick = () => { saveLine(); $("#dash").style.display = "none"; stop
   st.addEventListener("pointermove", e => {
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (Math.abs(dx) > 12 || Math.abs(dy) > 12) { drag.moved = true; clearTimeout(holdTimer); }
+    if (Math.abs(dx) > 12 || Math.abs(dy) > 12) { drag.moved = true; clearTimeout(holdTimer); if (!(S.holdRate && S.holdRate !== 1)) { const hp = $("#holdPill"); if (hp) { hp.style.display = "none"; hp.classList.remove("charging"); } } }
     if (turn) { turnMove(dx); return; }
     if (S.swipe && SET2.turn !== "none" && camAtFull() && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.4) {
       const dir = dx < 0 ? 1 : -1, ni = pageIdx + dir;
@@ -636,9 +744,17 @@ $("#back").onclick = () => { saveLine(); $("#dash").style.display = "none"; stop
       const goNext = () => { if (S.phase === "holdEnd") { S.phase = "idle"; stopPlay(); if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); startPlay(0); } else showEndModal(); } else if (pageIdx < DATA.pages.length - 1) { pageIdx++; showPage(); navStart(); } };
       const goPrev = () => { if (pageIdx > 0) { pageIdx--; showPage(); navStart(); } };
       if (S.swipe && SET2.turn === "none" && adx > 60 && ady < 80 && dt < 600 && camState.s <= 1.02) { if (dx < 0) goNext(); else goPrev(); return; }
-      if (SET2.tapz !== "off" && adx < 8 && ady < 8 && dt < 350) {
+      if (adx < 8 && ady < 8 && dt < 350) {
         if (S.phase === "holdEnd" && S.holdWhy === "setting") { goNext(); return; }
-        if (!S.active) { const r = st.getBoundingClientRect(); const fx = (e.clientX - r.left) / r.width; const z = SET2.tapz === "wide" ? 0.40 : 0.22; if (fx < z) { goPrev(); return; } if (fx > 1 - z) { goNext(); return; } }
+        const r = st.getBoundingClientRect(); const fx = (e.clientX - r.left) / r.width; const z = SET2.tapz === "wide" ? 0.40 : 0.22; const zoned = SET2.tapz !== "off";
+        if (S.active && !S.paused && !plainMode) {
+          if (zoned && fx < z) { skipLine(1); return; }
+          if (zoned && fx > 1 - z) { skipLine(-1); return; }
+          togglePlay(); showChrome(); return;
+        }
+        if (zoned && (!S.active || S.paused)) { if (fx < z) { goNext(); return; } if (fx > 1 - z) { goPrev(); return; } }
+        const chEl = $("#chrome"); if (chEl) { if (chEl.classList.contains("vis")) hideChrome(); else showChrome(); }
+        return;
       }
     }
     if (was) onFingerUp();
@@ -672,6 +788,7 @@ window.addEventListener("scroll", () => { const tb = $("#topBtn"); if (tb) tb.st
 $("#topBtn").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 $("#startBtn").onclick = () => openReader(1);
 $("#listenBtn").onclick = () => openReader(1);
+applyCamMotion();
 applyLang();
 </script>
 </body>
